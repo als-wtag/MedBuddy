@@ -42,13 +42,14 @@ class MedicineRowView: UIView {
     
     private func setupMedicineLabel() {
         medicineLabel.text = "Metformin 500mg"
-        medicineLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        medicineLabel.font = UIFont.PlusJakartaSansMedium(size: 16)
         medicineLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
     private func setupMedicineSubLabel() {
         medicineSubLabel.text = "1 tablet - 9:00 AM"
-        medicineSubLabel.font = UIFont.systemFont(ofSize: 14, weight: .regular)
+        medicineSubLabel.font = UIFont.PlusJakartaSansLight(size: 14)
+        medicineSubLabel.textColor = .darkGray
         medicineSubLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     

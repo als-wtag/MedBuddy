@@ -15,7 +15,7 @@ final class PrimaryButton: UIButton {
     private func setupConfiguration(title: String, systemImageName: String?) {
         var config = UIButton.Configuration.filled()
         var attributedTitle = AttributedString(title)
-        attributedTitle.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 14)
         config.attributedTitle = attributedTitle
         config.image = UIImage(systemName: systemImageName ?? "")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
@@ -27,7 +27,7 @@ final class PrimaryButton: UIButton {
         config.imagePadding = 8
         config.buttonSize = .large
         config.cornerStyle = .fixed
-        config.background.cornerRadius = 22
+        config.background.cornerRadius = 10
         config.baseBackgroundColor = UIColor(hex: "#1c61fd")
         config.baseForegroundColor = .white
         heightAnchor.constraint(equalToConstant: 44).isActive = true
@@ -38,7 +38,7 @@ final class PrimaryButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(0.8)
+            config.baseBackgroundColor = UIColor(hex: "#1c61fdcc")
             config.baseForegroundColor = .white
         case .disabled:
             config.baseBackgroundColor = .systemGray4
