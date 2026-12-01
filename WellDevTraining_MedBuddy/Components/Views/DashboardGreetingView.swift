@@ -67,7 +67,7 @@ class DashboardGreetingView: UIView {
     private func setupNotificationIcon() {
         NSLayoutConstraint.activate([
             notificationIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
-            notificationIcon.trailingAnchor.constraint(equalTo: profileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
+            notificationIcon.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
 
