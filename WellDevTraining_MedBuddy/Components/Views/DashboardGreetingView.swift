@@ -1,8 +1,9 @@
 import UIKit
 
 class DashboardGreetingView: UIView {
-    
+
     private let greetingText = UILabel()
+    private let notificationIcon = NotificationIconView(notificationCount: 5)
     
     init() {
         super.init(frame: .zero)
@@ -12,6 +13,7 @@ class DashboardGreetingView: UIView {
         ])
         addSubviews()
         setupGreetingText()
+        setupNotificationIcon()
     }
     
     required init?(coder: NSCoder) {
@@ -20,6 +22,7 @@ class DashboardGreetingView: UIView {
     
     private func addSubviews() {
         addSubview(greetingText)
+        addSubview(notificationIcon)
     }
     
     private func setupGreetingText() {

@@ -4,7 +4,7 @@ class UpNextCardView: UIView {
     private let wraperStack = UIStackView()
     private let headerStack = UIStackView()
     private let cardLabel = UILabel()
-    private let seeAllButton = LinkButton(title: "See All")
+    private let seeAllButton = LinkButton(title: "1 of 3")
     private let medicineInfo = MedicineRowView()
     private let actionButtonsStack = UIStackView()
     
@@ -53,6 +53,7 @@ class UpNextCardView: UIView {
         headerStack.axis = .horizontal
         headerStack.addArrangedSubview(cardLabel)
         headerStack.addArrangedSubview(seeAllButton)
+        seeAllButton.configure(image: UIImage(systemName: "arrow.up.forward"))
         headerStack.alignment = .center
         headerStack.distribution = .equalSpacing
         headerStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
