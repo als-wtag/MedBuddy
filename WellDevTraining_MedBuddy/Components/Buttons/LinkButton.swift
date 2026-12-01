@@ -14,10 +14,12 @@ final class LinkButton: UIButton {
 
     private func setupConfiguration(title: String, systemImageName: String?) {
         var config = UIButton.Configuration.plain()
-        config.title = title
-        config.image = UIImage(systemName: "chevron.forward")
+        var attributedTitle = AttributedString(title)
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 15)
+        config.attributedTitle = attributedTitle
+        config.image = UIImage(systemName: "arrow.up.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
-            pointSize: 16,
+            pointSize: 15,
             weight: .regular,
             scale: .default
         )
@@ -33,8 +35,8 @@ final class LinkButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(0.8)
-            config.baseForegroundColor = .white
+            config.baseBackgroundColor = .white
+            config.baseForegroundColor = UIColor(hex: "#1c61fdcc")
         case .disabled:
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
@@ -44,5 +46,9 @@ final class LinkButton: UIButton {
         }
 
         self.configuration = config
+    }
+    
+    func configure(image: UIImage?) {
+        self.configuration?.image = image
     }
 }

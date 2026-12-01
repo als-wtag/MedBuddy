@@ -15,7 +15,7 @@ final class SecondaryButton: UIButton {
     private func setupConfiguration(title: String, systemImageName: String?) {
         var config = UIButton.Configuration.filled()
         var attributedTitle = AttributedString(title)
-        attributedTitle.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 14)
         config.attributedTitle = attributedTitle
         config.image = UIImage(systemName: systemImageName ?? "")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
@@ -27,10 +27,10 @@ final class SecondaryButton: UIButton {
         config.imagePadding = 8
         config.buttonSize = .large
         config.cornerStyle = .fixed
-        config.background.cornerRadius = 22
+        config.background.cornerRadius = 10
         config.background.strokeColor = UIColor(hex: "#1c61fd")
         config.background.strokeWidth = 1
-        config.baseBackgroundColor = UIColor(hex: "#FFFFFF")
+        config.baseBackgroundColor = UIColor(hex: "#ffffff")
         config.baseForegroundColor = UIColor(hex: "#1c61fd")
         heightAnchor.constraint(equalToConstant: 44).isActive = true
         self.configuration = config
@@ -40,12 +40,15 @@ final class SecondaryButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(0.8)
+            config.background.strokeColor = UIColor(hex: "#1c61fdcc")
+            config.baseBackgroundColor = UIColor(hex: "#1c61fdcc")
             config.baseForegroundColor = .white
         case .disabled:
+            config.background.strokeColor = .systemGray3
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
         default:
+            config.background.strokeColor = UIColor(hex: "#1c61fd")
             config.baseBackgroundColor = UIColor(hex: "#ffffff")
             config.baseForegroundColor = UIColor(hex: "#1c61fd")
         }
