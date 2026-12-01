@@ -13,8 +13,10 @@ final class LinkButton: UIButton {
 
     private func setupConfiguration(title: String, systemImageName: String?) {
         var config = UIButton.Configuration.plain()
-        config.title = title
-        config.image = UIImage(systemName: "chevron.forward")
+        var attributedTitle = AttributedString(title)
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 15)
+        config.attributedTitle = attributedTitle
+        config.image = UIImage(systemName: "arrow.up.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
             pointSize: Constants.ImageSize.im16,
             weight: .regular,
@@ -43,5 +45,9 @@ final class LinkButton: UIButton {
         }
 
         self.configuration = config
+    }
+    
+    func configure(image: UIImage?) {
+        self.configuration?.image = image
     }
 }
