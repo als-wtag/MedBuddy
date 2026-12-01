@@ -18,7 +18,7 @@ final class LinkButton: UIButton {
         config.attributedTitle = attributedTitle
         config.image = UIImage(systemName: "arrow.up.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
-            pointSize: Constants.ImageSize.im16,
+            pointSize: 15,
             weight: .regular,
             scale: .default
         )
