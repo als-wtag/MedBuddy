@@ -1,0 +1,159 @@
+import Foundation
+
+final class APIService {
+
+    static let shared = APIService()
+
+    private let baseURL = URL(
+        string: "https://drug-database-api.onrender.com/api"
+    )!
+
+    private let session: URLSession
+
+    private init(session: URLSession = .shared) {
+        self.session = session
+    }
+
+    private func request<T: Decodable>(
+        path: [String],
+        queryItems: [URLQueryItem] = []
+    ) async -> Result<T, Error> {
+
+        var endpoint = baseURL
+        
+
+        for component in path {
+            endpoint.appendPathComponent(component)
+        }
+
+        guard var components = URLComponents(
+            url: endpoint,
+            resolvingAgainstBaseURL: false
+        ) else {
+            return .failure(APIError.invalidURL)
+        }
+
+        if !queryItems.isEmpty {
+            components.queryItems = queryItems
+        }
+
+        guard let url = components.url else {
+            return .failure(APIError.invalidURL)
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+
+        do {
+            let (data, response) = try await session.data(for: request)
+
+            guard let httpResponse = response as? HTTPURLResponse else {
+                return .failure(APIError.invalidResponse)
+            }
+
+            guard (200...299).contains(httpResponse.statusCode) else {
+                return .failure(
+                    APIError.httpError(httpResponse.statusCode)
+                )
+            }
+
+            let decodedResponse = try JSONDecoder().decode(
+                T.self,
+                from: data
+            )
+
+            return .success(decodedResponse)
+
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    func fetchMedicines(
+        page: Int = 1,
+        limit: Int = 20
+    ) async -> Result<MedicinesResponse, Error> {
+
+        return await request(
+            path: ["drugs"],
+            queryItems: [
+                URLQueryItem(name: "page", value: "\(page)"),
+                URLQueryItem(name: "limit", value: "\(limit)")
+            ]
+        )
+    }
+
+    func searchMedicines(
+        brandName: String,
+        page: Int = 1,
+        limit: Int = 20
+    ) async -> Result<MedicinesResponse, Error> {
+
+        return await request(
+            path: ["drugs", "search"],
+            queryItems: [
+                URLQueryItem(name: "page", value: "\(page)"),
+                URLQueryItem(name: "limit", value: "\(limit)"),
+                URLQueryItem(name: "brand_name", value: brandName)
+            ]
+        )
+    }
+
+    func fetchAlternatives(
+        brandName: String,
+        page: Int = 1,
+        limit: Int = 20
+    ) async -> Result<MedicinesResponse, Error> {
+
+        return await request(
+            path: ["drugs", "alternatives"],
+            queryItems: [
+                URLQueryItem(name: "page", value: "\(page)"),
+                URLQueryItem(name: "limit", value: "\(limit)"),
+                URLQueryItem(name: "brand_name", value: brandName)
+            ]
+        )
+    }
+
+    func fetchAlternatives(
+        medicineID: String,
+        page: Int = 1,
+        limit: Int = 20
+    ) async -> Result<MedicinesResponse, Error> {
+
+        return await request(
+            path: ["drugs", medicineID, "alternatives"],
+            queryItems: [
+                URLQueryItem(name: "page", value: "\(page)"),
+                URLQueryItem(name: "limit", value: "\(limit)")
+            ]
+        )
+    }
+    
+    func fetchMedicine(
+        id: String
+    ) async -> Result<Medicine, Error> {
+
+        return await request(
+            path: ["drugs", id]
+        )
+    }
+
+    func fetchGeneric(
+        genericName: String
+    ) async -> Result<GenericResponse, Error> {
+
+        return await request(
+            path: ["generics"],
+            queryItems: [
+                URLQueryItem(name: "generic_name", value: genericName)
+            ]
+        )
+    }
+}
+
+enum APIError: Error {
+    case invalidURL
+    case invalidResponse
+    case httpError(Int)
+}
