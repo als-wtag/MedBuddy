@@ -1,7 +1,6 @@
 import UIKit
 
 class MedicineRowView: UIView {
-    
     private let medicineIcon = UIImageView()
     private let medicineTextWraper = UIStackView()
     private let medicineLabel = UILabel()
@@ -42,7 +41,7 @@ class MedicineRowView: UIView {
     
     private func setupMedicineLabel() {
         medicineLabel.text = "Metformin 500mg"
-        medicineLabel.font = UIFont.PlusJakartaSansMedium(size: 16)
+        medicineLabel.font = UIFont.PlusJakartaSansRegular(size: 16)
         medicineLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
