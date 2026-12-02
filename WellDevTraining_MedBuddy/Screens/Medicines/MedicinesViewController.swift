@@ -5,12 +5,13 @@ class MedicinesViewController: UIViewController {
     private let viewModel = MedicinesViewModel()
     private let searchBar = UISearchBar()
     private let medicineTable = UITableView()
-    private lazy var spinner = LoadingSpinnerAlert.loadingAlert(view: self.view)
+    private let loadingIndicator = UIActivityIndicatorView(style: .medium)
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
         addSubviews()
+        setupLoadingIndicator()
         setupSearchBar()
         setupMedicineTable()
         fetchMedicines()
@@ -60,6 +61,12 @@ class MedicinesViewController: UIViewController {
             ),
         ])
     }
+    
+    private func setupLoadingIndicator() {
+        loadingIndicator.hidesWhenStopped = true
+        let loadingItem = UIBarButtonItem(customView: loadingIndicator)
+        navigationItem.rightBarButtonItem = loadingItem
+    }
 
     private func setupMedicineTable() {
         medicineTable.dataSource = self
@@ -84,20 +91,20 @@ class MedicinesViewController: UIViewController {
                 constant: -10
             ),
         ])
+        viewModel.onResultsReset = { @MainActor [weak self] in
+            self?.medicineTable.reloadData()
+        }
     }
-    
+
     private func fetchMedicines() {
-        self.spinner.isHidden = false
+        self.loadingIndicator.startAnimating()
         viewModel.fetchCompletion = {
-            [weak self] medicines in
-            guard let self else { return }
-            self.viewModel.medicines = medicines
             Task { @MainActor in
                 self.medicineTable.reloadData()
-                self.spinner.isHidden = true
+                self.loadingIndicator.stopAnimating()
             }
         }
-        viewModel.fetchMedicines(page: viewModel.currentPage)
+        viewModel.fetchMedicines()
     }
 }
 
@@ -111,6 +118,10 @@ extension MedicinesViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
         -> UITableViewCell
     {
+        guard indexPath.row < viewModel.medicines.count else {
+            return UITableViewCell()
+        }
+        
         let cell = UITableViewCell()
         let contents = MedicineRowView()
         let brandName = viewModel.medicines[indexPath.row].brandName
@@ -138,7 +149,10 @@ extension MedicinesViewController: UITableViewDelegate {
     ) {
         let medicine = viewModel.medicines[indexPath.row]
         Task {
-            if let medicine = await viewModel.fetchMedicineById(id: "\(medicine.id)") {
+            if let medicine = await viewModel.fetchMedicineById(
+                id: "\(medicine.id)"
+            ) {
+                print(medicine)
                 navigationController?.pushViewController(
                     MedicineDetailsViewController(),
                     animated: true
@@ -147,11 +161,26 @@ extension MedicinesViewController: UITableViewDelegate {
         }
         tableView.deselectRow(at: indexPath, animated: true)
     }
+    
+    func tableView(
+        _ tableView: UITableView,
+        willDisplay cell: UITableViewCell,
+        forRowAt indexPath: IndexPath
+    ) {
+        guard indexPath.row < viewModel.medicines.count else {
+            return
+        }
+
+        let threshold = 5
+        if indexPath.row >= viewModel.medicines.count - threshold {
+            viewModel.fetchNextPage()
+        }
+    }
 }
 
 extension MedicinesViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        viewModel.searchMedicines(brandName: searchText, page: 1, limit: 20)
+        viewModel.searchMedicines(brandName: searchText)
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
@@ -162,6 +191,7 @@ extension MedicinesViewController: UISearchBarDelegate {
         searchBar.text = ""
         searchBar.resignFirstResponder()
         searchBar.setShowsCancelButton(false, animated: true)
+        viewModel.fetchMedicines()
     }
 
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
