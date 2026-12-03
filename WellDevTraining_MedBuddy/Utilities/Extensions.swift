@@ -73,4 +73,8 @@ extension UIFont {
     static func InterBold(size: CGFloat) -> UIFont {
         UIFont(name: "Inter-Regular_Bold", size: size) ?? .systemFont(ofSize: size, weight: .bold)
     }
+    
+    static func InterTightRegular(size: CGFloat) -> UIFont {
+        UIFont(name: "InterTight-Regular", size: size) ?? .systemFont(ofSize: size, weight: .regular)
+    }
 }
