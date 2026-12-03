@@ -8,6 +8,7 @@ class ProfileViewController: UIViewController {
     }
     
     private func setupView() {
+        title = "Profile"
         view.backgroundColor = .systemBackground
     }
 }
