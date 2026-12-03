@@ -64,4 +64,8 @@ extension Generic {
             """
         return combinedMarkdownStr
     }
+    
+    static func InterTightRegular(size: CGFloat) -> UIFont {
+        UIFont(name: "InterTight-Regular", size: size) ?? .systemFont(ofSize: size, weight: .regular)
+    }
 }
