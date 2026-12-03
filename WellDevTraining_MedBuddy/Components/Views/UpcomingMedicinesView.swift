@@ -91,7 +91,7 @@ extension UpcomingMedicinesView: UITableViewDataSource {
         let cell = UITableViewCell()
         cell.backgroundColor = .systemBackground
         let contents = MedicineRowView()
-        contents.configure(title: sections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength")
+        contents.configure(title: sections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength", strength: "100 mg")
         cell.contentView.addSubview(contents)
         cell.accessoryType = .disclosureIndicator
         return cell
