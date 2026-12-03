@@ -101,4 +101,31 @@ class MedicinesViewModel {
         }
         return "tablet_1"
     }
+    
+    func compressGenericName(_ input: String, maxLength: Int, wordLength: Int = 4) -> String {
+        let cleanedInput = input
+            .replacingOccurrences(of: "\\s*\\[[^\\]]*\\]", with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        guard cleanedInput.count > maxLength else {
+            return cleanedInput
+        }
+        
+        let tokens = cleanedInput
+            .split(separator: "+")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        
+        guard !tokens.isEmpty else { return cleanedInput }
+        
+        let compressedTokens = tokens.enumerated().map { index, token -> String in
+            if index == 0 { return token }
+            let words = token.split(whereSeparator: { $0.isWhitespace })
+            let compressedWords = words.map { word -> String in
+                word.count > wordLength ? "\(word.prefix(wordLength))." : String(word)
+            }
+            return compressedWords.joined(separator: " ")
+        }
+        return compressedTokens.joined(separator: " + ")
+    }
 }

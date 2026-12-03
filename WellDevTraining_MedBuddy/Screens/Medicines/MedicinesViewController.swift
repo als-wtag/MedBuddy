@@ -131,9 +131,11 @@ extension MedicinesViewController: UITableViewDataSource {
         let imageText: String = viewModel.getMedicineIconImageText(
             dosageType: dosageType
         )
+        let compressedGeneric = viewModel.compressGenericName(genericName, maxLength: 20)
         contents.configure(
             title: brandName,
-            subTitle: "\(genericName) - \(strength)",
+            subTitle: compressedGeneric,
+            strength: strength,
             imageText: imageText
         )
         cell.contentView.addSubview(contents)

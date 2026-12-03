@@ -24,7 +24,7 @@ class UpcomingMedicinesViewController: UIViewController {
             Section(
                 title: "Up Next",
                 image: UIImage(systemName: "pills"),
-                items: ["Metroformin 500mg"]
+                items: ["Metroformin"]
             ),
             Section(
                 title: "Later Today",
