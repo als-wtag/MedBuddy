@@ -1,6 +1,6 @@
 import Foundation
 
-final class APIService {
+final class APIService: MedicinesServiceProtocol, GenericsServiceProtocol {
 
     static let shared = APIService()
 

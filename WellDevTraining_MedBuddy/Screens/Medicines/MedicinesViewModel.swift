@@ -19,6 +19,12 @@ class MedicinesViewModel {
         currentQuery = ""
         fetchNextPage()
     }
+    
+    private let service: MedicinesServiceProtocol & GenericsServiceProtocol
+    
+    init(service: MedicinesServiceProtocol & GenericsServiceProtocol = APIService.shared) {
+        self.service = service
+    }
 
     func searchMedicines(brandName: String) {
         let query = brandName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -40,12 +46,12 @@ class MedicinesViewModel {
         Task {
             let result: Result<MedicinesResponse, Error>
             if query.isEmpty {
-                result = await APIService.shared.fetchMedicines(
+                result = await service.fetchMedicines(
                     page: page,
                     limit: 20
                 )
             } else {
-                result = await APIService.shared.searchMedicines(
+                result = await service.searchMedicines(
                     brandName: query,
                     page: page,
                     limit: 20
@@ -73,7 +79,7 @@ class MedicinesViewModel {
     }
 
     func fetchMedicineById(id: String) async -> Medicine? {
-        let res = await APIService.shared.fetchMedicine(id: id)
+        let res = await service.fetchMedicine(id: id)
         switch res {
         case .success(let response):
             return response
@@ -84,7 +90,7 @@ class MedicinesViewModel {
     }
     
     func fetchGenericByName(genericName: String) async -> Generic? {
-        let res = await APIService.shared.fetchGeneric(genericName: genericName)
+        let res = await service.fetchGeneric(genericName: genericName)
         switch res {
         case .success(let response):
             return response
