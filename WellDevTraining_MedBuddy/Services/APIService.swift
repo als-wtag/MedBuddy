@@ -20,23 +20,23 @@ final class APIService {
     ) async -> Result<T, Error> {
 
         var endpoint = baseURL
-        
-
         for component in path {
             endpoint.appendPathComponent(component)
         }
-
+        
         guard var components = URLComponents(
             url: endpoint,
             resolvingAgainstBaseURL: false
         ) else {
             return .failure(APIError.invalidURL)
         }
-
+        
         if !queryItems.isEmpty {
             components.queryItems = queryItems
+            components.percentEncodedQuery = components.percentEncodedQuery?
+                .replacingOccurrences(of: "+", with: "%2B")
         }
-
+        
         guard let url = components.url else {
             return .failure(APIError.invalidURL)
         }
@@ -141,12 +141,13 @@ final class APIService {
 
     func fetchGeneric(
         genericName: String
-    ) async -> Result<GenericResponse, Error> {
+    ) async -> Result<Generic, Error> {
 
         return await request(
             path: ["generics"],
             queryItems: [
-                URLQueryItem(name: "generic_name", value: genericName)
+                URLQueryItem(name: "generic_name", value: genericName),
+                URLQueryItem(name: "markdown", value: "1"),
             ]
         )
     }

@@ -128,7 +128,7 @@ extension MedicinesViewController: UITableViewDataSource {
         let genericName = viewModel.medicines[indexPath.row].genericName
         let strength = viewModel.medicines[indexPath.row].strength
         let dosageType = viewModel.medicines[indexPath.row].dosageForm
-        let imageText: String = viewModel.getMedicineIconImageText(
+        let imageText: String = getMedicineIconImageText(
             dosageType: dosageType
         )
         let compressedGeneric = viewModel.compressGenericName(genericName, maxLength: 20)
@@ -151,15 +151,11 @@ extension MedicinesViewController: UITableViewDelegate {
     ) {
         let medicine = viewModel.medicines[indexPath.row]
         Task {
-            if let medicine = await viewModel.fetchMedicineById(
-                id: "\(medicine.id)"
-            ) {
-                print(medicine)
-                navigationController?.pushViewController(
-                    MedicineDetailsViewController(),
-                    animated: true
-                )
-            }
+            guard let generic = await viewModel.fetchGenericByName(genericName: medicine.genericName) else { return }
+            navigationController?.pushViewController(
+                MedicineDetailsViewController(medicine: medicine, generic: generic),
+                animated: true
+            )
         }
         tableView.deselectRow(at: indexPath, animated: true)
     }

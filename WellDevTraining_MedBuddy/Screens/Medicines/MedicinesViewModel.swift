@@ -83,23 +83,15 @@ class MedicinesViewModel {
         return nil
     }
     
-    func getMedicineIconImageText(dosageType: String) -> String {
-        if dosageType.lowercased().contains("capsule") {
-            return "capsule_1"
+    func fetchGenericByName(genericName: String) async -> Generic? {
+        let res = await APIService.shared.fetchGeneric(genericName: genericName)
+        switch res {
+        case .success(let response):
+            return response
+        case .failure(let error):
+            print(error.localizedDescription)
         }
-        if dosageType.lowercased().contains("injection") {
-            return "injection_1"
-        }
-        if dosageType.lowercased().contains("suspension") || dosageType.lowercased().contains("oral solution") {
-            return "syrup_1"
-        }
-        if dosageType.lowercased().contains("drop") {
-            return "drop_1"
-        }
-        if dosageType.lowercased().contains("inhal") {
-            return "inhaler_1"
-        }
-        return "tablet_1"
+        return nil
     }
     
     func compressGenericName(_ input: String, maxLength: Int, wordLength: Int = 4) -> String {
