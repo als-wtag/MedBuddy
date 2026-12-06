@@ -99,3 +99,19 @@ extension UIFont {
         UIFont(name: "InterTight-Regular", size: size) ?? .systemFont(ofSize: size, weight: .regular)
     }
 }
+
+extension Generic {
+    func combinedDescription() -> String {
+        let combinedMarkdownStr = """
+            \((self.description.drugClass ?? "").count == 0 ? "" : "**Drug Class** \n\(self.description.drugClass ?? "") \n\n")\
+            \((self.description.pharmacology ?? "").count == 0 ? "" : "**Pharmacology** \n\(self.description.pharmacology ?? "") \n\n")\
+            \((self.description.administration ?? "").count == 0 ? "" : "**Administration** \n\(self.description.administration ?? "") \n\n")\
+            \((self.description.interaction ?? "").count == 0 ? "" : "**Interaction** \n\(self.description.interaction ?? "") \n\n")\
+            \((self.description.contraindications ?? "").count == 0 ? "" : "**Contraindications** \n\(self.description.contraindications ?? "") \n\n")\
+            \((self.description.precautions ?? "").count == 0 ? "" : "**Precautions** \n\(self.description.precautions ?? "") \n\n")\
+            \((self.description.overdoseEffects ?? "").count == 0 ? "" : "**Overdose Effects** \n\(self.description.overdoseEffects ?? "") \n\n")\
+            \((self.description.storageConditions ?? "").count == 0 ? "" : "**Storage Conditions** \n\(self.description.storageConditions ?? "") \n\n")
+            """
+        return combinedMarkdownStr
+    }
+}

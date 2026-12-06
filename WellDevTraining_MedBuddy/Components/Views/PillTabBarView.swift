@@ -1,0 +1,102 @@
+import UIKit
+
+final class PillTabBarView: UIView {
+    
+    private let tabsWrapperStack = UIStackView()
+    private var tabButtons: [UIButton] = []
+    private var selectedIndex: Int = 0
+    private let containerBgColor = UIColor(hex: "#f2f5fa")
+    private let activeTabBgColor = UIColor(hex: "#1c61fd")
+    private let inactiveTextColor = UIColor.darkGray
+    private let containerPadding: CGFloat = 4
+    private let innerCornerRadius: CGFloat = 12
+    var onTabSelected: ((Int) -> Void)?
+    
+    init(titles: [String]) {
+        super.init(frame: .zero)
+        setupView()
+        setupTabsWrapperStack()
+        setupTabButtons(titles: titles)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    private func setupView() {
+        backgroundColor = containerBgColor
+        layer.cornerRadius = innerCornerRadius + containerPadding
+        layer.cornerCurve = .continuous
+        clipsToBounds = true
+        addSubviews()
+    }
+    
+    private func addSubviews() {
+        addSubview(tabsWrapperStack)
+    }
+    
+    private func setupTabsWrapperStack() {
+        tabsWrapperStack.axis = .horizontal
+        tabsWrapperStack.distribution = .fillProportionally
+        tabsWrapperStack.spacing = 4
+        tabsWrapperStack.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            tabsWrapperStack.topAnchor.constraint(equalTo: topAnchor, constant: containerPadding),
+            tabsWrapperStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -containerPadding),
+            tabsWrapperStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: containerPadding),
+            tabsWrapperStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -containerPadding)
+        ])
+    }
+    
+    private func setupTabButtons(titles: [String]) {
+        for (index, title) in titles.enumerated() {
+            var config = UIButton.Configuration.plain()
+            config.title = title
+            config.cornerStyle = .fixed
+            config.background.cornerRadius = innerCornerRadius
+            config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
+            
+            var titleAttr = AttributedString(title)
+            titleAttr.font = UIFont.PlusJakartaSansMedium(size: 13)
+            config.attributedTitle = titleAttr
+            
+            let button = UIButton(configuration: config)
+            button.tag = index
+            button.addTarget(self, action: #selector(didTapTabButton(_:)), for: .touchUpInside)
+            
+            tabButtons.append(button)
+            tabsWrapperStack.addArrangedSubview(button)
+        }
+        updateSelection(animated: false)
+    }
+    
+    @objc private func didTapTabButton(_ sender: UIButton) {
+        guard sender.tag != selectedIndex else { return }
+        selectedIndex = sender.tag
+        updateSelection(animated: true)
+        onTabSelected?(selectedIndex)
+    }
+    
+    private func updateSelection(animated: Bool) {
+        let updates = {
+            for (index, button) in self.tabButtons.enumerated() {
+                let isSelected = (index == self.selectedIndex)
+                var config = button.configuration
+                config?.background.backgroundColor = isSelected ? self.activeTabBgColor : .clear
+                config?.baseForegroundColor = isSelected ? .white : self.inactiveTextColor
+                
+                if var attrTitle = config?.attributedTitle {
+                    attrTitle.font = isSelected ? UIFont.PlusJakartaSansSemiBold(size: 13) : UIFont.PlusJakartaSansMedium(size: 13)
+                    config?.attributedTitle = attrTitle
+                }
+                button.configuration = config
+            }
+        }
+        
+        if animated {
+            UIView.animate(withDuration: 0.25, delay: 0, options: .curveEaseInOut, animations: updates)
+        } else {
+            updates()
+        }
+    }
+}
