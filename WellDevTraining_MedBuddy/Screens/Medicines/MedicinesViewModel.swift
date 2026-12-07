@@ -19,6 +19,12 @@ class MedicinesViewModel {
         currentQuery = ""
         fetchNextPage()
     }
+    
+    private let service: MedicinesServiceProtocol & GenericsServiceProtocol
+    
+    init(service: MedicinesServiceProtocol & GenericsServiceProtocol = APIService.shared) {
+        self.service = service
+    }
 
     func searchMedicines(brandName: String) {
         let query = brandName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -40,12 +46,12 @@ class MedicinesViewModel {
         Task {
             let result: Result<MedicinesResponse, Error>
             if query.isEmpty {
-                result = await APIService.shared.fetchMedicines(
+                result = await service.fetchMedicines(
                     page: page,
                     limit: 20
                 )
             } else {
-                result = await APIService.shared.searchMedicines(
+                result = await service.searchMedicines(
                     brandName: query,
                     page: page,
                     limit: 20
@@ -73,7 +79,7 @@ class MedicinesViewModel {
     }
 
     func fetchMedicineById(id: String) async -> Medicine? {
-        let res = await APIService.shared.fetchMedicine(id: id)
+        let res = await service.fetchMedicine(id: id)
         switch res {
         case .success(let response):
             return response
@@ -83,23 +89,15 @@ class MedicinesViewModel {
         return nil
     }
     
-    func getMedicineIconImageText(dosageType: String) -> String {
-        if dosageType.lowercased().contains("capsule") {
-            return "capsule_1"
+    func fetchGenericByName(genericName: String) async -> Generic? {
+        let res = await service.fetchGeneric(genericName: genericName)
+        switch res {
+        case .success(let response):
+            return response
+        case .failure(let error):
+            print(error.localizedDescription)
         }
-        if dosageType.lowercased().contains("injection") {
-            return "injection_1"
-        }
-        if dosageType.lowercased().contains("suspension") || dosageType.lowercased().contains("oral solution") {
-            return "syrup_1"
-        }
-        if dosageType.lowercased().contains("drop") {
-            return "drop_1"
-        }
-        if dosageType.lowercased().contains("inhal") {
-            return "inhaler_1"
-        }
-        return "tablet_1"
+        return nil
     }
     
     func compressGenericName(_ input: String, maxLength: Int, wordLength: Int = 4) -> String {

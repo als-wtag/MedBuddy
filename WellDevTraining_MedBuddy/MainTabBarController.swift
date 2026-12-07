@@ -8,6 +8,14 @@ class MainTabBarController: UITabBarController {
     }
     
     private func setupTabs() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithDefaultBackground()
+        appearance.backgroundEffect = UIBlurEffect(style: .systemThinMaterial)
+        appearance.backgroundColor = UIColor.systemBackground.withAlphaComponent(0.2)
+        tabBar.standardAppearance = appearance
+        tabBar.scrollEdgeAppearance = appearance
+        tabBar.isTranslucent = true
+
         let dashboardViewController = DashboardViewController()
         let medicinesViewController = MedicinesViewController()
         let calendarViewController = CalendarViewController()
