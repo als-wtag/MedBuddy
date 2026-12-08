@@ -9,7 +9,6 @@ final class LinkButton: UIButton {
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        setupConfiguration(title: title(for: .normal) ?? "", systemImageName: nil)
     }
 
     private func setupConfiguration(title: String, systemImageName: String?) {
@@ -17,13 +16,13 @@ final class LinkButton: UIButton {
         config.title = title
         config.image = UIImage(systemName: "chevron.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
-            pointSize: 16,
+            pointSize: linkButtonImageSize,
             weight: .regular,
             scale: .default
         )
         config.imagePlacement = .trailing
-        config.imagePadding = 4
-        config.baseForegroundColor = UIColor(hex: "#1c61fd")
+        config.imagePadding = linkButtonImagePadding
+        config.baseForegroundColor = .primary
         config.contentInsets = .zero
         self.configuration = config
         self.contentHorizontalAlignment = .center
@@ -33,14 +32,14 @@ final class LinkButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(0.8)
+            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(nearSolidOpacity)
             config.baseForegroundColor = .white
         case .disabled:
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
         default:
             config.baseBackgroundColor = .white
-            config.baseForegroundColor = UIColor(hex: "#1c61fd")
+            config.baseForegroundColor = .primary
         }
 
         self.configuration = config

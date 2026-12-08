@@ -9,7 +9,7 @@ class LoadingSpinnerAlert {
         alert.view.addSubview(spinner)
         NSLayoutConstraint.activate([
             spinner.centerYAnchor.constraint(equalTo: alert.view.centerYAnchor),
-            spinner.leadingAnchor.constraint(equalTo: alert.view.leadingAnchor, constant: 20)
+            spinner.leadingAnchor.constraint(equalTo: alert.view.leadingAnchor, constant: largePadding)
         ])
         return alert
     }

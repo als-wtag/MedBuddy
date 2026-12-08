@@ -13,7 +13,7 @@ class TableSectionHeader: UITableViewHeaderFooterView {
     required init?(coder: NSCoder) { fatalError() }
     
     private func setupViews() {
-        titleLabel.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+        titleLabel.font = UIFont.systemFont(ofSize: tableSectionFontSize, weight: .semibold)
         
         let stack = UIStackView(arrangedSubviews: [titleLabel])
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -22,8 +22,8 @@ class TableSectionHeader: UITableViewHeaderFooterView {
         NSLayoutConstraint.activate([
             stack.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
             stack.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
-            stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 0),
-            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: 0),
+            stack.topAnchor.constraint(equalTo: contentView.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
         ])
     }
     

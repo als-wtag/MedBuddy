@@ -13,7 +13,6 @@ class BlueWhiteGradientView: UIView {
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        configureGradient()
     }
 
     private func configureGradient() {
@@ -22,7 +21,7 @@ class BlueWhiteGradientView: UIView {
             UIColor.systemBlue.cgColor,
             UIColor.white.cgColor
         ]
-        gradientLayer.startPoint = CGPoint(x: 0.5, y: 0.0)
-        gradientLayer.endPoint = CGPoint(x: 0.5, y: 0.6)
+        gradientLayer.startPoint = gradientStartPoint
+        gradientLayer.endPoint = gradientEndPoint
     }
 }

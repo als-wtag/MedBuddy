@@ -25,7 +25,7 @@ class UpcomingMedicinesView: UIView {
     }
     
     func setupView() {
-        layer.cornerRadius = 25
+        layer.cornerRadius = upcomingMedicineCardCornerRadius
         backgroundColor = .systemBackground
         translatesAutoresizingMaskIntoConstraints = false
     }
@@ -37,18 +37,18 @@ class UpcomingMedicinesView: UIView {
     
     func setupTopStack() {
         cardLabel.text = "Upcoming Medicines"
-        cardLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+        cardLabel.font = UIFont.systemFont(ofSize: upcomingMedicineCardLabelFontSize, weight: .bold)
         topStack.translatesAutoresizingMaskIntoConstraints = false
         topStack.axis = .horizontal
         topStack.addArrangedSubview(cardLabel)
         topStack.addArrangedSubview(seeAllButton)
         topStack.alignment = .center
         topStack.distribution = .equalSpacing
-        topStack.heightAnchor.constraint(equalToConstant: 24).isActive = true
+        topStack.heightAnchor.constraint(equalToConstant: upcomingMedicineCardTopStackHeight).isActive = true
         NSLayoutConstraint.activate([
-            topStack.topAnchor.constraint(equalTo: topAnchor, constant: 20),
-            topStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
-            topStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20)
+            topStack.topAnchor.constraint(equalTo: topAnchor, constant: largePadding),
+            topStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: largePadding),
+            topStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -largePadding)
         ])
     }
     
@@ -56,15 +56,15 @@ class UpcomingMedicinesView: UIView {
         upcomingMedicinesTable.register(TableSectionHeader.self, forHeaderFooterViewReuseIdentifier: TableSectionHeader.reuseIdentifier)
         upcomingMedicinesTable.dataSource = self
         upcomingMedicinesTable.delegate = self
-        upcomingMedicinesTable.rowHeight = 80
+        upcomingMedicinesTable.rowHeight = medicineRowViewHeight
         upcomingMedicinesTable.translatesAutoresizingMaskIntoConstraints = false
         upcomingMedicinesTable.sectionHeaderTopPadding = 0
         upcomingMedicinesTable.separatorStyle = .none
         sections = [Section(title: "Later Today", items: ["Napa"]), Section(title: "Tomorrow", items: ["Ace", "Sergel"])]
         NSLayoutConstraint.activate([
-            upcomingMedicinesTable.topAnchor.constraint(equalTo: topStack.bottomAnchor, constant: 12),
-            upcomingMedicinesTable.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
-            upcomingMedicinesTable.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
+            upcomingMedicinesTable.topAnchor.constraint(equalTo: topStack.bottomAnchor, constant: standardPadding),
+            upcomingMedicinesTable.leadingAnchor.constraint(equalTo: leadingAnchor, constant: largePadding),
+            upcomingMedicinesTable.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -largePadding),
             upcomingMedicinesTable.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
@@ -105,6 +105,6 @@ extension UpcomingMedicinesView: UITableViewDelegate {
     }
 
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return 20
+        return tableSectionHeight
     }
 }
