@@ -1,6 +1,6 @@
 import Foundation
 
-class MedicinesViewModel {
+final class MedicinesViewModel {
     var medicines: [Medicine] = []
     private(set) var pagination: Pagination?
     private(set) var isLoading = false
