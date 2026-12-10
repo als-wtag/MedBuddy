@@ -17,12 +17,12 @@ class NotificationIconView: UIView {
 
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = UIColor.white.withAlphaComponent(0.16)
-        layer.cornerRadius = 24
+        backgroundColor = UIColor.white.withAlphaComponent(Constants.Opacity.op20)
+        layer.cornerRadius = Constants.Radius.rd24
         clipsToBounds = false
         NSLayoutConstraint.activate([
-            widthAnchor.constraint(equalToConstant: 48),
-            heightAnchor.constraint(equalToConstant: 48),
+            widthAnchor.constraint(equalToConstant: Constants.Height.ht48),
+            heightAnchor.constraint(equalToConstant: Constants.Height.ht48),
 
         ])
         addSubViews()
@@ -45,34 +45,34 @@ class NotificationIconView: UIView {
         NSLayoutConstraint.activate([
             iconImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
             iconImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
-            iconImageView.widthAnchor.constraint(equalToConstant: 26),
-            iconImageView.heightAnchor.constraint(equalToConstant: 26),
+            iconImageView.widthAnchor.constraint(equalToConstant: Constants.Height.ht26),
+            iconImageView.heightAnchor.constraint(equalToConstant: Constants.Height.ht26),
         ])
     }
 
     private func setupBadgeView() {
         badgeView.translatesAutoresizingMaskIntoConstraints = false
         badgeView.backgroundColor = .systemRed
-        badgeView.layer.cornerRadius = 10
+        badgeView.layer.cornerRadius = Constants.Radius.rd10
         NSLayoutConstraint.activate([
-            badgeView.topAnchor.constraint(equalTo: topAnchor, constant: -2),
-            badgeView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 2),
-            badgeView.heightAnchor.constraint(equalToConstant: 20),
-            badgeView.widthAnchor.constraint(greaterThanOrEqualToConstant: 20),
+            badgeView.topAnchor.constraint(equalTo: topAnchor, constant: -Constants.Padding.pd2),
+            badgeView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: Constants.Padding.pd2),
+            badgeView.heightAnchor.constraint(equalToConstant: Constants.Padding.pd20),
+            badgeView.widthAnchor.constraint(greaterThanOrEqualToConstant: Constants.Padding.pd20),
         ])
     }
 
     private func setupBadgeLabel() {
         badgeLabel.translatesAutoresizingMaskIntoConstraints = false
         badgeLabel.textColor = .white
-        badgeLabel.font = UIFont.PlusJakartaSansBold(size: 12)
+        badgeLabel.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft12)
         badgeLabel.textAlignment = .center
         badgeLabel.adjustsFontSizeToFitWidth = true
         NSLayoutConstraint.activate([
             badgeLabel.topAnchor.constraint(equalTo: badgeView.topAnchor),
             badgeLabel.bottomAnchor.constraint(equalTo: badgeView.bottomAnchor),
-            badgeLabel.leadingAnchor.constraint(equalTo: badgeView.leadingAnchor, constant: 4),
-            badgeLabel.trailingAnchor.constraint(equalTo: badgeView.trailingAnchor, constant: -4)
+            badgeLabel.leadingAnchor.constraint(equalTo: badgeView.leadingAnchor, constant: Constants.Padding.pd4),
+            badgeLabel.trailingAnchor.constraint(equalTo: badgeView.trailingAnchor, constant: -Constants.Padding.pd4)
         ])
     }
     

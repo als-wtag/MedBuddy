@@ -21,8 +21,8 @@ class UpcomingMedicinesView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func setupView() {
-        layer.cornerRadius = Constants.Radius.rd25
+    private func setupView() {
+        layer.cornerRadius = Constants.Radius.rd10
         backgroundColor = .systemBackground
         translatesAutoresizingMaskIntoConstraints = false
     }
@@ -34,7 +34,7 @@ class UpcomingMedicinesView: UIView {
     
     private func setupTopStack() {
         cardLabel.text = "Upcoming Medicines"
-        cardLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft20, weight: .bold)
+        cardLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft19)
         topStack.translatesAutoresizingMaskIntoConstraints = false
         topStack.axis = .horizontal
         topStack.addArrangedSubview(cardLabel)
@@ -42,7 +42,7 @@ class UpcomingMedicinesView: UIView {
         seeAllButton.configure(image: UIImage(systemName: "chevron.right"))
         topStack.alignment = .center
         topStack.distribution = .equalSpacing
-        topStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
+        topStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht25).isActive = true
         NSLayoutConstraint.activate([
             topStack.topAnchor.constraint(equalTo: topAnchor, constant: Constants.Padding.pd20),
             topStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
@@ -91,7 +91,7 @@ extension UpcomingMedicinesView: UITableViewDataSource {
         let cell = UITableViewCell()
         cell.backgroundColor = .systemBackground
         let contents = MedicineRowView()
-        contents.configure(title: sections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength")
+        contents.configure(title: sections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength", strength: "100 mg")
         cell.contentView.addSubview(contents)
         cell.accessoryType = .disclosureIndicator
         return cell
@@ -111,9 +111,5 @@ extension UpcomingMedicinesView: UITableViewDelegate {
         }
         header.configure(title: sections[section].title, image: sections[section].image)
         return header
-    }
-
-    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return Constants.Height.ht20
     }
 }
