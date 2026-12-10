@@ -23,7 +23,7 @@ class UpNextCardView: UIView {
     
     private func setupView() {
         backgroundColor = .systemBackground
-        layer.cornerRadius = Constants.Radius.rd25
+        layer.cornerRadius = Constants.Radius.rd10
         translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -48,7 +48,7 @@ class UpNextCardView: UIView {
     
     private func setupTopStack() {
         cardLabel.text = "Up Next"
-        cardLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft22, weight: .bold)
+        cardLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft21)
         headerStack.translatesAutoresizingMaskIntoConstraints = false
         headerStack.axis = .horizontal
         headerStack.addArrangedSubview(cardLabel)

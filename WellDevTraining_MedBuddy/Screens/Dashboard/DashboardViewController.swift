@@ -13,7 +13,6 @@ class DashboardViewController: UIViewController {
         setupGreetingCard()
         setupUpNextCard()
         setupUpcomingMedicineCard()
-
     }
 
     private func addSubviews() {
@@ -21,21 +20,26 @@ class DashboardViewController: UIViewController {
         view.addSubview(upNextCard)
         view.addSubview(upcomingMedicinesCard)
     }
+    
+    @objc func didTapProfile() {
+        tabBarController?.selectedIndex = 3
+    }
 
     private func setupGreetingCard() {
-        greetingCard.configure(text: "Hello,\nMinhaj", notificationCount: 2)
+        greetingCard.configure(text: "Hello, Minhaj", notificationCount: 2,
+                               profileTapAction: UITapGestureRecognizer(target: self, action: #selector(didTapProfile)))
         NSLayoutConstraint.activate([
             greetingCard.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor,
-                constant: -20
+                constant: -Constants.Padding.pd20
             ),
             greetingCard.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             greetingCard.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
         ])
     }
@@ -44,15 +48,15 @@ class DashboardViewController: UIViewController {
         NSLayoutConstraint.activate([
             upNextCard.topAnchor.constraint(
                 equalTo: greetingCard.bottomAnchor,
-                constant: 20
+                constant: Constants.Padding.pd20
             ),
             upNextCard.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             upNextCard.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
         ])
     }
@@ -62,27 +66,27 @@ class DashboardViewController: UIViewController {
             Section(
                 title: "Later Today",
                 image: UIImage(systemName: "sun.righthalf.filled"),
-                items: ["Etorix 80"]
+                items: ["Etorix"]
             ),
             Section(
                 title: "Tomorrow",
                 image: UIImage(systemName: "calendar.badge.clock"),
-                items: ["Ace XR", "Sergel 20"]
+                items: ["Ace XR", "Sergel"]
             ),
         ]
         upcomingMedicinesCard.configureSections(sections: sections)
         NSLayoutConstraint.activate([
             upcomingMedicinesCard.topAnchor.constraint(
                 equalTo: upNextCard.bottomAnchor,
-                constant: 10
+                constant: Constants.Padding.pd10
             ),
             upcomingMedicinesCard.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             upcomingMedicinesCard.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             upcomingMedicinesCard.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor,
