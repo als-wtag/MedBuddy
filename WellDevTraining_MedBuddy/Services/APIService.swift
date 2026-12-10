@@ -1,6 +1,6 @@
 import Foundation
 
-final class APIService {
+final class APIService: MedicinesServiceProtocol, GenericsServiceProtocol {
 
     static let shared = APIService()
 
@@ -20,23 +20,23 @@ final class APIService {
     ) async -> Result<T, Error> {
 
         var endpoint = baseURL
-        
-
         for component in path {
             endpoint.appendPathComponent(component)
         }
-
+        
         guard var components = URLComponents(
             url: endpoint,
             resolvingAgainstBaseURL: false
         ) else {
             return .failure(APIError.invalidURL)
         }
-
+        
         if !queryItems.isEmpty {
             components.queryItems = queryItems
+            components.percentEncodedQuery = components.percentEncodedQuery?
+                .replacingOccurrences(of: "+", with: "%2B")
         }
-
+        
         guard let url = components.url else {
             return .failure(APIError.invalidURL)
         }
@@ -71,7 +71,7 @@ final class APIService {
 
     func fetchMedicines(
         page: Int = 1,
-        limit: Int = 20
+        limit: Int = Constants.Pagination.defaultLimit
     ) async -> Result<MedicinesResponse, Error> {
 
         return await request(
@@ -86,7 +86,7 @@ final class APIService {
     func searchMedicines(
         brandName: String,
         page: Int = 1,
-        limit: Int = 20
+        limit: Int = Constants.Pagination.defaultLimit
     ) async -> Result<MedicinesResponse, Error> {
 
         return await request(
@@ -102,7 +102,7 @@ final class APIService {
     func fetchAlternatives(
         brandName: String,
         page: Int = 1,
-        limit: Int = 20
+        limit: Int = Constants.Pagination.defaultLimit
     ) async -> Result<MedicinesResponse, Error> {
 
         return await request(
@@ -118,7 +118,7 @@ final class APIService {
     func fetchAlternatives(
         medicineID: String,
         page: Int = 1,
-        limit: Int = 20
+        limit: Int = Constants.Pagination.defaultLimit
     ) async -> Result<MedicinesResponse, Error> {
 
         return await request(
@@ -141,12 +141,13 @@ final class APIService {
 
     func fetchGeneric(
         genericName: String
-    ) async -> Result<GenericResponse, Error> {
+    ) async -> Result<Generic, Error> {
 
         return await request(
             path: ["generics"],
             queryItems: [
-                URLQueryItem(name: "generic_name", value: genericName)
+                URLQueryItem(name: "generic_name", value: genericName),
+                URLQueryItem(name: "markdown", value: "1"),
             ]
         )
     }
