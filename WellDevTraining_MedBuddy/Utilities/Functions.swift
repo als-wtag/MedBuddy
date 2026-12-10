@@ -2,19 +2,19 @@ import Foundation
 
 func getMedicineIconImageText(dosageType: String) -> String {
     if dosageType.lowercased().contains("capsule") {
-        return "capsule_1"
+        return "capsuleJar"
     }
     if dosageType.lowercased().contains("injection") {
-        return "injection_1"
+        return "injection"
     }
     if dosageType.lowercased().contains("suspension") || dosageType.lowercased().contains("oral solution") {
-        return "syrup_1"
+        return "syrup"
     }
     if dosageType.lowercased().contains("drop") {
-        return "drop_1"
+        return "drop"
     }
     if dosageType.lowercased().contains("inhal") {
-        return "inhaler_1"
+        return "inhaler"
     }
-    return "tablet_1"
+    return "tablet"
 }
