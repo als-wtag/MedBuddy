@@ -18,6 +18,7 @@ class MainTabBarController: UITabBarController {
 
         let dashboardViewController = DashboardViewController()
         let medicinesViewController = MedicinesViewController()
+        let medicationPlansViewController = MedicationPlansViewController()
         let calendarViewController = CalendarViewController()
         let profileViewController = ProfileViewController()
         
@@ -42,6 +43,13 @@ class MainTabBarController: UITabBarController {
             selectedImage: UIImage(systemName: "calendar")
         )
         
+        let medicationPlansNav = UINavigationController(rootViewController: medicationPlansViewController)
+        medicationPlansNav.tabBarItem = UITabBarItem(
+            title: "Plans",
+            image: UIImage(systemName: "checklist"),
+            selectedImage: UIImage(systemName: "checklist")
+        )
+        
         let profileNav = UINavigationController(rootViewController: profileViewController)
         profileNav.tabBarItem = UITabBarItem(
             title: "Profile",
@@ -49,6 +57,6 @@ class MainTabBarController: UITabBarController {
             selectedImage: UIImage(systemName: "person.fill")
         )
         
-        setViewControllers([dashboardNav, medicinesNav, calendarNav, profileNav], animated: true)
+        setViewControllers([dashboardNav, medicinesNav, medicationPlansNav, calendarNav, profileNav], animated: true)
     }
 }
