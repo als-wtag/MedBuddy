@@ -49,4 +49,3 @@ extension UIFont {
         UIFont(name: "InterTight-Regular", size: size) ?? .systemFont(ofSize: size, weight: .regular)
     }
 }
-

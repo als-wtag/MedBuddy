@@ -1,17 +1,17 @@
 import UIKit
 
 class LoadingSpinnerAlert {
-    static func loadingAlert(message: String = "Please wait...") -> UIAlertController {
-        let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+    static func loadingAlert(message: String = "Please wait...", view: UIView) -> UIActivityIndicatorView {
         let spinner = UIActivityIndicatorView(style: .medium)
+        spinner.isHidden = true
         spinner.translatesAutoresizingMaskIntoConstraints = false
         spinner.startAnimating()
-        alert.view.addSubview(spinner)
+        view.addSubview(spinner)
         NSLayoutConstraint.activate([
-            spinner.centerYAnchor.constraint(equalTo: alert.view.centerYAnchor),
-            spinner.leadingAnchor.constraint(equalTo: alert.view.leadingAnchor, constant: Constants.Padding.pd20)
+            spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
-        return alert
+        return spinner
     }
 }
 
