@@ -25,11 +25,11 @@ class MedicinesViewController: UIViewController {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()
         appearance.largeTitleTextAttributes = [
-            .font: UIFont.PlusJakartaSansMedium(size: 34),
+            .font: UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft34),
             .foregroundColor: UIColor.label,
         ]
         appearance.titleTextAttributes = [
-            .font: UIFont.PlusJakartaSansMedium(size: 17),
+            .font: UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft17),
             .foregroundColor: UIColor.label,
         ]
         navigationItem.standardAppearance = appearance
@@ -53,11 +53,11 @@ class MedicinesViewController: UIViewController {
             ),
             searchBar.leadingAnchor.constraint(
                 equalTo: view.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             searchBar.trailingAnchor.constraint(
                 equalTo: view.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
         ])
     }
@@ -71,24 +71,24 @@ class MedicinesViewController: UIViewController {
     private func setupMedicineTable() {
         medicineTable.dataSource = self
         medicineTable.delegate = self
-        medicineTable.rowHeight = 80
+        medicineTable.rowHeight = Constants.Height.ht80
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineTable.topAnchor.constraint(
                 equalTo: searchBar.bottomAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             medicineTable.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             medicineTable.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             medicineTable.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor,
-                constant: -10
+                constant: -Constants.Padding.pd10
             ),
         ])
         viewModel.onResultsReset = { @MainActor [weak self] in
@@ -128,7 +128,7 @@ extension MedicinesViewController: UITableViewDataSource {
         let genericName = viewModel.medicines[indexPath.row].genericName
         let strength = viewModel.medicines[indexPath.row].strength
         let dosageType = viewModel.medicines[indexPath.row].dosageForm
-        let imageText: String = viewModel.getMedicineIconImageText(
+        let imageText: String = IconsProvider.getMedicineIconImageText(
             dosageType: dosageType
         )
         let compressedGeneric = viewModel.compressGenericName(genericName, maxLength: 20)

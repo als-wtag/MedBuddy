@@ -23,12 +23,14 @@ struct Constants {
         static let ft14 = 14.0
         static let ft15 = 15.0
         static let ft16 = 16.0
+        static let ft17 = 17.0
         static let ft18 = 18.0
         static let ft19 = 19.0
         static let ft20 = 20.0
         static let ft21 = 21.0
         static let ft22 = 22.0
         static let ft25 = 25.0
+        static let ft34 = 34.0
     }
     
     struct Height {
@@ -67,5 +69,9 @@ struct Constants {
     struct NumberOfLines {
         static let ln1 = 1
         static let ln2 = 2
+    }
+    
+    struct Pagination {
+        static let defaultLimit = 20
     }
 }
