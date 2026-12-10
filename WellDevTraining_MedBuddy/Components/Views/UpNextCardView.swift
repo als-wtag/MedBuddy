@@ -4,7 +4,7 @@ class UpNextCardView: UIView {
     private let wraperStack = UIStackView()
     private let headerStack = UIStackView()
     private let cardLabel = UILabel()
-    private let seeAllButton = LinkButton(title: "See All")
+    private let seeAllButton = LinkButton(title: "1 of 3")
     private let medicineInfo = MedicineRowView()
     private let actionButtonsStack = UIStackView()
     
@@ -23,7 +23,7 @@ class UpNextCardView: UIView {
     
     private func setupView() {
         backgroundColor = .systemBackground
-        layer.cornerRadius = Constants.Radius.rd25
+        layer.cornerRadius = Constants.Radius.rd10
         translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -48,11 +48,12 @@ class UpNextCardView: UIView {
     
     private func setupTopStack() {
         cardLabel.text = "Up Next"
-        cardLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft22, weight: .bold)
+        cardLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft21)
         headerStack.translatesAutoresizingMaskIntoConstraints = false
         headerStack.axis = .horizontal
         headerStack.addArrangedSubview(cardLabel)
         headerStack.addArrangedSubview(seeAllButton)
+        seeAllButton.configure(image: UIImage(systemName: "arrow.up.forward"))
         headerStack.alignment = .center
         headerStack.distribution = .equalSpacing
         headerStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
