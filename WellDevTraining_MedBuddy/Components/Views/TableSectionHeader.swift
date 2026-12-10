@@ -13,7 +13,7 @@ class TableSectionHeader: UITableViewHeaderFooterView {
     required init?(coder: NSCoder) { fatalError() }
     
     private func setupViews() {
-        titleLabel.font = UIFont.systemFont(ofSize: tableSectionFontSize, weight: .semibold)
+        titleLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft18, weight: .semibold)
         
         let stack = UIStackView(arrangedSubviews: [titleLabel])
         stack.translatesAutoresizingMaskIntoConstraints = false

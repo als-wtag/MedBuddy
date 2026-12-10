@@ -16,12 +16,12 @@ final class LinkButton: UIButton {
         config.title = title
         config.image = UIImage(systemName: "chevron.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
-            pointSize: linkButtonImageSize,
+            pointSize: Constants.ImageSize.im16,
             weight: .regular,
             scale: .default
         )
         config.imagePlacement = .trailing
-        config.imagePadding = linkButtonImagePadding
+        config.imagePadding = Constants.Padding.pd4
         config.baseForegroundColor = .primary
         config.contentInsets = .zero
         self.configuration = config
@@ -32,7 +32,7 @@ final class LinkButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(nearSolidOpacity)
+            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(Constants.Opacity.op80)
             config.baseForegroundColor = .white
         case .disabled:
             config.baseBackgroundColor = .systemGray4

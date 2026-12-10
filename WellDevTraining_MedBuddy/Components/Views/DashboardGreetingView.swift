@@ -8,7 +8,7 @@ class DashboardGreetingView: UIView {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(equalToConstant: dashboardGreetingHeight)
+            heightAnchor.constraint(equalToConstant: Constants.Height.ht60)
         ])
         addSubviews()
         setupGreetingText()
@@ -24,17 +24,17 @@ class DashboardGreetingView: UIView {
     
     private func setupGreetingText() {
         greetingText.text = "Hello,\nSarowar!"
-        greetingText.numberOfLines = dashboardGreetingNumberOfLines
+        greetingText.numberOfLines = Constants.NumberOfLines.ln2
         greetingText.textColor = .label
-        greetingText.font = UIFont.systemFont(ofSize: dashboardGreetingFontSize, weight: .bold)
+        greetingText.font = UIFont.systemFont(ofSize: Constants.FontSize.ft25, weight: .bold)
         greetingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             greetingText.topAnchor.constraint(equalTo: topAnchor),
-            greetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: standardPadding)
+            greetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
         ])
     }
     
-    func configure(text: String, color: UIColor = .label, fontSize: Double = dashboardGreetingFontSize) {
+    func configure(text: String, color: UIColor = .label, fontSize: Double = Constants.FontSize.ft25) {
         greetingText.text = text
         greetingText.textColor = color
         greetingText.font = UIFont.systemFont(ofSize: CGFloat(fontSize), weight: .bold)

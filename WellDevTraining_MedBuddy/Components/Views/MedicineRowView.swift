@@ -21,7 +21,7 @@ class MedicineRowView: UIView {
     
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([heightAnchor.constraint(equalToConstant: medicineRowViewHeight)])
+        NSLayoutConstraint.activate([heightAnchor.constraint(equalToConstant: Constants.Height.ht80)])
     }
     
     private func addSubviews() {
@@ -33,20 +33,20 @@ class MedicineRowView: UIView {
         medicineIcon.translatesAutoresizingMaskIntoConstraints = false
         medicineIcon.image = UIImage.tablet
         NSLayoutConstraint.activate([
-            medicineIcon.heightAnchor.constraint(equalToConstant: medicineIconHeight),
-            medicineIcon.widthAnchor.constraint(equalToConstant: medicineIconHeight),
-            medicineIcon.leadingAnchor.constraint(equalTo: leadingAnchor, constant: largePadding),
+            medicineIcon.heightAnchor.constraint(equalToConstant: Constants.Height.ht60),
+            medicineIcon.widthAnchor.constraint(equalToConstant: Constants.Height.ht60),
+            medicineIcon.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
             medicineIcon.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
     
     private func setupMedicineLabel() {
-        medicineLabel.font = UIFont.systemFont(ofSize: medicineLabelFontSize, weight: .semibold)
+        medicineLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft16, weight: .semibold)
         medicineLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
     private func setupMedicineSubLabel() {
-        medicineSubLabel.font = UIFont.systemFont(ofSize: medicineSubLabelFontSize, weight: .regular)
+        medicineSubLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft16, weight: .regular)
         medicineSubLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -58,7 +58,7 @@ class MedicineRowView: UIView {
         medicineTextWraper.addArrangedSubview(medicineLabel)
         medicineTextWraper.addArrangedSubview(medicineSubLabel)
         NSLayoutConstraint.activate([
-            medicineTextWraper.leadingAnchor.constraint(equalTo: medicineIcon.trailingAnchor, constant: medicineTextWraperPadding),
+            medicineTextWraper.leadingAnchor.constraint(equalTo: medicineIcon.trailingAnchor, constant: Constants.Padding.pd24),
             medicineTextWraper.centerYAnchor.constraint(equalTo: centerYAnchor),
         ])
     }

@@ -21,7 +21,7 @@ class BlueWhiteGradientView: UIView {
             UIColor.systemBlue.cgColor,
             UIColor.white.cgColor
         ]
-        gradientLayer.startPoint = gradientStartPoint
-        gradientLayer.endPoint = gradientEndPoint
+        gradientLayer.startPoint = CGPoint(x: 0.5, y: 0.0)
+        gradientLayer.endPoint = CGPoint(x: 0.5, y: 0.6)
     }
 }

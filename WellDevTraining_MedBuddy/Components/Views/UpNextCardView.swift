@@ -23,7 +23,7 @@ class UpNextCardView: UIView {
     
     private func setupView() {
         backgroundColor = .systemBackground
-        layer.cornerRadius = upcomingMedicineCardCornerRadius
+        layer.cornerRadius = Constants.Radius.rd25
         translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -35,36 +35,36 @@ class UpNextCardView: UIView {
         wraperStack.translatesAutoresizingMaskIntoConstraints = false
         wraperStack.axis = .vertical
         NSLayoutConstraint.activate([
-            wraperStack.topAnchor.constraint(equalTo: topAnchor, constant: largePadding),
-            wraperStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: largePadding),
-            wraperStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -largePadding),
-            wraperStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -largePadding),
+            wraperStack.topAnchor.constraint(equalTo: topAnchor, constant: Constants.Padding.pd20),
+            wraperStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
+            wraperStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd20),
+            wraperStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Constants.Padding.pd20),
         ])
         wraperStack.addArrangedSubview(headerStack)
         wraperStack.addArrangedSubview(medicineInfo)
         wraperStack.addArrangedSubview(actionButtonsStack)
-        wraperStack.spacing = standardPadding
+        wraperStack.spacing = Constants.Padding.pd12
     }
     
     private func setupTopStack() {
         cardLabel.text = "Up Next"
-        cardLabel.font = UIFont.systemFont(ofSize: upNextCardLabelFontSize, weight: .bold)
+        cardLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft22, weight: .bold)
         headerStack.translatesAutoresizingMaskIntoConstraints = false
         headerStack.axis = .horizontal
         headerStack.addArrangedSubview(cardLabel)
         headerStack.addArrangedSubview(seeAllButton)
         headerStack.alignment = .center
         headerStack.distribution = .equalSpacing
-        headerStack.heightAnchor.constraint(equalToConstant: upcomingMedicineCardTopStackHeight).isActive = true
+        headerStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
     }
 
     private func setupActionButtonsStack() {
         actionButtonsStack.axis = .horizontal
         actionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
-        let takeNowButton = PrimaryButton(title: "Take Now", systemImageName: "checkmark")
-        let skipButton = SecondaryButton(title: "Skip Once", systemImageName: "chevron.right.dotted.chevron.right")
+        let takeNowButton = FilledButton(style: .primary, title: "Take Now", systemImageName: "checkmark")
+        let skipButton = FilledButton(style: .secondary, title: "Skip Once", systemImageName: "chevron.right.dotted.chevron.right")
         actionButtonsStack.addArrangedSubview(takeNowButton)
         actionButtonsStack.addArrangedSubview(skipButton)
-        actionButtonsStack.spacing = standardPadding
+        actionButtonsStack.spacing = Constants.Padding.pd12
     }
 }
