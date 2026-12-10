@@ -37,7 +37,7 @@ final class FilledButton: UIButton {
         config.imagePadding = Constants.Padding.pd4
         config.buttonSize = .large
         config.cornerStyle = .fixed
-        config.background.cornerRadius = Constants.Radius.rd22
+        config.background.cornerRadius = Constants.Radius.rd10
         switch style {
         case .primary:
             config.baseBackgroundColor = .primary

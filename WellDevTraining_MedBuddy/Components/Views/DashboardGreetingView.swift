@@ -64,17 +64,13 @@ class DashboardGreetingView: UIView {
         ])
     }
     
-    private func setupStatusMessage() {
-        statusMessage.text = "You have 2 medications today"
-        statusMessage.textColor = UIColor(hex: "#FFFFFF")
-        statusMessage.font = UIFont.PlusJakartaSansRegular(size: 15)
-        statusMessage.translatesAutoresizingMaskIntoConstraints = false
+    private func setupNotificationIcon() {
         NSLayoutConstraint.activate([
             notificationIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
             notificationIcon.trailingAnchor.constraint(equalTo: profileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
-    
+
     func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
         greetingText.text = text
         greetingText.textColor = UIColor.white

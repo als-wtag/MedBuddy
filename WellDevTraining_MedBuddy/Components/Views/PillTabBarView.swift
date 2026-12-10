@@ -5,11 +5,11 @@ final class PillTabBarView: UIView {
     private let tabsWrapperStack = UIStackView()
     private var tabButtons: [UIButton] = []
     private var selectedIndex: Int = 0
-    private let containerBgColor = UIColor(hex: "#f2f5fa")
-    private let activeTabBgColor = UIColor(hex: "#1c61fd")
+    private let containerBgColor = UIColor.brightGray
+    private let activeTabBgColor = UIColor.primary
     private let inactiveTextColor = UIColor.darkGray
-    private let containerPadding: CGFloat = 4
-    private let innerCornerRadius: CGFloat = 12
+    private let containerPadding: CGFloat = Constants.Padding.pd4
+    private let innerCornerRadius: CGFloat = Constants.Radius.rd12
     var onTabSelected: ((Int) -> Void)?
     
     init(titles: [String]) {
@@ -38,7 +38,7 @@ final class PillTabBarView: UIView {
     private func setupTabsWrapperStack() {
         tabsWrapperStack.axis = .horizontal
         tabsWrapperStack.distribution = .fillProportionally
-        tabsWrapperStack.spacing = 4
+        tabsWrapperStack.spacing = Constants.Padding.pd4
         tabsWrapperStack.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             tabsWrapperStack.topAnchor.constraint(equalTo: topAnchor, constant: containerPadding),
@@ -54,10 +54,10 @@ final class PillTabBarView: UIView {
             config.title = title
             config.cornerStyle = .fixed
             config.background.cornerRadius = innerCornerRadius
-            config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
+            config.contentInsets = NSDirectionalEdgeInsets(top: Constants.Padding.pd8, leading: Constants.Padding.pd14, bottom: Constants.Padding.pd8, trailing: Constants.Padding.pd14)
             
             var titleAttr = AttributedString(title)
-            titleAttr.font = UIFont.PlusJakartaSansMedium(size: 13)
+            titleAttr.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft13)
             config.attributedTitle = titleAttr
             
             let button = UIButton(configuration: config)
@@ -86,7 +86,7 @@ final class PillTabBarView: UIView {
                 config?.baseForegroundColor = isSelected ? .white : self.inactiveTextColor
                 
                 if var attrTitle = config?.attributedTitle {
-                    attrTitle.font = isSelected ? UIFont.PlusJakartaSansSemiBold(size: 13) : UIFont.PlusJakartaSansMedium(size: 13)
+                    attrTitle.font = isSelected ? UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft13) : UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft13)
                     config?.attributedTitle = attrTitle
                 }
                 button.configuration = config

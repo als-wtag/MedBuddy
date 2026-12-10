@@ -30,23 +30,23 @@ class MedicineDetailView: UIView {
     
     private func setupHeadingIcon() {
         headingIcon.image = UIImage(systemName: "info.circle.fill")
-        headingIcon.tintColor = UIColor(hex: "#1c61fd")
+        headingIcon.tintColor = .primary
         headingIcon.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             headingIcon.topAnchor.constraint(equalTo: topAnchor),
             headingIcon.leadingAnchor.constraint(equalTo: leadingAnchor),
-            headingIcon.heightAnchor.constraint(equalToConstant: 24),
-            headingIcon.widthAnchor.constraint(equalToConstant: 24),
+            headingIcon.heightAnchor.constraint(equalToConstant: Constants.Height.ht24),
+            headingIcon.widthAnchor.constraint(equalToConstant: Constants.Height.ht24),
         ])
     }
     
     private func setupHeadingText() {
         headingText.text = "About this medicine"
-        headingText.font = UIFont.PlusJakartaSansSemiBold(size: 18)
+        headingText.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft18)
         headingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             headingText.centerYAnchor.constraint(equalTo: headingIcon.centerYAnchor),
-            headingText.leadingAnchor.constraint(equalTo: headingIcon.trailingAnchor, constant: 8),
+            headingText.leadingAnchor.constraint(equalTo: headingIcon.trailingAnchor, constant: Constants.Padding.pd8),
             headingText.trailingAnchor.constraint(equalTo: trailingAnchor)
         ])
     }
@@ -56,14 +56,14 @@ class MedicineDetailView: UIView {
         let attributedString = try! AttributedString(markdown: markdownString)
         let nsAttributedString = NSAttributedString(attributedString)
         descriptionText.attributedText = nsAttributedString
-        descriptionText.font = UIFont.PlusJakartaSansRegular(size: 14)
+        descriptionText.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
         descriptionText.numberOfLines = 0
         descriptionText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            descriptionText.topAnchor.constraint(equalTo: headingIcon.bottomAnchor, constant: 6),
+            descriptionText.topAnchor.constraint(equalTo: headingIcon.bottomAnchor, constant: Constants.Padding.pd6),
             descriptionText.leadingAnchor.constraint(equalTo: leadingAnchor),
             descriptionText.trailingAnchor.constraint(equalTo: trailingAnchor),
-            descriptionText.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -6),
+            descriptionText.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Constants.Padding.pd6),
         ])
     }
     
