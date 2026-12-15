@@ -25,7 +25,7 @@ class TextFieldView: UIView {
         fieldLabel.translatesAutoresizingMaskIntoConstraints = false
         fieldLabel.text = "Plan Name"
         fieldLabel.textColor = .black
-        fieldLabel.font = UIFont.PlusJakartaSansMedium(size: 16)
+        fieldLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft16)
         NSLayoutConstraint.activate([
             fieldLabel.topAnchor.constraint(equalTo: topAnchor, constant: 0),
             fieldLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 0),
@@ -37,10 +37,15 @@ class TextFieldView: UIView {
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.placeholder = "Diabetes medicines"
         NSLayoutConstraint.activate([
-            textField.topAnchor.constraint(equalTo: fieldLabel.bottomAnchor, constant: 6),
+            textField.topAnchor.constraint(equalTo: fieldLabel.bottomAnchor, constant: Constants.Padding.pd6),
             textField.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 0),
             textField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0),
-            textField.heightAnchor.constraint(equalToConstant: 40),
+            textField.heightAnchor.constraint(equalToConstant: Constants.Height.ht40),
         ])
+    }
+    
+    func configure(label: String = "", placeholder: String = "") {
+        fieldLabel.text = label
+        textField.placeholder = placeholder
     }
 }

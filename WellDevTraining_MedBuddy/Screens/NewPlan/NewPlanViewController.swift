@@ -1,134 +1,146 @@
 import UIKit
 
 class NewPlanViewController: UIViewController {
-
     private let nameField = TextFieldView()
-    private let wrap = ScheduledMedicinesListView()
-    private let saveButton = PrimaryButton(title: "Save Plan", systemImageName: "checkmark")
+    private let medicinesSection = ScheduledMedicinesListView()
+    private let saveButton = FilledButton(style: .primary, title: "Save Plan", systemImageName: "checkmark")
     private var addPrescriptioButton = DashedButton()
-    private let pres = PrescriptionView()
     private let prescriptionSection = PrescriptionView()
+    private let scrollView = UIScrollView()
+    private let contentsWrapper = UIView()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupView()
         addSubviews()
+        setupScrollView()
         setupNameField()
+        setupMedicinesSection()
+        setupSaveButton()
+        setupAddPrescriptionButton()
     }
 
     private func setupView() {
         view.backgroundColor = .systemBackground
-
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
         navigationItem.title = "New Plan"
-
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithTransparentBackground()
-
-        appearance.largeTitleTextAttributes = [
-            .font: UIFont.PlusJakartaSansSemiBold(size: 34),
-            .foregroundColor: UIColor.label
-        ]
-
-        appearance.titleTextAttributes = [
-            .font: UIFont.PlusJakartaSansSemiBold(size: 17),
-            .foregroundColor: UIColor.label
-        ]
-
-        navigationItem.standardAppearance = appearance
-        navigationItem.scrollEdgeAppearance = appearance
-        navigationItem.compactAppearance = appearance
     }
 
     private func addSubviews() {
-        view.addSubview(nameField)
-        view.addSubview(wrap)
-        view.addSubview(prescriptionSection)
+        view.addSubview(scrollView)
+        view.addSubview(saveButton)
+        contentsWrapper.addSubview(nameField)
+        contentsWrapper.addSubview(medicinesSection)
+        contentsWrapper.addSubview(prescriptionSection)
+    }
+    
+    private func setupScrollView() {
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.addSubview(contentsWrapper)
+        contentsWrapper.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: saveButton.topAnchor),
+            contentsWrapper.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
+            contentsWrapper.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
+            contentsWrapper.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
+            contentsWrapper.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            contentsWrapper.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
+        ])
     }
 
     private func setupNameField() {
         nameField.translatesAutoresizingMaskIntoConstraints = false
-
-        nameField.fieldLabel.text = "Plan name"
-        nameField.textField.placeholder = "Diabetes Medicines"
-
+        nameField.configure(label: "Plan name", placeholder: "Diabetes Medicines")
         NSLayoutConstraint.activate([
             nameField.topAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.topAnchor,
-                constant: 12
+                equalTo: contentsWrapper.topAnchor,
+                constant: Constants.Padding.pd6
             ),
             nameField.leadingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                equalTo: contentsWrapper.leadingAnchor,
+                constant: Constants.Padding.pd12
             ),
             nameField.trailingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                equalTo: contentsWrapper.trailingAnchor,
+                constant: -Constants.Padding.pd12
             ),
             nameField.heightAnchor.constraint(
-                equalToConstant: 64
+                equalToConstant: Constants.Height.ht64
             )
         ])
-
-        wrap.layer.cornerRadius = 12
-        wrap.layer.borderWidth = 1
-        wrap.layer.borderColor = UIColor.systemGray4.cgColor
-
-        NSLayoutConstraint.activate([
-            wrap.topAnchor.constraint(
-                equalTo: nameField.bottomAnchor,
-                constant: 12
-            ),
-            wrap.leadingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
-            ),
-            wrap.trailingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
-            )
-        ])
-
-        // Initial table height is zero.
-        // Reloading the medicines updates the container height.
-        wrap.reloadMedicines(nil)
-        
-        
-        saveButton.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(saveButton)
-        NSLayoutConstraint.activate([
-            saveButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
-            saveButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
-            saveButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -12)
-        ])
-        
-        setupAddPrescriptionButton()
     }
     
-    private func setupAddPrescriptionButton() {
-        prescriptionSection.layer.cornerRadius = 12
-        prescriptionSection.layer.borderWidth = 1
-        prescriptionSection.layer.borderColor = UIColor.systemGray4.cgColor
-
-        prescriptionSection.translatesAutoresizingMaskIntoConstraints = false
+    private func setupMedicinesSection() {
+        medicinesSection.layer.cornerRadius = Constants.Radius.rd12
+        medicinesSection.layer.borderWidth = Constants.StrokeWidth.st1
+        medicinesSection.layer.borderColor = UIColor.systemGray4.cgColor
         NSLayoutConstraint.activate([
-            prescriptionSection.topAnchor.constraint(
-                equalTo: wrap.bottomAnchor,
-                constant: 16
+            medicinesSection.topAnchor.constraint(
+                equalTo: nameField.bottomAnchor,
+                constant: Constants.Padding.pd12
             ),
-            prescriptionSection.leadingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+            medicinesSection.leadingAnchor.constraint(
+                equalTo: contentsWrapper.leadingAnchor,
+                constant: Constants.Padding.pd12
             ),
-            prescriptionSection.trailingAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
-            ),
-            prescriptionSection.heightAnchor.constraint(
-                equalToConstant: 108
+            medicinesSection.trailingAnchor.constraint(
+                equalTo: contentsWrapper.trailingAnchor,
+                constant: -Constants.Padding.pd12
             )
         ])
+        medicinesSection.onTapAddMedicine = {
+            let addMedicineViewController = AddMedicineViewController()
+            addMedicineViewController.onSelectMedicine = { [weak self] medicine in
+                self?.medicinesSection.medicines.append(medicine)
+                self?.medicinesSection.reloadMedicines(nil)
+            }
+            self.present(UINavigationController(rootViewController: addMedicineViewController), animated: true)
+        }
+        medicinesSection.reloadMedicines(nil)
     }
 
+    private func setupAddPrescriptionButton() {
+        prescriptionSection.translatesAutoresizingMaskIntoConstraints = false
+        prescriptionSection.layer.cornerRadius = Constants.Radius.rd12
+        prescriptionSection.layer.borderWidth = Constants.StrokeWidth.st1
+        prescriptionSection.layer.borderColor = UIColor.systemGray4.cgColor
+        NSLayoutConstraint.activate([
+            prescriptionSection.topAnchor.constraint(
+                equalTo: medicinesSection.bottomAnchor,
+                constant: Constants.Padding.pd16
+            ),
+            prescriptionSection.leadingAnchor.constraint(
+                equalTo: contentsWrapper.leadingAnchor,
+                constant: Constants.Padding.pd12
+            ),
+            prescriptionSection.trailingAnchor.constraint(
+                equalTo: contentsWrapper.trailingAnchor,
+                constant: -Constants.Padding.pd12
+            ),
+            prescriptionSection.heightAnchor.constraint(
+                equalToConstant: Constants.Height.ht230
+            ),
+            prescriptionSection.bottomAnchor.constraint(
+                equalTo: contentsWrapper.bottomAnchor,
+                constant: -Constants.Padding.pd12
+            )
+        ])
+        
+        prescriptionSection.onTapAddPrescription = { picker in
+            self.present(picker, animated: true)
+        }
+    }
+    
+    private func setupSaveButton() {
+        saveButton.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            saveButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd12),
+            saveButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd12),
+            saveButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd6)
+        ])
+    }
 }

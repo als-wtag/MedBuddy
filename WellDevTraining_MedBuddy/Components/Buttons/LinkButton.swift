@@ -14,11 +14,11 @@ final class LinkButton: UIButton {
     private func setupConfiguration(title: String, systemImageName: String?) {
         var config = UIButton.Configuration.plain()
         var attributedTitle = AttributedString(title)
-        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 15)
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft15)
         config.attributedTitle = attributedTitle
         config.image = UIImage(systemName: "arrow.up.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
-            pointSize: 15,
+            pointSize: Constants.ImageSize.im15,
             weight: .regular,
             scale: .default
         )
@@ -43,7 +43,6 @@ final class LinkButton: UIButton {
             config.baseBackgroundColor = .white
             config.baseForegroundColor = .primary
         }
-
         self.configuration = config
     }
     

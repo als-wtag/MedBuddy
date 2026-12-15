@@ -21,3 +21,11 @@ enum APIResponse {
     case success(MedicinesResponse?)
     case error(ApiError)
 }
+
+enum ScreenTabs {
+    static let home = 0
+    static let medicines = 1
+    static let plans = 2
+    static let calendar = 3
+    static let profile = 4
+}

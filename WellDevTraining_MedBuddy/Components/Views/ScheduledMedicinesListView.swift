@@ -1,23 +1,21 @@
 import UIKit
 
 class ScheduledMedicinesListView: UIView {
-    
+
     var count: Int = 0
+    var medicines: [Medicine] = []
 
     let headingWraper = UIView()
-
     private var addMedicineButton = DashedButton()
-    private var addPrescriptioButton = DashedButton()
     private let plansTable = UITableView()
-
     private var tableHeightConstraint: NSLayoutConstraint!
     private var containerHeightConstraint: NSLayoutConstraint!
-
-    private let maxTableHeight: CGFloat = 240
-    private let headingHeight: CGFloat = 30
-    private let buttonHeight: CGFloat = 54
+    private let maxTableHeight: CGFloat = Constants.Height.ht80 * 3
+    private let headingHeight: CGFloat = Constants.Height.ht30
+    private let buttonHeight: CGFloat = Constants.Height.ht54
 
     var onHeightChange: (() -> Void)?
+    var onTapAddMedicine: (() -> Void)?
 
     init() {
         super.init(frame: .zero)
@@ -37,7 +35,8 @@ class ScheduledMedicinesListView: UIView {
         setupMedicineTable()
 
         containerHeightConstraint = heightAnchor.constraint(
-            equalToConstant: headingHeight + buttonHeight + 12
+            equalToConstant: headingHeight + buttonHeight
+                + Constants.Padding.pd12
         )
 
         containerHeightConstraint.isActive = true
@@ -53,7 +52,7 @@ class ScheduledMedicinesListView: UIView {
             headingWraper.topAnchor.constraint(equalTo: topAnchor),
             headingWraper.heightAnchor.constraint(
                 equalToConstant: headingHeight
-            )
+            ),
         ])
 
         let label = UILabel()
@@ -61,14 +60,17 @@ class ScheduledMedicinesListView: UIView {
         headingWraper.addSubview(label)
 
         label.text = "Medicines"
-        label.font = UIFont.PlusJakartaSansMedium(size: 16)
+        label.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft16)
 
         NSLayoutConstraint.activate([
             label.leadingAnchor.constraint(
                 equalTo: headingWraper.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
-            label.topAnchor.constraint(equalTo: headingWraper.topAnchor, constant: 12)
+            label.topAnchor.constraint(
+                equalTo: headingWraper.topAnchor,
+                constant: Constants.Padding.pd12
+            ),
         ])
 
         let button = LinkButton(
@@ -83,9 +85,12 @@ class ScheduledMedicinesListView: UIView {
         NSLayoutConstraint.activate([
             button.trailingAnchor.constraint(
                 equalTo: headingWraper.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
-            button.topAnchor.constraint(equalTo: headingWraper.topAnchor, constant: 12)
+            button.topAnchor.constraint(
+                equalTo: headingWraper.topAnchor,
+                constant: Constants.Padding.pd12
+            ),
         ])
     }
 
@@ -96,27 +101,32 @@ class ScheduledMedicinesListView: UIView {
         NSLayoutConstraint.activate([
             addMedicineButton.bottomAnchor.constraint(
                 equalTo: bottomAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             addMedicineButton.leadingAnchor.constraint(
                 equalTo: leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             addMedicineButton.trailingAnchor.constraint(
                 equalTo: trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             addMedicineButton.heightAnchor.constraint(
                 equalToConstant: buttonHeight
-            )
+            ),
         ])
-        
-        addMedicineButton.addTarget(self, action: #selector(didTapAddButton(_:)), for: .touchUpInside)
+
+        addMedicineButton.addTarget(
+            self,
+            action: #selector(didTapAddButton(_:)),
+            for: .touchUpInside
+        )
     }
-    
+
     @objc func didTapAddButton(_ sender: UIButton) {
-        count += 1
-        reloadMedicines(sender)
+//        count += 1
+        onTapAddMedicine?()
+//        reloadMedicines(sender)
     }
 
     private func setupMedicineTable() {
@@ -125,7 +135,7 @@ class ScheduledMedicinesListView: UIView {
         plansTable.dataSource = self
         plansTable.delegate = self
 
-        plansTable.rowHeight = 80
+        plansTable.rowHeight = Constants.Height.ht80
         plansTable.separatorStyle = .none
         plansTable.isScrollEnabled = false
 
@@ -141,19 +151,19 @@ class ScheduledMedicinesListView: UIView {
             ),
             plansTable.leadingAnchor.constraint(
                 equalTo: leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             plansTable.trailingAnchor.constraint(
                 equalTo: trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             plansTable.bottomAnchor.constraint(
                 lessThanOrEqualTo: addMedicineButton.topAnchor
             ),
-            tableHeightConstraint
+            tableHeightConstraint,
         ])
     }
-    
+
     private func updateTableHeight() {
         plansTable.layoutIfNeeded()
 
@@ -164,13 +174,10 @@ class ScheduledMedicinesListView: UIView {
         tableHeightConstraint.constant = tableHeight
 
         plansTable.isScrollEnabled = contentHeight > maxTableHeight
-        
+
         let totalHeight =
-            headingHeight +
-            tableHeight +
-            12 +
-            buttonHeight +
-            12
+            headingHeight + tableHeight + Constants.Padding.pd12 + buttonHeight
+            + Constants.Padding.pd12
 
         containerHeightConstraint.constant = totalHeight
 
@@ -183,11 +190,13 @@ class ScheduledMedicinesListView: UIView {
 
     func reloadMedicines(_ sender: UIButton?) {
         if sender != nil {
-            plansTable.insertRows(at: [IndexPath(row: 0, section: 0)], with: .automatic)
+            plansTable.insertRows(
+                at: [IndexPath(row: 0, section: 0)],
+                with: .automatic
+            )
         } else {
             plansTable.reloadData()
         }
-        
 
         DispatchQueue.main.async { [weak self] in
             self?.updateTableHeight()
@@ -201,7 +210,7 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-        return count
+        return medicines.count
     }
 
     func tableView(
@@ -210,7 +219,7 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
     ) -> UITableViewCell {
 
         let cell = UITableViewCell()
-        let contents = PlanRowView()
+        let contents = MedicineRowView()
 
         contents.translatesAutoresizingMaskIntoConstraints = false
 
@@ -228,16 +237,13 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
             ),
             contents.bottomAnchor.constraint(
                 equalTo: cell.contentView.bottomAnchor
-            )
+            ),
         ])
-
         contents.configure(
-            title: "Medicine \(indexPath.row + 1)",
-            subTitle: "medicines",
-            isActive: false,
-            imageText: "capsule_1"
+            title: medicines[indexPath.row].brandName,
+            subTitle: medicines[indexPath.row].genericName,
+            strength: medicines[indexPath.row].strength
         )
-
         return cell
     }
 }

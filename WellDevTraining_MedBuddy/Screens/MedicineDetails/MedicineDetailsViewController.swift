@@ -49,8 +49,8 @@ class MedicineDetailsViewController: UIViewController {
         medicineIconWrapper.backgroundColor = UIColor.primary.withAlphaComponent(Constants.Opacity.op20)
         medicineIconWrapper.layer.cornerRadius = Constants.Radius.rd20
         NSLayoutConstraint.activate([
-            medicineIconWrapper.leadingAnchor.constraint(equalTo: medicineSummaryWrapper.leadingAnchor, constant: 0),
-            medicineIconWrapper.topAnchor.constraint(equalTo: medicineSummaryWrapper.topAnchor, constant: 0),
+            medicineIconWrapper.leadingAnchor.constraint(equalTo: medicineSummaryWrapper.leadingAnchor),
+            medicineIconWrapper.topAnchor.constraint(equalTo: medicineSummaryWrapper.topAnchor),
             medicineIconWrapper.heightAnchor.constraint(equalToConstant: Constants.Height.ht100),
             medicineIconWrapper.widthAnchor.constraint(equalToConstant: Constants.Height.ht100)
         ])
@@ -86,7 +86,7 @@ class MedicineDetailsViewController: UIViewController {
         medicineGenericName.font = UIFont.PlusJakartaSansLight(size: Constants.Padding.pd16)
         NSLayoutConstraint.activate([
             medicineGenericName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
-            medicineGenericName.topAnchor.constraint(equalTo: medicineBrandName.bottomAnchor, constant: 0),
+            medicineGenericName.topAnchor.constraint(equalTo: medicineBrandName.bottomAnchor),
         ])
     }
     
@@ -96,14 +96,14 @@ class MedicineDetailsViewController: UIViewController {
         medicineStrength.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
         NSLayoutConstraint.activate([
             medicineStrength.leadingAnchor.constraint(equalTo: medicineBrandName.trailingAnchor, constant: Constants.Padding.pd10),
-            medicineStrength.firstBaselineAnchor.constraint(equalTo: medicineBrandName.firstBaselineAnchor, constant: 0),
+            medicineStrength.firstBaselineAnchor.constraint(equalTo: medicineBrandName.firstBaselineAnchor),
         ])
     }
     
     private func setupManufacturerName() {
         manufacturerName.translatesAutoresizingMaskIntoConstraints = false
         manufacturerName.text = medicineInfo?.manufacturer ?? "Healthcare Pharmaceuticals Ltd."
-        manufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: 14)
+        manufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: Constants.FontSize.ft14)
         NSLayoutConstraint.activate([
             manufacturerName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
             manufacturerName.topAnchor.constraint(equalTo: medicineGenericName.bottomAnchor, constant: Constants.Padding.pd6)

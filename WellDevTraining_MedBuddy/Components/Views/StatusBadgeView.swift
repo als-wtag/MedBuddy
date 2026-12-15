@@ -12,20 +12,20 @@ final class StatusBadgeView: UILabel {
         var colors: (background: UIColor, text: UIColor) {
             switch self {
             case .success:
-                return (UIColor.systemGreen.withAlphaComponent(0.2), .systemGreen)
+                return (UIColor.systemGreen.withAlphaComponent(Constants.Opacity.op20), .systemGreen)
             case .warning:
-                return (UIColor.systemOrange.withAlphaComponent(0.15), .systemOrange)
+                return (UIColor.systemOrange.withAlphaComponent(Constants.Opacity.op30 / 2), .systemOrange)
             case .danger:
-                return (UIColor.systemRed.withAlphaComponent(0.15), .systemRed)
+                return (UIColor.systemRed.withAlphaComponent(Constants.Opacity.op30 / 2), .systemRed)
             case .info:
-                return (UIColor.systemBlue.withAlphaComponent(0.15), .systemBlue)
+                return (UIColor.systemBlue.withAlphaComponent(Constants.Opacity.op30 / 2), .systemBlue)
             case .neutral:
-                return (UIColor.systemGray.withAlphaComponent(0.15), .secondaryLabel)
+                return (UIColor.systemGray.withAlphaComponent(Constants.Opacity.op30 / 2), .secondaryLabel)
             }
         }
     }
 
-    var contentInsets = UIEdgeInsets(top: 3, left: 8, bottom: 3, right: 8) {
+    var contentInsets = UIEdgeInsets(top: Constants.Padding.pd3, left: Constants.Padding.pd8, bottom: Constants.Padding.pd3, right: Constants.Padding.pd8) {
         didSet { invalidateIntrinsicContentSize() }
     }
 
@@ -40,7 +40,7 @@ final class StatusBadgeView: UILabel {
     }
 
     private func setupView() {
-        font = UIFont.PlusJakartaSansSemiBold(size: 12)
+        font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft12)
         adjustsFontForContentSizeCategory = true
         textAlignment = .center
         clipsToBounds = true
