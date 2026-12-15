@@ -70,7 +70,7 @@ class DashboardGreetingView: UIView {
             dashboardNotificationIcon.trailingAnchor.constraint(equalTo: dashboardProfileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
-
+    
     func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
         dashboardGreetingText.text = text
         dashboardGreetingText.textColor = UIColor.white

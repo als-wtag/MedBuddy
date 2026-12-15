@@ -1,7 +1,7 @@
 import UIKit
 
 class PrimaryTextField: UITextField {
-    var padding = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+    private var padding = UIEdgeInsets(top: 0, left: Constants.Padding.pd12, bottom: 0, right: Constants.Padding.pd12)
     
     init() {
         super.init(frame: .zero)
@@ -17,8 +17,8 @@ class PrimaryTextField: UITextField {
         self.borderStyle = .none
         self.layer.masksToBounds = false
         self.backgroundColor = .systemBackground
-        self.layer.cornerRadius = 8.0
-        self.layer.borderWidth = 1.0
+        self.layer.cornerRadius = Constants.Radius.rd8
+        self.layer.borderWidth = Constants.StrokeWidth.st1
         self.layer.borderColor = UIColor.systemGray4.cgColor
     }
 

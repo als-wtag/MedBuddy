@@ -20,11 +20,11 @@ class MedicationPlansViewController: UIViewController {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()
         appearance.largeTitleTextAttributes = [
-            .font: UIFont.PlusJakartaSansMedium(size: 34),
+            .font: UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft34),
             .foregroundColor: UIColor.label,
         ]
         appearance.titleTextAttributes = [
-            .font: UIFont.PlusJakartaSansMedium(size: 17),
+            .font: UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft17),
             .foregroundColor: UIColor.label,
         ]
         navigationItem.standardAppearance = appearance
@@ -37,34 +37,30 @@ class MedicationPlansViewController: UIViewController {
     
     @objc func didTapAddPlanButton() {
         viewModel.plans.append(MedicationPlan(title: "Dog", isActive: false, reminders: [], prescriptionImagePath: nil))
-        
         navigationController?.pushViewController(NewPlanViewController(), animated: true)
-        
-//        let indexPath = IndexPath(row: viewModel.plans.count - 1, section: 0)
-//        plansTable.insertRows(at: [indexPath], with: .automatic)
     }
     
     private func setupMedicineTable() {
         plansTable.dataSource = self
         plansTable.delegate = self
-        plansTable.rowHeight = 80
+        plansTable.rowHeight = Constants.Height.ht80
         plansTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             plansTable.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             plansTable.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor,
-                constant: 12
+                constant: Constants.Padding.pd12
             ),
             plansTable.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             plansTable.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor,
-                constant: -10
+                constant: -Constants.Padding.pd10
             ),
         ])
     }
@@ -95,7 +91,7 @@ extension MedicationPlansViewController: UITableViewDataSource {
             title: viewModel.plans[indexPath.row].title,
             subTitle: "\(viewModel.plans[indexPath.row].reminders.count) medicines",
             isActive: viewModel.plans[indexPath.row].isActive,
-            imageText: "capsule_1"
+            imageText: "capsuleJar"
         )
         cell.accessoryType = .disclosureIndicator
         return cell

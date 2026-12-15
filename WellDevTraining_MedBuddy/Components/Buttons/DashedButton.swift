@@ -2,73 +2,62 @@ import UIKit
 
 class DashedButton: UIButton {
     private let dashedBorderLayer = CAShapeLayer()
-    var config = UIButton.Configuration.plain()
+    private var config = UIButton.Configuration.plain()
     
     init() {
         super.init(frame: .zero)
-        setup()
+        setupView()
     }
 
     required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        setup()
+        fatalError("Error: init(coder:) not initialzed")
     }
-    
-    func configure(title: String = "", systemImageName: String = "") {
-        
-    }
-    
-    func setup() {
-        setupBorder()
 
+    func setupView() {
+        setupBorder()
         config.title = "Add Medicine"
         config.baseForegroundColor = .systemBlue
-
         let symbolConfig = UIImage.SymbolConfiguration(
-            pointSize: 16,
+            pointSize: Constants.ImageSize.im16,
             weight: .regular
         )
-
         config.image = UIImage(
             systemName: "plus",
             withConfiguration: symbolConfig
         )
-
         config.imagePlacement = .leading
-        config.imagePadding = 8
-
+        config.imagePadding = Constants.Padding.pd8
         config.contentInsets = NSDirectionalEdgeInsets(
-            top: 12,
-            leading: 20,
-            bottom: 12,
-            trailing: 20
+            top: Constants.Padding.pd12,
+            leading: Constants.Padding.pd20,
+            bottom: Constants.Padding.pd12,
+            trailing: Constants.Padding.pd20
         )
-        
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming
-            outgoing.font = UIFont.PlusJakartaSansRegular(size: 16)
+            outgoing.font = UIFont.PlusJakartaSansRegular(size: Constants.ImageSize.im16)
             return outgoing
         }
         self.dashColor = .systemBlue
-        self.dashPattern = [4, 2]
-        self.cornerRadius = 12
+        self.dashPattern = [Constants.Length.lt4, Constants.Length.lt2].map{ NSNumber(value: $0) }
+        self.cornerRadius = Constants.Radius.rd12
         self.configuration = config
     }
 
     var dashColor: UIColor = .systemBlue {
         didSet { dashedBorderLayer.strokeColor = dashColor.cgColor }
     }
-    var dashWidth: CGFloat = 0.8 {
+    var dashWidth: CGFloat = Constants.StrokeWidth.st08 {
         didSet {
             dashedBorderLayer.lineWidth = dashWidth
             setNeedsLayout()
         }
     }
-    var dashPattern: [NSNumber] = [1, 1] {
+    var dashPattern: [NSNumber] = [Constants.Length.lt1, Constants.Length.lt1].map{ NSNumber(value: $0) } {
         didSet { dashedBorderLayer.lineDashPattern = dashPattern }
     }
 
-    var cornerRadius: CGFloat = 8 {
+    var cornerRadius: CGFloat = Constants.Radius.rd8 {
         didSet { setNeedsLayout() }
     }
 
@@ -90,5 +79,11 @@ class DashedButton: UIButton {
                 roundedRect: pathRect,
                 cornerRadius: max(0, cornerRadius - inset)
             ).cgPath
+    }
+    
+    func configure(title: String = "", systemImageName: String = "") {
+        config.title = title
+        config.image = UIImage(systemName: systemImageName)
+        self.configuration = config
     }
 }

@@ -21,7 +21,7 @@ final class FilledButton: UIButton {
                 scale: .default
             )
         config.imagePlacement = .leading
-        config.imagePadding = Constants.Padding.pd4
+        config.imagePadding = Constants.Padding.pd6
         config.buttonSize = .large
         config.cornerStyle = .fixed
         config.background.cornerRadius = Constants.Radius.rd10

@@ -22,7 +22,7 @@ class PlanRowView: UIView {
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(equalToConstant: 80)
+            heightAnchor.constraint(equalToConstant: Constants.Height.ht80)
         ])
     }
 
@@ -33,13 +33,13 @@ class PlanRowView: UIView {
 
     private func setupPlanIcon() {
         planIcon.translatesAutoresizingMaskIntoConstraints = false
-        planIcon.image = UIImage.tablet1
+        planIcon.image = UIImage.tablet
         NSLayoutConstraint.activate([
-            planIcon.heightAnchor.constraint(equalToConstant: 60),
-            planIcon.widthAnchor.constraint(equalToConstant: 60),
+            planIcon.heightAnchor.constraint(equalToConstant: Constants.Height.ht60),
+            planIcon.widthAnchor.constraint(equalToConstant: Constants.Height.ht60),
             planIcon.leadingAnchor.constraint(
                 equalTo: leadingAnchor,
-                constant: 20
+                constant: Constants.Padding.pd20
             ),
             planIcon.centerYAnchor.constraint(equalTo: centerYAnchor),
         ])
@@ -52,23 +52,23 @@ class PlanRowView: UIView {
         addSubview(statusBadge)
         NSLayoutConstraint.activate([
             statusBadge.centerYAnchor.constraint(equalTo: centerYAnchor),
-            statusBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -12),
+            statusBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd12),
         ])
     }
 
     private func setupPlanLabel() {
         planLabel.text = "Metformin"
-        planLabel.font = UIFont.PlusJakartaSansRegular(size: 16)
-        planLabel.numberOfLines = 1
+        planLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
+        planLabel.numberOfLines = Constants.NumberOfLines.ln1
         planLabel.lineBreakMode = .byTruncatingTail
         planLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
     private func setupPlanSublabel() {
         planSubLabel.text = "1 tablet - 9:00 AM"
-        planSubLabel.numberOfLines = 1
+        planSubLabel.numberOfLines = Constants.NumberOfLines.ln1
         planSubLabel.lineBreakMode = .byTruncatingTail
-        planSubLabel.font = UIFont.InterTightRegular(size: 14)
+        planSubLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
         planSubLabel.textColor = .darkGray
         planSubLabel.translatesAutoresizingMaskIntoConstraints = false
     }
@@ -81,7 +81,7 @@ class PlanRowView: UIView {
         planInfoWrapper.axis = .vertical
         planInfoWrapper.alignment = .fill
         planInfoWrapper.distribution = .fill
-        planInfoWrapper.spacing = 4
+        planInfoWrapper.spacing = Constants.Padding.pd4
         planInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
 
         planInfoWrapper.addArrangedSubview(planLabel)
@@ -90,11 +90,11 @@ class PlanRowView: UIView {
         NSLayoutConstraint.activate([
             planInfoWrapper.leadingAnchor.constraint(
                 equalTo: planIcon.trailingAnchor,
-                constant: 24
+                constant: Constants.Padding.pd24
             ),
             planInfoWrapper.trailingAnchor.constraint(
                 lessThanOrEqualTo: statusBadge.leadingAnchor,
-                constant: -12
+                constant: -Constants.Padding.pd12
             ),
             planInfoWrapper.centerYAnchor.constraint(
                 equalTo: centerYAnchor
@@ -106,7 +106,7 @@ class PlanRowView: UIView {
         title: String,
         subTitle: String,
         isActive: Bool,
-        imageText: String = "tablet_1"
+        imageText: String = "tablet"
     ) {
         planLabel.text = title
         planSubLabel.text = subTitle
