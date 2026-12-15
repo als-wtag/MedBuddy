@@ -10,16 +10,20 @@ struct Constants {
     struct Padding {
         static let pd2 = 2.0
         static let pd4 = 4.0
+        static let pd6 = 6.0
         static let pd8 = 8.0
         static let pd10 = 10.0
         static let pd12 = 12.0
+        static let pd14 = 14.0
         static let pd16 = 16.0
         static let pd20 = 20.0
         static let pd24 = 24.0
+        static let pd40 = 40.0
     }
     
     struct FontSize {
         static let ft12 = 12.0
+        static let ft13 = 13.0
         static let ft14 = 14.0
         static let ft15 = 15.0
         static let ft16 = 16.0
@@ -29,6 +33,7 @@ struct Constants {
         static let ft20 = 20.0
         static let ft21 = 21.0
         static let ft22 = 22.0
+        static let ft24 = 24.0
         static let ft25 = 25.0
         static let ft34 = 34.0
     }
@@ -39,14 +44,18 @@ struct Constants {
         static let ht25 = 25.0
         static let ht26 = 26.0
         static let ht32 = 32.0
+        static let ht40 = 40.0
         static let ht44 = 44.0
         static let ht48 = 48.0
         static let ht60 = 60.0
+        static let ht70 = 70.0
         static let ht80 = 80.0
+        static let ht100 = 100.0
     }
     
     struct Radius {
         static let rd10 = 10.0
+        static let rd12 = 12.0
         static let rd16 = 16.0
         static let rd20 = 20.0
         static let rd22 = 22.0
