@@ -150,6 +150,7 @@ class AddMedicineViewController: UIViewController {
             ),
             manualEntryButton.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor
+            )
         ])
     }
 
