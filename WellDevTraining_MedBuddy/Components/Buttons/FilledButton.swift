@@ -1,7 +1,7 @@
 import UIKit
 
 final class FilledButton: UIButton {
-    let style: ButtonStyle
+    private let style: ButtonStyle
     init(style: ButtonStyle, title: String, systemImageName: String? = nil) {
         self.style = style
         super.init(frame: .zero)
@@ -34,7 +34,7 @@ final class FilledButton: UIButton {
                 scale: .default
             )
         config.imagePlacement = .leading
-        config.imagePadding = Constants.Padding.pd4
+        config.imagePadding = Constants.Padding.pd6
         config.buttonSize = .large
         config.cornerStyle = .fixed
         config.background.cornerRadius = Constants.Radius.rd10

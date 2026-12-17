@@ -40,7 +40,7 @@ class DashboardGreetingView: UIView {
         greetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
         greetingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            greetingText.topAnchor.constraint(equalTo: topAnchor, constant: 0),
+            greetingText.topAnchor.constraint(equalTo: topAnchor),
             greetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
         ])
     }
@@ -51,7 +51,7 @@ class DashboardGreetingView: UIView {
         statusMessage.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft15)
         statusMessage.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            statusMessage.topAnchor.constraint(equalTo: greetingText.bottomAnchor, constant: 0),
+            statusMessage.topAnchor.constraint(equalTo: greetingText.bottomAnchor),
             statusMessage.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
         ])
     }
@@ -59,18 +59,18 @@ class DashboardGreetingView: UIView {
     private func setupProfileIcon() {
         profileIcon.isUserInteractionEnabled = true
         NSLayoutConstraint.activate([
-            profileIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
+            profileIcon.topAnchor.constraint(equalTo: topAnchor),
             profileIcon.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
     
     private func setupNotificationIcon() {
         NSLayoutConstraint.activate([
-            notificationIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
+            notificationIcon.topAnchor.constraint(equalTo: topAnchor),
             notificationIcon.trailingAnchor.constraint(equalTo: profileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
-
+    
     func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
         greetingText.text = text
         greetingText.textColor = UIColor.white

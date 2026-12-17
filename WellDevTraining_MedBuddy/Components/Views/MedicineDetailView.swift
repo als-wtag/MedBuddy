@@ -1,9 +1,9 @@
 import UIKit
 
 class MedicineDetailView: UIView {
-    let headingIcon = UIImageView()
-    let headingText = UILabel()
-    let descriptionText = UILabel()
+    private let headingIcon = UIImageView()
+    private let headingText = UILabel()
+    private let descriptionText = UILabel()
     
     init() {
         super.init(frame: .zero)
