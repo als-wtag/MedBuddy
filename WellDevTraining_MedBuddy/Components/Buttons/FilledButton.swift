@@ -2,31 +2,18 @@ import UIKit
 
 final class FilledButton: UIButton {
     let style: ButtonStyle
-    init(style: ButtonStyle, title: String, systemImageName: String? = nil) {
+    init(style: ButtonStyle = .primary) {
         self.style = style
         super.init(frame: .zero)
-        setupConfiguration(
-            title: title,
-            systemImageName: systemImageName
-        )
+        setupConfiguration()
     }
 
     required init?(coder: NSCoder) {
         fatalError("Not initialized")
     }
 
-    private func setupConfiguration(
-        title: String,
-        systemImageName: String?
-    ) {
+    private func setupConfiguration() {
         var config = UIButton.Configuration.filled()
-        var attributedTitle = AttributedString(title)
-        attributedTitle.font = UIFont.systemFont(
-            ofSize: Constants.FontSize.ft14,
-            weight: .semibold
-        )
-        config.attributedTitle = attributedTitle
-        config.image = UIImage(systemName: systemImageName ?? "")
         config.preferredSymbolConfigurationForImage =
             UIImage.SymbolConfiguration(
                 pointSize: Constants.ImageSize.im16,
@@ -70,5 +57,12 @@ final class FilledButton: UIButton {
         }
 
         self.configuration = config
+    }
+    
+    func configure(style: ButtonStyle? = .primary, title: String?, systemImageName: String?) {
+        var attributedTitle = AttributedString(title ?? "")
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft14)
+        self.configuration?.attributedTitle = attributedTitle
+        self.configuration?.image = UIImage(systemName: systemImageName ?? "")
     }
 }

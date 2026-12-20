@@ -1,22 +1,19 @@
 import UIKit
 
-struct Section {
-    let title: String
-    let items: [String]
-}
-
 class UpcomingMedicinesView: UIView {
-    let topStack = UIStackView()
-    let cardLabel = UILabel()
-    let seeAllButton = LinkButton(title: "See All")
-    let upcomingMedicinesTable = UITableView(frame: .zero, style: .grouped)
-    var sections: [Section] = []
+    private let upcomingMedicinesCardHeaderStack = UIStackView()
+    private let upcomingMedicinesCardLabel = UILabel()
+    private let seeAllUpcomingMedicinesButton = LinkButton()
+    private let upcomingMedicinesTable = UITableView(frame: .zero, style: .grouped)
+    private var upcomingMedicinesTableSections: [Section] = []
     
-    init() {
+    init(showHeaderStack: Bool = true) {
         super.init(frame: .zero)
         setupView()
         addSubviews()
-        setupTopStack()
+        if showHeaderStack {
+            setupTopStack()
+        }
         setupUpcomingMedicinesTable()
     }
     
@@ -24,65 +21,77 @@ class UpcomingMedicinesView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func setupView() {
-        layer.cornerRadius = Constants.Radius.rd25
+    private func setupView() {
+        layer.cornerRadius = Constants.Radius.rd10
         backgroundColor = .systemBackground
         translatesAutoresizingMaskIntoConstraints = false
     }
     
-    func addSubviews() {
-        addSubview(topStack)
+    private func addSubviews() {
+        addSubview(upcomingMedicinesCardHeaderStack)
         addSubview(upcomingMedicinesTable)
     }
     
-    func setupTopStack() {
-        cardLabel.text = "Upcoming Medicines"
-        cardLabel.font = UIFont.systemFont(ofSize: Constants.FontSize.ft20, weight: .bold)
-        topStack.translatesAutoresizingMaskIntoConstraints = false
-        topStack.axis = .horizontal
-        topStack.addArrangedSubview(cardLabel)
-        topStack.addArrangedSubview(seeAllButton)
-        topStack.alignment = .center
-        topStack.distribution = .equalSpacing
-        topStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
+    private func setupTopStack() {
+        upcomingMedicinesCardLabel.text = "Upcoming Medicines"
+        upcomingMedicinesCardLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft19)
+        upcomingMedicinesCardHeaderStack.translatesAutoresizingMaskIntoConstraints = false
+        upcomingMedicinesCardHeaderStack.axis = .horizontal
+        upcomingMedicinesCardHeaderStack.addArrangedSubview(upcomingMedicinesCardLabel)
+        upcomingMedicinesCardHeaderStack.addArrangedSubview(seeAllUpcomingMedicinesButton)
+        seeAllUpcomingMedicinesButton.configure(title: "See All", systemImageName: "chevron.forward")
+        upcomingMedicinesCardHeaderStack.alignment = .center
+        upcomingMedicinesCardHeaderStack.distribution = .equalSpacing
+        upcomingMedicinesCardHeaderStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht25).isActive = true
         NSLayoutConstraint.activate([
-            topStack.topAnchor.constraint(equalTo: topAnchor, constant: Constants.Padding.pd20),
-            topStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
-            topStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd20)
+            upcomingMedicinesCardHeaderStack.topAnchor.constraint(equalTo: topAnchor, constant: Constants.Padding.pd20),
+            upcomingMedicinesCardHeaderStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
+            upcomingMedicinesCardHeaderStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd20)
         ])
     }
     
-    func setupUpcomingMedicinesTable() {
+    private func setupUpcomingMedicinesTable() {
+        upcomingMedicinesTable.backgroundColor = .systemBackground
         upcomingMedicinesTable.register(TableSectionHeader.self, forHeaderFooterViewReuseIdentifier: TableSectionHeader.reuseIdentifier)
         upcomingMedicinesTable.dataSource = self
         upcomingMedicinesTable.delegate = self
         upcomingMedicinesTable.rowHeight = Constants.Height.ht80
         upcomingMedicinesTable.translatesAutoresizingMaskIntoConstraints = false
-        upcomingMedicinesTable.sectionHeaderTopPadding = 0
+        upcomingMedicinesTable.sectionHeaderTopPadding = Constants.Padding.pd0
         upcomingMedicinesTable.separatorStyle = .none
-        sections = [Section(title: "Later Today", items: ["Napa"]), Section(title: "Tomorrow", items: ["Ace", "Sergel"])]
+        
         NSLayoutConstraint.activate([
-            upcomingMedicinesTable.topAnchor.constraint(equalTo: topStack.bottomAnchor, constant: Constants.Padding.pd12),
+            upcomingMedicinesTable.topAnchor.constraint(equalTo: upcomingMedicinesCardHeaderStack.bottomAnchor, constant: Constants.Padding.pd12),
             upcomingMedicinesTable.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
             upcomingMedicinesTable.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd20),
             upcomingMedicinesTable.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
+    
+    func addTargetToSeeAll(target: Any, selector: Selector) {
+        seeAllUpcomingMedicinesButton.addTarget(target, action: selector, for: .touchUpInside)
+    }
+    
+    func configureSections(sections: [Section]) {
+        self.upcomingMedicinesTableSections = sections
+        upcomingMedicinesTable.reloadData()
+    }
 }
 
 extension UpcomingMedicinesView: UITableViewDataSource {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return sections.count
+        return upcomingMedicinesTableSections.count
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return sections[section].items.count
+        return upcomingMedicinesTableSections[section].items.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell()
+        cell.backgroundColor = .systemBackground
         let contents = MedicineRowView()
-        contents.configure(title: sections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength")
+        contents.configure(title: upcomingMedicinesTableSections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength", strength: "100 mg")
         cell.contentView.addSubview(contents)
         cell.accessoryType = .disclosureIndicator
         return cell
@@ -100,11 +109,7 @@ extension UpcomingMedicinesView: UITableViewDelegate {
         ) as? TableSectionHeader else {
             return nil
         }
-        header.configure(title: sections[section].title)
+        header.configure(title: upcomingMedicinesTableSections[section].title, image: upcomingMedicinesTableSections[section].image)
         return header
-    }
-
-    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return Constants.Height.ht20
     }
 }
