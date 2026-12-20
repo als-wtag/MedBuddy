@@ -124,9 +124,7 @@ class ScheduledMedicinesListView: UIView {
     }
 
     @objc func didTapAddButton(_ sender: UIButton) {
-//        count += 1
         onTapAddMedicine?()
-//        reloadMedicines(sender)
     }
 
     private func setupMedicineTable() {

@@ -1,13 +1,13 @@
 import UIKit
 
 class NewPlanViewController: UIViewController {
-    private let nameField = TextFieldView()
-    private let medicinesSection = ScheduledMedicinesListView()
-    private let saveButton = FilledButton(style: .primary, title: "Save Plan", systemImageName: "checkmark")
-    private var addPrescriptioButton = DashedButton()
-    private let prescriptionSection = PrescriptionView()
-    private let scrollView = UIScrollView()
-    private let contentsWrapper = UIView()
+    private let medicationPlanNameField = TextFieldView()
+    private let medicationPlanMedicinesSection = ScheduledMedicinesListView()
+    private let saveMedicationPlanButton = FilledButton()
+    private var addPrescriptionToPlanButton = DashedButton()
+    private let medicationPlanPrescriptionSection = PrescriptionView()
+    private let newMedicationPlanscreenScrollView = UIScrollView()
+    private let newPlanScreenContentsWrapper = UIView()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,119 +28,120 @@ class NewPlanViewController: UIViewController {
     }
 
     private func addSubviews() {
-        view.addSubview(scrollView)
-        view.addSubview(saveButton)
-        contentsWrapper.addSubview(nameField)
-        contentsWrapper.addSubview(medicinesSection)
-        contentsWrapper.addSubview(prescriptionSection)
+        view.addSubview(newMedicationPlanscreenScrollView)
+        view.addSubview(saveMedicationPlanButton)
+        newPlanScreenContentsWrapper.addSubview(medicationPlanNameField)
+        newPlanScreenContentsWrapper.addSubview(medicationPlanMedicinesSection)
+        newPlanScreenContentsWrapper.addSubview(medicationPlanPrescriptionSection)
     }
     
     private func setupScrollView() {
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.addSubview(contentsWrapper)
-        contentsWrapper.translatesAutoresizingMaskIntoConstraints = false
+        newMedicationPlanscreenScrollView.translatesAutoresizingMaskIntoConstraints = false
+        newMedicationPlanscreenScrollView.addSubview(newPlanScreenContentsWrapper)
+        newPlanScreenContentsWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: saveButton.topAnchor),
-            contentsWrapper.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
-            contentsWrapper.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
-            contentsWrapper.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
-            contentsWrapper.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
-            contentsWrapper.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
+            newMedicationPlanscreenScrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            newMedicationPlanscreenScrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            newMedicationPlanscreenScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            newMedicationPlanscreenScrollView.bottomAnchor.constraint(equalTo: saveMedicationPlanButton.topAnchor),
+            newPlanScreenContentsWrapper.topAnchor.constraint(equalTo: newMedicationPlanscreenScrollView.contentLayoutGuide.topAnchor),
+            newPlanScreenContentsWrapper.leadingAnchor.constraint(equalTo: newMedicationPlanscreenScrollView.contentLayoutGuide.leadingAnchor),
+            newPlanScreenContentsWrapper.trailingAnchor.constraint(equalTo: newMedicationPlanscreenScrollView.contentLayoutGuide.trailingAnchor),
+            newPlanScreenContentsWrapper.bottomAnchor.constraint(equalTo: newMedicationPlanscreenScrollView.contentLayoutGuide.bottomAnchor),
+            newPlanScreenContentsWrapper.widthAnchor.constraint(equalTo: newMedicationPlanscreenScrollView.frameLayoutGuide.widthAnchor)
         ])
     }
 
     private func setupNameField() {
-        nameField.translatesAutoresizingMaskIntoConstraints = false
-        nameField.configure(label: "Plan name", placeholder: "Diabetes Medicines")
+        medicationPlanNameField.translatesAutoresizingMaskIntoConstraints = false
+        medicationPlanNameField.configure(label: "Plan name", placeholder: "Diabetes Medicines")
         NSLayoutConstraint.activate([
-            nameField.topAnchor.constraint(
-                equalTo: contentsWrapper.topAnchor,
+            medicationPlanNameField.topAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.topAnchor,
                 constant: Constants.Padding.pd6
             ),
-            nameField.leadingAnchor.constraint(
-                equalTo: contentsWrapper.leadingAnchor,
+            medicationPlanNameField.leadingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.leadingAnchor,
                 constant: Constants.Padding.pd12
             ),
-            nameField.trailingAnchor.constraint(
-                equalTo: contentsWrapper.trailingAnchor,
+            medicationPlanNameField.trailingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.trailingAnchor,
                 constant: -Constants.Padding.pd12
             ),
-            nameField.heightAnchor.constraint(
+            medicationPlanNameField.heightAnchor.constraint(
                 equalToConstant: Constants.Height.ht64
             )
         ])
     }
     
     private func setupMedicinesSection() {
-        medicinesSection.layer.cornerRadius = Constants.Radius.rd12
-        medicinesSection.layer.borderWidth = Constants.StrokeWidth.st1
-        medicinesSection.layer.borderColor = UIColor.systemGray4.cgColor
+        medicationPlanMedicinesSection.layer.cornerRadius = Constants.Radius.rd12
+        medicationPlanMedicinesSection.layer.borderWidth = Constants.StrokeWidth.st1
+        medicationPlanMedicinesSection.layer.borderColor = UIColor.systemGray4.cgColor
         NSLayoutConstraint.activate([
-            medicinesSection.topAnchor.constraint(
-                equalTo: nameField.bottomAnchor,
+            medicationPlanMedicinesSection.topAnchor.constraint(
+                equalTo: medicationPlanNameField.bottomAnchor,
                 constant: Constants.Padding.pd12
             ),
-            medicinesSection.leadingAnchor.constraint(
-                equalTo: contentsWrapper.leadingAnchor,
+            medicationPlanMedicinesSection.leadingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.leadingAnchor,
                 constant: Constants.Padding.pd12
             ),
-            medicinesSection.trailingAnchor.constraint(
-                equalTo: contentsWrapper.trailingAnchor,
+            medicationPlanMedicinesSection.trailingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.trailingAnchor,
                 constant: -Constants.Padding.pd12
             )
         ])
-        medicinesSection.onTapAddMedicine = {
+        medicationPlanMedicinesSection.onTapAddMedicine = {
             let addMedicineViewController = AddMedicineViewController()
             addMedicineViewController.onSelectMedicine = { [weak self] medicine in
-                self?.medicinesSection.medicines.append(medicine)
-                self?.medicinesSection.reloadMedicines(nil)
+                self?.medicationPlanMedicinesSection.medicines.append(medicine)
+                self?.medicationPlanMedicinesSection.reloadMedicines(nil)
             }
             self.present(UINavigationController(rootViewController: addMedicineViewController), animated: true)
         }
-        medicinesSection.reloadMedicines(nil)
+        medicationPlanMedicinesSection.reloadMedicines(nil)
     }
 
     private func setupAddPrescriptionButton() {
-        prescriptionSection.translatesAutoresizingMaskIntoConstraints = false
-        prescriptionSection.layer.cornerRadius = Constants.Radius.rd12
-        prescriptionSection.layer.borderWidth = Constants.StrokeWidth.st1
-        prescriptionSection.layer.borderColor = UIColor.systemGray4.cgColor
+        medicationPlanPrescriptionSection.translatesAutoresizingMaskIntoConstraints = false
+        medicationPlanPrescriptionSection.layer.cornerRadius = Constants.Radius.rd12
+        medicationPlanPrescriptionSection.layer.borderWidth = Constants.StrokeWidth.st1
+        medicationPlanPrescriptionSection.layer.borderColor = UIColor.systemGray4.cgColor
         NSLayoutConstraint.activate([
-            prescriptionSection.topAnchor.constraint(
-                equalTo: medicinesSection.bottomAnchor,
+            medicationPlanPrescriptionSection.topAnchor.constraint(
+                equalTo: medicationPlanMedicinesSection.bottomAnchor,
                 constant: Constants.Padding.pd16
             ),
-            prescriptionSection.leadingAnchor.constraint(
-                equalTo: contentsWrapper.leadingAnchor,
+            medicationPlanPrescriptionSection.leadingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.leadingAnchor,
                 constant: Constants.Padding.pd12
             ),
-            prescriptionSection.trailingAnchor.constraint(
-                equalTo: contentsWrapper.trailingAnchor,
+            medicationPlanPrescriptionSection.trailingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.trailingAnchor,
                 constant: -Constants.Padding.pd12
             ),
-            prescriptionSection.heightAnchor.constraint(
+            medicationPlanPrescriptionSection.heightAnchor.constraint(
                 equalToConstant: Constants.Height.ht230
             ),
-            prescriptionSection.bottomAnchor.constraint(
-                equalTo: contentsWrapper.bottomAnchor,
+            medicationPlanPrescriptionSection.bottomAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.bottomAnchor,
                 constant: -Constants.Padding.pd12
             )
         ])
         
-        prescriptionSection.onTapAddPrescription = { picker in
+        medicationPlanPrescriptionSection.onTapAddPrescription = { picker in
             self.present(picker, animated: true)
         }
     }
     
     private func setupSaveButton() {
-        saveButton.translatesAutoresizingMaskIntoConstraints = false
+        saveMedicationPlanButton.translatesAutoresizingMaskIntoConstraints = false
+        saveMedicationPlanButton.configure(title: "Save Plan", systemImageName: "checkmark")
         NSLayoutConstraint.activate([
-            saveButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd12),
-            saveButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd12),
-            saveButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd6)
+            saveMedicationPlanButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd12),
+            saveMedicationPlanButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd12),
+            saveMedicationPlanButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd6)
         ])
     }
 }

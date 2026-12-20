@@ -2,16 +2,12 @@ import Foundation
 import UIKit
 
 class AddMedicineViewController: UIViewController {
-    private let viewModel = MedicinesViewModel()
-    private let searchBar = UISearchBar()
+    private let medicinesViewModel = MedicinesViewModel()
+    private let medicineSearchBar = UISearchBar()
     private let medicineTable = UITableView()
     private let loadingIndicator = UIActivityIndicatorView(style: .medium)
-    private let separatorLine = UIStackView()
-    private let manualEntryButton = FilledButton(
-        style: .primary,
-        title: "Enter Manually",
-        systemImageName: "long.text.page.and.pencil"
-    )
+    private let manualEntrySeparatorLine = UIStackView()
+    private let manualEntryButton = FilledButton()
     
     var onSelectMedicine: ((Medicine) -> ())?
 
@@ -36,26 +32,26 @@ class AddMedicineViewController: UIViewController {
     }
 
     private func addSubviews() {
-        view.addSubview(searchBar)
+        view.addSubview(medicineSearchBar)
         view.addSubview(medicineTable)
-        view.addSubview(separatorLine)
+        view.addSubview(manualEntrySeparatorLine)
         view.addSubview(manualEntryButton)
     }
 
     private func setupSearchBar() {
-        searchBar.delegate = self
-        searchBar.placeholder = "Search medicines..."
-        searchBar.searchBarStyle = .prominent
-        searchBar.translatesAutoresizingMaskIntoConstraints = false
+        medicineSearchBar.delegate = self
+        medicineSearchBar.placeholder = "Search medicines..."
+        medicineSearchBar.searchBarStyle = .prominent
+        medicineSearchBar.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            searchBar.topAnchor.constraint(
+            medicineSearchBar.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor
             ),
-            searchBar.leadingAnchor.constraint(
+            medicineSearchBar.leadingAnchor.constraint(
                 equalTo: view.leadingAnchor,
                 constant: Constants.Padding.pd12
             ),
-            searchBar.trailingAnchor.constraint(
+            medicineSearchBar.trailingAnchor.constraint(
                 equalTo: view.trailingAnchor,
                 constant: -Constants.Padding.pd12
             ),
@@ -80,7 +76,7 @@ class AddMedicineViewController: UIViewController {
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineTable.topAnchor.constraint(
-                equalTo: searchBar.bottomAnchor,
+                equalTo: medicineSearchBar.bottomAnchor,
                 constant: Constants.Padding.pd12
             ),
             medicineTable.leadingAnchor.constraint(
@@ -92,34 +88,34 @@ class AddMedicineViewController: UIViewController {
                 constant: -Constants.Padding.pd12
             ),
             medicineTable.bottomAnchor.constraint(
-                equalTo: separatorLine.topAnchor,
+                equalTo: manualEntrySeparatorLine.topAnchor,
                 constant: -Constants.Padding.pd12
             ),
         ])
-        viewModel.onResultsReset = { @MainActor [weak self] in
+        medicinesViewModel.onResultsReset = { @MainActor [weak self] in
             self?.medicineTable.reloadData()
         }
     }
     
     func getDividerLine() -> UIView {
-        let divider = UIView()
-        divider.translatesAutoresizingMaskIntoConstraints = false
-        divider.backgroundColor = .separator
+        let dividerLine = UIView()
+        dividerLine.translatesAutoresizingMaskIntoConstraints = false
+        dividerLine.backgroundColor = .separator
         NSLayoutConstraint.activate([
-            divider.heightAnchor.constraint(equalToConstant: Constants.Height.ht2),
+            dividerLine.heightAnchor.constraint(equalToConstant: Constants.Height.ht2),
         ])
-        return divider
+        return dividerLine
     }
 
     private func setupManualEntryButton() {
-        separatorLine.translatesAutoresizingMaskIntoConstraints = false
-        separatorLine.axis = .horizontal
-        separatorLine.distribution = .fill
-        separatorLine.alignment = .center
-        separatorLine.spacing = Constants.Padding.pd12
+        manualEntrySeparatorLine.translatesAutoresizingMaskIntoConstraints = false
+        manualEntrySeparatorLine.axis = .horizontal
+        manualEntrySeparatorLine.distribution = .fill
+        manualEntrySeparatorLine.alignment = .center
+        manualEntrySeparatorLine.spacing = Constants.Padding.pd12
         
-        let leftLine = getDividerLine()
-        let rightLine = getDividerLine()
+        let leftSeparatorLine = getDividerLine()
+        let rightSeparatorLine = getDividerLine()
         
         let separatorLabel = UILabel()
         separatorLabel.text = "Can't find your medicine?"
@@ -127,18 +123,19 @@ class AddMedicineViewController: UIViewController {
         separatorLabel.textAlignment = .center
         separatorLabel.translatesAutoresizingMaskIntoConstraints = false
         
-        separatorLine.addArrangedSubview(leftLine)
-        separatorLine.addArrangedSubview(separatorLabel)
-        separatorLine.addArrangedSubview(rightLine)
+        manualEntrySeparatorLine.addArrangedSubview(leftSeparatorLine)
+        manualEntrySeparatorLine.addArrangedSubview(separatorLabel)
+        manualEntrySeparatorLine.addArrangedSubview(rightSeparatorLine)
         
         NSLayoutConstraint.activate([
-            separatorLine.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd20),
-            separatorLine.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd20),
-            separatorLine.bottomAnchor.constraint(equalTo: manualEntryButton.topAnchor, constant: -Constants.Padding.pd12),
-            leftLine.widthAnchor.constraint(equalTo: rightLine.widthAnchor),
+            manualEntrySeparatorLine.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd20),
+            manualEntrySeparatorLine.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd20),
+            manualEntrySeparatorLine.bottomAnchor.constraint(equalTo: manualEntryButton.topAnchor, constant: -Constants.Padding.pd12),
+            leftSeparatorLine.widthAnchor.constraint(equalTo: rightSeparatorLine.widthAnchor),
         ])
         
         manualEntryButton.translatesAutoresizingMaskIntoConstraints = false
+        manualEntryButton.configure(title: "Enter Manually", systemImageName: "long.text.page.and.pencil")
         NSLayoutConstraint.activate([
             manualEntryButton.leadingAnchor.constraint(
                 equalTo: view.leadingAnchor,
@@ -156,13 +153,13 @@ class AddMedicineViewController: UIViewController {
 
     private func fetchMedicines() {
         self.loadingIndicator.startAnimating()
-        viewModel.fetchCompletion = {
+        medicinesViewModel.fetchCompletion = {
             Task { @MainActor in
                 self.medicineTable.reloadData()
                 self.loadingIndicator.stopAnimating()
             }
         }
-        viewModel.fetchMedicines()
+        medicinesViewModel.fetchMedicines()
     }
 }
 
@@ -170,26 +167,26 @@ extension AddMedicineViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int)
         -> Int
     {
-        return viewModel.medicines.count
+        return medicinesViewModel.medicines.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
         -> UITableViewCell
     {
-        guard indexPath.row < viewModel.medicines.count else {
+        guard indexPath.row < medicinesViewModel.medicines.count else {
             return UITableViewCell()
         }
 
         let cell = UITableViewCell()
         let contents = MedicineRowView()
-        let brandName = viewModel.medicines[indexPath.row].brandName
-        let genericName = viewModel.medicines[indexPath.row].genericName
-        let strength = viewModel.medicines[indexPath.row].strength
-        let dosageType = viewModel.medicines[indexPath.row].dosageForm
+        let brandName = medicinesViewModel.medicines[indexPath.row].brandName
+        let genericName = medicinesViewModel.medicines[indexPath.row].genericName
+        let strength = medicinesViewModel.medicines[indexPath.row].strength
+        let dosageType = medicinesViewModel.medicines[indexPath.row].dosageForm
         let imageText: String = IconsProvider.getMedicineIconImageText(
             dosageType: dosageType
         )
-        let compressedGeneric = viewModel.compressGenericName(
+        let compressedGeneric = medicinesViewModel.compressGenericName(
             genericName,
             maxLength: 20
         )
@@ -209,7 +206,7 @@ extension AddMedicineViewController: UITableViewDelegate {
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        let medicine = viewModel.medicines[indexPath.row]
+        let medicine = medicinesViewModel.medicines[indexPath.row]
         onSelectMedicine?(medicine)
         tableView.deselectRow(at: indexPath, animated: true)
         dismiss(animated: true)
@@ -220,20 +217,20 @@ extension AddMedicineViewController: UITableViewDelegate {
         willDisplay cell: UITableViewCell,
         forRowAt indexPath: IndexPath
     ) {
-        guard indexPath.row < viewModel.medicines.count else {
+        guard indexPath.row < medicinesViewModel.medicines.count else {
             return
         }
 
         let threshold = 5
-        if indexPath.row >= viewModel.medicines.count - threshold {
-            viewModel.fetchNextPage()
+        if indexPath.row >= medicinesViewModel.medicines.count - threshold {
+            medicinesViewModel.fetchNextPage()
         }
     }
 }
 
 extension AddMedicineViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        viewModel.searchMedicines(brandName: searchText)
+        medicinesViewModel.searchMedicines(brandName: searchText)
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
@@ -244,7 +241,7 @@ extension AddMedicineViewController: UISearchBarDelegate {
         searchBar.text = ""
         searchBar.resignFirstResponder()
         searchBar.setShowsCancelButton(false, animated: true)
-        viewModel.fetchMedicines()
+        medicinesViewModel.fetchMedicines()
     }
 
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
