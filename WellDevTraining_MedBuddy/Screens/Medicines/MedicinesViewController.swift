@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 
 class MedicinesViewController: UIViewController {
-    private let viewModel = MedicinesViewModel()
-    private let searchBar = UISearchBar()
+    private let medicinesViewModel = MedicinesViewModel()
+    private let medicinesSearchBar = UISearchBar()
     private let medicineTable = UITableView()
     private let loadingIndicator = UIActivityIndicatorView(style: .medium)
 
@@ -38,24 +38,24 @@ class MedicinesViewController: UIViewController {
     }
 
     private func addSubviews() {
-        view.addSubview(searchBar)
+        view.addSubview(medicinesSearchBar)
         view.addSubview(medicineTable)
     }
 
     private func setupSearchBar() {
-        searchBar.delegate = self
-        searchBar.placeholder = "Search medicines..."
-        searchBar.searchBarStyle = .prominent
-        searchBar.translatesAutoresizingMaskIntoConstraints = false
+        medicinesSearchBar.delegate = self
+        medicinesSearchBar.placeholder = "Search medicines..."
+        medicinesSearchBar.searchBarStyle = .prominent
+        medicinesSearchBar.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            searchBar.topAnchor.constraint(
+            medicinesSearchBar.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor
             ),
-            searchBar.leadingAnchor.constraint(
+            medicinesSearchBar.leadingAnchor.constraint(
                 equalTo: view.leadingAnchor,
                 constant: Constants.Padding.pd12
             ),
-            searchBar.trailingAnchor.constraint(
+            medicinesSearchBar.trailingAnchor.constraint(
                 equalTo: view.trailingAnchor,
                 constant: -Constants.Padding.pd12
             ),
@@ -75,7 +75,7 @@ class MedicinesViewController: UIViewController {
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineTable.topAnchor.constraint(
-                equalTo: searchBar.bottomAnchor,
+                equalTo: medicinesSearchBar.bottomAnchor,
                 constant: Constants.Padding.pd12
             ),
             medicineTable.leadingAnchor.constraint(
@@ -91,20 +91,20 @@ class MedicinesViewController: UIViewController {
                 constant: -Constants.Padding.pd10
             ),
         ])
-        viewModel.onResultsReset = { @MainActor [weak self] in
+        medicinesViewModel.onResultsReset = { @MainActor [weak self] in
             self?.medicineTable.reloadData()
         }
     }
 
     private func fetchMedicines() {
         self.loadingIndicator.startAnimating()
-        viewModel.fetchCompletion = {
+        medicinesViewModel.fetchCompletion = {
             Task { @MainActor in
                 self.medicineTable.reloadData()
                 self.loadingIndicator.stopAnimating()
             }
         }
-        viewModel.fetchMedicines()
+        medicinesViewModel.fetchMedicines()
     }
 }
 
@@ -112,26 +112,26 @@ extension MedicinesViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int)
         -> Int
     {
-        return viewModel.medicines.count
+        return medicinesViewModel.medicines.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
         -> UITableViewCell
     {
-        guard indexPath.row < viewModel.medicines.count else {
+        guard indexPath.row < medicinesViewModel.medicines.count else {
             return UITableViewCell()
         }
         
         let cell = UITableViewCell()
         let contents = MedicineRowView()
-        let brandName = viewModel.medicines[indexPath.row].brandName
-        let genericName = viewModel.medicines[indexPath.row].genericName
-        let strength = viewModel.medicines[indexPath.row].strength
-        let dosageType = viewModel.medicines[indexPath.row].dosageForm
+        let brandName = medicinesViewModel.medicines[indexPath.row].brandName
+        let genericName = medicinesViewModel.medicines[indexPath.row].genericName
+        let strength = medicinesViewModel.medicines[indexPath.row].strength
+        let dosageType = medicinesViewModel.medicines[indexPath.row].dosageForm
         let imageText: String = IconsProvider.getMedicineIconImageText(
             dosageType: dosageType
         )
-        let compressedGeneric = viewModel.compressGenericName(genericName, maxLength: 20)
+        let compressedGeneric = medicinesViewModel.compressGenericName(genericName, maxLength: 20)
         contents.configure(
             title: brandName,
             subTitle: compressedGeneric,
@@ -149,9 +149,9 @@ extension MedicinesViewController: UITableViewDelegate {
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        let medicine = viewModel.medicines[indexPath.row]
+        let medicine = medicinesViewModel.medicines[indexPath.row]
         Task {
-            if let medicine = await viewModel.fetchMedicineById(
+            if let medicine = await medicinesViewModel.fetchMedicineById(
                 id: "\(medicine.id)"
             ) {
                 print(medicine)
@@ -169,20 +169,20 @@ extension MedicinesViewController: UITableViewDelegate {
         willDisplay cell: UITableViewCell,
         forRowAt indexPath: IndexPath
     ) {
-        guard indexPath.row < viewModel.medicines.count else {
+        guard indexPath.row < medicinesViewModel.medicines.count else {
             return
         }
 
         let threshold = 5
-        if indexPath.row >= viewModel.medicines.count - threshold {
-            viewModel.fetchNextPage()
+        if indexPath.row >= medicinesViewModel.medicines.count - threshold {
+            medicinesViewModel.fetchNextPage()
         }
     }
 }
 
 extension MedicinesViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        viewModel.searchMedicines(brandName: searchText)
+        medicinesViewModel.searchMedicines(brandName: searchText)
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
@@ -193,7 +193,7 @@ extension MedicinesViewController: UISearchBarDelegate {
         searchBar.text = ""
         searchBar.resignFirstResponder()
         searchBar.setShowsCancelButton(false, animated: true)
-        viewModel.fetchMedicines()
+        medicinesViewModel.fetchMedicines()
     }
 
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
