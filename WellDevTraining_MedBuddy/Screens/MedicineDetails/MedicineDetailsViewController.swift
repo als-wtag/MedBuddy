@@ -36,11 +36,11 @@ class MedicineDetailsViewController: UIViewController {
         setupMedicineBrandName()
         setupMedicineGenericName()
         setupMedicineStrength()
-        setupManufacturerName()
+        setupMedicineManufacturerName()
         setupMedicineDetailsTabBar()
-        setupActionButtonsStack()
+        setupMedicineActionButtonsStack()
         setupMedicineDetailsWrapper()
-        setupDetailView()
+        setupMedicineDetailView()
     }
     
     private func setupView() {
@@ -109,7 +109,7 @@ class MedicineDetailsViewController: UIViewController {
         ])
     }
     
-    private func setupManufacturerName() {
+    private func setupMedicineManufacturerName() {
         medicineManufacturerName.translatesAutoresizingMaskIntoConstraints = false
         medicineManufacturerName.text = medicineInfo?.manufacturer ?? "Healthcare Pharmaceuticals Ltd."
         medicineManufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: Constants.FontSize.ft14)
@@ -147,7 +147,7 @@ class MedicineDetailsViewController: UIViewController {
         }
     }
     
-    private func setupActionButtonsStack() {
+    private func setupMedicineActionButtonsStack() {
         medicineActionButtonsStack.axis = .horizontal
         medicineActionButtonsStack.backgroundColor = .clear
         medicineActionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
@@ -176,7 +176,7 @@ class MedicineDetailsViewController: UIViewController {
         medicinesDetailsWrapper.addSubview(medicineDetailView)
     }
     
-    private func setupDetailView() {
+    private func setupMedicineDetailView() {
         medicineDetailView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineDetailView.topAnchor.constraint(equalTo: medicinesDetailsWrapper.contentLayoutGuide.topAnchor, constant: Constants.Padding.pd8),
