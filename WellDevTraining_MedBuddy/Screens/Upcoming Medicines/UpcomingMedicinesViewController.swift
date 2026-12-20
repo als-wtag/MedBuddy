@@ -1,13 +1,13 @@
 import UIKit
 
 class UpcomingMedicinesViewController: UIViewController {
-    private let upcomingMedicines = UpcomingMedicinesView(inludeNavigationControls: false)
+    private let upcomingMedicinesCard = UpcomingMedicinesView(showHeaderStack: false)
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
         addSubviews()
-        setupUpcomingMedicines()
+        setupUpcomingMedicinesCard()
     }
     
     private func setupView() {
@@ -16,10 +16,10 @@ class UpcomingMedicinesViewController: UIViewController {
     }
     
     private func addSubviews() {
-        view.addSubview(upcomingMedicines)
+        view.addSubview(upcomingMedicinesCard)
     }
     
-    private func setupUpcomingMedicines() {
+    private func setupUpcomingMedicinesCard() {
         let sections = [
             Section(
                 title: "Up Next",
@@ -38,19 +38,19 @@ class UpcomingMedicinesViewController: UIViewController {
             )
         ]
         
-        upcomingMedicines.configureSections(sections: sections)
-        upcomingMedicines.translatesAutoresizingMaskIntoConstraints = false
+        upcomingMedicinesCard.configureSections(sections: sections)
+        upcomingMedicinesCard.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            upcomingMedicines.topAnchor.constraint(
+            upcomingMedicinesCard.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor
             ),
-            upcomingMedicines.bottomAnchor.constraint(
+            upcomingMedicinesCard.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor
             ),
-            upcomingMedicines.leadingAnchor.constraint(
+            upcomingMedicinesCard.leadingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.leadingAnchor
             ),
-            upcomingMedicines.trailingAnchor.constraint(
+            upcomingMedicinesCard.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor
             )
         ])

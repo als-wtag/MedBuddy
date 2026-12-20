@@ -1,7 +1,7 @@
 import UIKit
 
 class ProfileIconView: UIView {
-    private let avatarLetterView = UILabel()
+    private let profileAvatarLetterView = UILabel()
     
     init(notificationCount: Int = 0) {
         super.init(frame: .zero)
@@ -26,17 +26,17 @@ class ProfileIconView: UIView {
     }
     
     private func addSubViews() {
-        addSubview(avatarLetterView)
+        addSubview(profileAvatarLetterView)
     }
     
     private func setupAvatarLetterView() {
-        avatarLetterView.translatesAutoresizingMaskIntoConstraints = false
-        avatarLetterView.text = "SM"
-        avatarLetterView.textColor = .white
-        avatarLetterView.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft18)
+        profileAvatarLetterView.translatesAutoresizingMaskIntoConstraints = false
+        profileAvatarLetterView.text = "SM"
+        profileAvatarLetterView.textColor = .white
+        profileAvatarLetterView.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft18)
         NSLayoutConstraint.activate([
-            avatarLetterView.centerXAnchor.constraint(equalTo: centerXAnchor),
-            avatarLetterView.centerYAnchor.constraint(equalTo: centerYAnchor)
+            profileAvatarLetterView.centerXAnchor.constraint(equalTo: centerXAnchor),
+            profileAvatarLetterView.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
 }

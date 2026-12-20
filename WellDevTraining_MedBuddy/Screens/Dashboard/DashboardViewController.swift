@@ -89,8 +89,7 @@ class DashboardViewController: UIViewController {
                 constant: -Constants.Padding.pd12
             ),
             upcomingMedicinesCard.bottomAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.bottomAnchor,
-                constant: 0
+                equalTo: view.safeAreaLayoutGuide.bottomAnchor
             ),
         ])
         upcomingMedicinesCard.addTargetToSeeAll(

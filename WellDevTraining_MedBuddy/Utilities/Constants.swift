@@ -8,6 +8,7 @@ struct Constants {
     }
     
     struct Padding {
+        static let pd0 = 0.0
         static let pd2 = 2.0
         static let pd4 = 4.0
         static let pd8 = 8.0

@@ -4,7 +4,7 @@ class UpNextCardView: UIView {
     private let wraperStack = UIStackView()
     private let headerStack = UIStackView()
     private let cardLabel = UILabel()
-    private let seeAllButton = LinkButton(title: "1 of 3")
+    private let seeAllButton = LinkButton(title: "Dog")
     private let medicineInfo = MedicineRowView()
     private let actionButtonsStack = UIStackView()
     
@@ -53,7 +53,7 @@ class UpNextCardView: UIView {
         headerStack.axis = .horizontal
         headerStack.addArrangedSubview(cardLabel)
         headerStack.addArrangedSubview(seeAllButton)
-        seeAllButton.configure(image: UIImage(systemName: "arrow.up.forward"))
+        seeAllButton.configure(title: "1 of 3", systemImageName: "arrow.up.forward" )
         headerStack.alignment = .center
         headerStack.distribution = .equalSpacing
         headerStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
@@ -62,8 +62,10 @@ class UpNextCardView: UIView {
     private func setupActionButtonsStack() {
         actionButtonsStack.axis = .horizontal
         actionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
-        let takeNowButton = FilledButton(style: .primary, title: "Take Now", systemImageName: "checkmark")
-        let skipButton = FilledButton(style: .secondary, title: "Skip Once", systemImageName: "chevron.right.dotted.chevron.right")
+        let takeNowButton = FilledButton()
+        takeNowButton.configure(title: "Take Now", systemImageName: "checkmark")
+        let skipButton = FilledButton(style: .secondary)
+        skipButton.configure(title: "Skip Once", systemImageName: "chevron.right.dotted.chevron.right")
         actionButtonsStack.addArrangedSubview(takeNowButton)
         actionButtonsStack.addArrangedSubview(skipButton)
         actionButtonsStack.spacing = Constants.Padding.pd12

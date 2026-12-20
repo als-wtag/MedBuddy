@@ -1,19 +1,19 @@
 import UIKit
 
 class DashboardGreetingView: UIView {
-    private let greetingText = UILabel()
-    private let statusMessage = UILabel()
-    private let notificationIcon = NotificationIconView(notificationCount: 5)
-    private let profileIcon = ProfileIconView()
+    private let dashboardGreetingText = UILabel()
+    private let dashboardStatusMessage = UILabel()
+    private let dashboardNotificationIcon = NotificationIconView()
+    private let dashboardProfileIcon = ProfileIconView()
     
     init() {
         super.init(frame: .zero)
         setupView()
         addSubviews()
-        setupGreetingText()
-        setupStatusMessage()
-        setupProfileIcon()
-        setupNotificationIcon()
+        setupDashboardGreetingText()
+        setupDashboardStatusMessage()
+        setupDashboardProfileIcon()
+        setupDashboardNotificationIcon()
     }
     
     required init?(coder: NSCoder) {
@@ -28,54 +28,54 @@ class DashboardGreetingView: UIView {
     }
     
     private func addSubviews() {
-        addSubview(greetingText)
-        addSubview(statusMessage)
-        addSubview(notificationIcon)
-        addSubview(profileIcon)
+        addSubview(dashboardGreetingText)
+        addSubview(dashboardStatusMessage)
+        addSubview(dashboardNotificationIcon)
+        addSubview(dashboardProfileIcon)
     }
     
-    private func setupGreetingText() {
-        greetingText.text = "Hello,\nSarowar!"
-        greetingText.textColor = UIColor.white
-        greetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
-        greetingText.translatesAutoresizingMaskIntoConstraints = false
+    private func setupDashboardGreetingText() {
+        dashboardGreetingText.text = "Hello,\nSarowar!"
+        dashboardGreetingText.textColor = UIColor.white
+        dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
+        dashboardGreetingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            greetingText.topAnchor.constraint(equalTo: topAnchor, constant: 0),
-            greetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
+            dashboardGreetingText.topAnchor.constraint(equalTo: topAnchor),
+            dashboardGreetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
         ])
     }
     
-    private func setupStatusMessage() {
-        statusMessage.text = "You have 2 medications today"
-        statusMessage.textColor = UIColor.white
-        statusMessage.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft15)
-        statusMessage.translatesAutoresizingMaskIntoConstraints = false
+    private func setupDashboardStatusMessage() {
+        dashboardStatusMessage.text = "You have 2 medications today"
+        dashboardStatusMessage.textColor = UIColor.white
+        dashboardStatusMessage.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft15)
+        dashboardStatusMessage.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            statusMessage.topAnchor.constraint(equalTo: greetingText.bottomAnchor, constant: 0),
-            statusMessage.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
+            dashboardStatusMessage.topAnchor.constraint(equalTo: dashboardGreetingText.bottomAnchor),
+            dashboardStatusMessage.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
         ])
     }
     
-    private func setupProfileIcon() {
-        profileIcon.isUserInteractionEnabled = true
+    private func setupDashboardProfileIcon() {
+        dashboardProfileIcon.isUserInteractionEnabled = true
         NSLayoutConstraint.activate([
-            profileIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
-            profileIcon.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd12)
+            dashboardProfileIcon.topAnchor.constraint(equalTo: topAnchor),
+            dashboardProfileIcon.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
     
-    private func setupNotificationIcon() {
+    private func setupDashboardNotificationIcon() {
         NSLayoutConstraint.activate([
-            notificationIcon.topAnchor.constraint(equalTo: topAnchor, constant: 0),
-            notificationIcon.trailingAnchor.constraint(equalTo: profileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
+            dashboardNotificationIcon.topAnchor.constraint(equalTo: topAnchor),
+            dashboardNotificationIcon.trailingAnchor.constraint(equalTo: dashboardProfileIcon.leadingAnchor, constant: -Constants.Padding.pd12)
         ])
     }
     
     func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
-        greetingText.text = text
-        greetingText.textColor = UIColor.white
-        greetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
-        notificationIcon.setNotificationCount(notificationCount)
-        profileIcon.addGestureRecognizer(profileTapAction)
+        dashboardGreetingText.text = text
+        dashboardGreetingText.textColor = UIColor.white
+        dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
+        dashboardNotificationIcon.setNotificationCount(notificationCount)
+        dashboardProfileIcon.addGestureRecognizer(profileTapAction)
     }
 }
