@@ -151,15 +151,11 @@ extension MedicinesViewController: UITableViewDelegate {
     ) {
         let medicine = medicinesViewModel.medicines[indexPath.row]
         Task {
-            if let medicine = await medicinesViewModel.fetchMedicineById(
-                id: "\(medicine.id)"
-            ) {
-                print(medicine)
-                navigationController?.pushViewController(
-                    MedicineDetailsViewController(),
-                    animated: true
-                )
-            }
+            guard let generic = await medicinesViewModel.fetchGenericByName(genericName: medicine.genericName) else { return }
+            navigationController?.pushViewController(
+                MedicineDetailsViewController(medicine: medicine, generic: generic),
+                animated: true
+            )
         }
         tableView.deselectRow(at: indexPath, animated: true)
     }
