@@ -7,11 +7,11 @@ class MedicineDetailsViewController: UIViewController {
     private let medicineBrandName = UILabel()
     private let medicineGenericName = UILabel()
     private let medicineStrength = UILabel()
-    private let manufacturerName = UILabel()
-    private let tabBar = PillTabBarView(titles: ["Overview", "Dosage", "Side Effects", "More"])
-    private let detailsWrapper = UIScrollView()
-    private let detailView = MedicineDetailView()
-    private let actionButtonsStack = UIStackView()
+    private let medicineManufacturerName = UILabel()
+    private let medicineDetailsTabBar = PillTabBarView(titles: ["Overview", "Dosage", "Side Effects", "More"])
+    private let medicinesDetailsWrapper = UIScrollView()
+    private let medicineDetailView = MedicineDetailView()
+    private let medicineActionButtonsStack = UIStackView()
     
     private let medicineInfo: Medicine?
     private let genericInfo: Generic?
@@ -31,8 +31,8 @@ class MedicineDetailsViewController: UIViewController {
         setupView()
         addSubviews()
         setupMedicineSummaryWrapper()
-        setupTabBar()
-        setupDetailsWrapper()
+        setupMedicineDetailsTabBar()
+        setupMedicineDetailsWrapper()
     }
     
     private func setupView() {
@@ -41,7 +41,7 @@ class MedicineDetailsViewController: UIViewController {
     
     private func addSubviews() {
         view.addSubview(medicineSummaryWrapper)
-        view.addSubview(detailsWrapper)
+        view.addSubview(medicinesDetailsWrapper)
     }
     
     private func setupMedicineIconWrapper() {
@@ -49,8 +49,8 @@ class MedicineDetailsViewController: UIViewController {
         medicineIconWrapper.backgroundColor = UIColor.primary.withAlphaComponent(Constants.Opacity.op20)
         medicineIconWrapper.layer.cornerRadius = Constants.Radius.rd20
         NSLayoutConstraint.activate([
-            medicineIconWrapper.leadingAnchor.constraint(equalTo: medicineSummaryWrapper.leadingAnchor, constant: 0),
-            medicineIconWrapper.topAnchor.constraint(equalTo: medicineSummaryWrapper.topAnchor, constant: 0),
+            medicineIconWrapper.leadingAnchor.constraint(equalTo: medicineSummaryWrapper.leadingAnchor),
+            medicineIconWrapper.topAnchor.constraint(equalTo: medicineSummaryWrapper.topAnchor),
             medicineIconWrapper.heightAnchor.constraint(equalToConstant: Constants.Height.ht100),
             medicineIconWrapper.widthAnchor.constraint(equalToConstant: Constants.Height.ht100)
         ])
@@ -86,7 +86,7 @@ class MedicineDetailsViewController: UIViewController {
         medicineGenericName.font = UIFont.PlusJakartaSansLight(size: Constants.Padding.pd16)
         NSLayoutConstraint.activate([
             medicineGenericName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
-            medicineGenericName.topAnchor.constraint(equalTo: medicineBrandName.bottomAnchor, constant: 0),
+            medicineGenericName.topAnchor.constraint(equalTo: medicineBrandName.bottomAnchor),
         ])
     }
     
@@ -96,17 +96,17 @@ class MedicineDetailsViewController: UIViewController {
         medicineStrength.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
         NSLayoutConstraint.activate([
             medicineStrength.leadingAnchor.constraint(equalTo: medicineBrandName.trailingAnchor, constant: Constants.Padding.pd10),
-            medicineStrength.firstBaselineAnchor.constraint(equalTo: medicineBrandName.firstBaselineAnchor, constant: 0),
+            medicineStrength.firstBaselineAnchor.constraint(equalTo: medicineBrandName.firstBaselineAnchor),
         ])
     }
     
     private func setupManufacturerName() {
-        manufacturerName.translatesAutoresizingMaskIntoConstraints = false
-        manufacturerName.text = medicineInfo?.manufacturer ?? "Healthcare Pharmaceuticals Ltd."
-        manufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: 14)
+        medicineManufacturerName.translatesAutoresizingMaskIntoConstraints = false
+        medicineManufacturerName.text = medicineInfo?.manufacturer ?? "Healthcare Pharmaceuticals Ltd."
+        medicineManufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: Constants.FontSize.ft14)
         NSLayoutConstraint.activate([
-            manufacturerName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
-            manufacturerName.topAnchor.constraint(equalTo: medicineGenericName.bottomAnchor, constant: Constants.Padding.pd6)
+            medicineManufacturerName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
+            medicineManufacturerName.topAnchor.constraint(equalTo: medicineGenericName.bottomAnchor, constant: Constants.Padding.pd6)
         ])
     }
     
@@ -115,7 +115,7 @@ class MedicineDetailsViewController: UIViewController {
         medicineSummaryWrapper.addSubview(medicineBrandName)
         medicineSummaryWrapper.addSubview(medicineGenericName)
         medicineSummaryWrapper.addSubview(medicineStrength)
-        medicineSummaryWrapper.addSubview(manufacturerName)
+        medicineSummaryWrapper.addSubview(medicineManufacturerName)
         setupMedicineIconWrapper()
         setupMedicineBrandName()
         setupMedicineGenericName()
@@ -130,58 +130,60 @@ class MedicineDetailsViewController: UIViewController {
         ])
     }
     
-    private func setupTabBar() {
-        tabBar.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(tabBar)
+    private func setupMedicineDetailsTabBar() {
+        medicineDetailsTabBar.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(medicineDetailsTabBar)
         NSLayoutConstraint.activate([
-            tabBar.topAnchor.constraint(equalTo: medicineSummaryWrapper.bottomAnchor, constant: Constants.Padding.pd24),
-            tabBar.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd16),
-            tabBar.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd16),
-            tabBar.heightAnchor.constraint(equalToConstant: Constants.Height.ht40)
+            medicineDetailsTabBar.topAnchor.constraint(equalTo: medicineSummaryWrapper.bottomAnchor, constant: Constants.Padding.pd24),
+            medicineDetailsTabBar.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd16),
+            medicineDetailsTabBar.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.Padding.pd16),
+            medicineDetailsTabBar.heightAnchor.constraint(equalToConstant: Constants.Height.ht40)
         ])
-        tabBar.onTabSelected = { [weak self] index in
+        medicineDetailsTabBar.onTabSelected = { [weak self] index in
             self?.switchContent(to: index)
         }
     }
     
     private func setupActionButtonsStack() {
-        actionButtonsStack.axis = .horizontal
-        actionButtonsStack.backgroundColor = .clear
-        actionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
-        let takeNowButton = FilledButton(style: .primary, title: "Add to Plan", systemImageName: "plus")
-        let skipButton = FilledButton(style: .secondary, title: "Alternatives", systemImageName: "arrow.down.left.arrow.up.right")
-        actionButtonsStack.addArrangedSubview(takeNowButton)
-        actionButtonsStack.addArrangedSubview(skipButton)
-        actionButtonsStack.spacing = Constants.Padding.pd12
-        view.addSubview(actionButtonsStack)
+        medicineActionButtonsStack.axis = .horizontal
+        medicineActionButtonsStack.backgroundColor = .clear
+        medicineActionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
+        let addToPlanButton = FilledButton()
+        let findAlternativesButton = FilledButton(style: .secondary)
+        addToPlanButton.configure(title: "Add to Plan", systemImageName: "plus")
+        findAlternativesButton.configure(title: "Alternatives", systemImageName: "arrow.down.left.arrow.up.right")
+        medicineActionButtonsStack.addArrangedSubview(addToPlanButton)
+        medicineActionButtonsStack.addArrangedSubview(findAlternativesButton)
+        medicineActionButtonsStack.spacing = Constants.Padding.pd12
+        view.addSubview(medicineActionButtonsStack)
         NSLayoutConstraint.activate([
-            actionButtonsStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd10),
-            actionButtonsStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Constants.Padding.pd20),
-            actionButtonsStack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Constants.Padding.pd20),
+            medicineActionButtonsStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd10),
+            medicineActionButtonsStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Constants.Padding.pd20),
+            medicineActionButtonsStack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -Constants.Padding.pd20),
         ])
     }
     
-    private func setupDetailsWrapper() {
+    private func setupMedicineDetailsWrapper() {
         setupActionButtonsStack()
-        detailsWrapper.translatesAutoresizingMaskIntoConstraints = false
+        medicinesDetailsWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            detailsWrapper.topAnchor.constraint(equalTo: tabBar.bottomAnchor, constant: Constants.Padding.pd10),
-            detailsWrapper.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            detailsWrapper.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            detailsWrapper.bottomAnchor.constraint(equalTo: actionButtonsStack.topAnchor, constant: -Constants.Padding.pd10),
+            medicinesDetailsWrapper.topAnchor.constraint(equalTo: medicineDetailsTabBar.bottomAnchor, constant: Constants.Padding.pd10),
+            medicinesDetailsWrapper.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            medicinesDetailsWrapper.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            medicinesDetailsWrapper.bottomAnchor.constraint(equalTo: medicineActionButtonsStack.topAnchor, constant: -Constants.Padding.pd10),
         ])
-        detailsWrapper.addSubview(detailView)
+        medicinesDetailsWrapper.addSubview(medicineDetailView)
         setupDetailView()
     }
     
     private func setupDetailView() {
-        detailView.translatesAutoresizingMaskIntoConstraints = false
+        medicineDetailView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            detailView.topAnchor.constraint(equalTo: detailsWrapper.contentLayoutGuide.topAnchor, constant: Constants.Padding.pd8),
-            detailView.leadingAnchor.constraint(equalTo: detailsWrapper.contentLayoutGuide.leadingAnchor, constant: Constants.Padding.pd20),
-            detailView.trailingAnchor.constraint(equalTo: detailsWrapper.contentLayoutGuide.trailingAnchor, constant: -Constants.Padding.pd20),
-            detailView.bottomAnchor.constraint(equalTo: detailsWrapper.contentLayoutGuide.bottomAnchor),
-            detailView.widthAnchor.constraint(equalTo: detailsWrapper.frameLayoutGuide.widthAnchor, constant: -Constants.Padding.pd40)
+            medicineDetailView.topAnchor.constraint(equalTo: medicinesDetailsWrapper.contentLayoutGuide.topAnchor, constant: Constants.Padding.pd8),
+            medicineDetailView.leadingAnchor.constraint(equalTo: medicinesDetailsWrapper.contentLayoutGuide.leadingAnchor, constant: Constants.Padding.pd20),
+            medicineDetailView.trailingAnchor.constraint(equalTo: medicinesDetailsWrapper.contentLayoutGuide.trailingAnchor, constant: -Constants.Padding.pd20),
+            medicineDetailView.bottomAnchor.constraint(equalTo: medicinesDetailsWrapper.contentLayoutGuide.bottomAnchor),
+            medicineDetailView.widthAnchor.constraint(equalTo: medicinesDetailsWrapper.frameLayoutGuide.widthAnchor, constant: -Constants.Padding.pd40)
         ])
         switchContent(to: 0)
     }
@@ -189,13 +191,13 @@ class MedicineDetailsViewController: UIViewController {
     private func switchContent(to index: Int) {
         switch index {
         case 0:
-            detailView.configure(headingText: "About this medicine", descriptionText: genericInfo?.description.indication ?? "")
+            medicineDetailView.configure(headingText: "About this medicine", descriptionText: genericInfo?.description.indication ?? "")
         case 1:
-            detailView.configure(headingText: "Dosage information", descriptionText: genericInfo?.description.dosage ?? "")
+            medicineDetailView.configure(headingText: "Dosage information", descriptionText: genericInfo?.description.dosage ?? "")
         case 2:
-            detailView.configure(headingText: "Side effect information", descriptionText: genericInfo?.description.sideEffects ?? "")
+            medicineDetailView.configure(headingText: "Side effect information", descriptionText: genericInfo?.description.sideEffects ?? "")
         default:
-            detailView.configure(headingText: "Additional information", descriptionText: genericInfo?.combinedDescription() ?? "")
+            medicineDetailView.configure(headingText: "Additional information", descriptionText: genericInfo?.combinedDescription() ?? "")
         }
     }
 }

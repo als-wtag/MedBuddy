@@ -3,7 +3,7 @@ import UIKit
 final class PillTabBarView: UIView {
     
     private let tabsWrapperStack = UIStackView()
-    private var tabButtons: [UIButton] = []
+    private var medicineDetailTabButtons: [UIButton] = []
     private var selectedIndex: Int = 0
     private let containerBgColor = UIColor.brightGray
     private let activeTabBgColor = UIColor.primary
@@ -16,7 +16,7 @@ final class PillTabBarView: UIView {
         super.init(frame: .zero)
         setupView()
         setupTabsWrapperStack()
-        setupTabButtons(titles: titles)
+        setupMedicineDetailTabButtons(titles: titles)
     }
     
     required init?(coder: NSCoder) {
@@ -48,7 +48,7 @@ final class PillTabBarView: UIView {
         ])
     }
     
-    private func setupTabButtons(titles: [String]) {
+    private func setupMedicineDetailTabButtons(titles: [String]) {
         for (index, title) in titles.enumerated() {
             var config = UIButton.Configuration.plain()
             config.title = title
@@ -64,7 +64,7 @@ final class PillTabBarView: UIView {
             button.tag = index
             button.addTarget(self, action: #selector(didTapTabButton(_:)), for: .touchUpInside)
             
-            tabButtons.append(button)
+            medicineDetailTabButtons.append(button)
             tabsWrapperStack.addArrangedSubview(button)
         }
         updateSelection(animated: false)
@@ -79,7 +79,7 @@ final class PillTabBarView: UIView {
     
     private func updateSelection(animated: Bool) {
         let updates = {
-            for (index, button) in self.tabButtons.enumerated() {
+            for (index, button) in self.medicineDetailTabButtons.enumerated() {
                 let isSelected = (index == self.selectedIndex)
                 var config = button.configuration
                 config?.background.backgroundColor = isSelected ? self.activeTabBgColor : .clear

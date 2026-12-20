@@ -1,17 +1,17 @@
 import UIKit
 
 class MedicineDetailView: UIView {
-    let headingIcon = UIImageView()
-    let headingText = UILabel()
-    let descriptionText = UILabel()
+    let medicineDetailHeadingIcon = UIImageView()
+    let medicineDetailHeadingText = UILabel()
+    let medicineDetailDescriptionText = UILabel()
     
     init() {
         super.init(frame: .zero)
         setupView()
         addSubviews()
-        setupHeadingIcon()
-        setupHeadingText()
-        setupDescriptionText()
+        setupMedicineDetailHeadingIcon()
+        setupMedicineDetailHeadingText()
+        setupMedicineDetailDescriptionText()
     }
 
     required init?(coder: NSCoder) {
@@ -23,58 +23,58 @@ class MedicineDetailView: UIView {
     }
     
     private func addSubviews() {
-        addSubview(headingIcon)
-        addSubview(headingText)
-        addSubview(descriptionText)
+        addSubview(medicineDetailHeadingIcon)
+        addSubview(medicineDetailHeadingText)
+        addSubview(medicineDetailDescriptionText)
     }
     
-    private func setupHeadingIcon() {
-        headingIcon.image = UIImage(systemName: "info.circle.fill")
-        headingIcon.tintColor = .primary
-        headingIcon.translatesAutoresizingMaskIntoConstraints = false
+    private func setupMedicineDetailHeadingIcon() {
+        medicineDetailHeadingIcon.image = UIImage(systemName: "info.circle.fill")
+        medicineDetailHeadingIcon.tintColor = .primary
+        medicineDetailHeadingIcon.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            headingIcon.topAnchor.constraint(equalTo: topAnchor),
-            headingIcon.leadingAnchor.constraint(equalTo: leadingAnchor),
-            headingIcon.heightAnchor.constraint(equalToConstant: Constants.Height.ht24),
-            headingIcon.widthAnchor.constraint(equalToConstant: Constants.Height.ht24),
+            medicineDetailHeadingIcon.topAnchor.constraint(equalTo: topAnchor),
+            medicineDetailHeadingIcon.leadingAnchor.constraint(equalTo: leadingAnchor),
+            medicineDetailHeadingIcon.heightAnchor.constraint(equalToConstant: Constants.Height.ht24),
+            medicineDetailHeadingIcon.widthAnchor.constraint(equalToConstant: Constants.Height.ht24),
         ])
     }
     
-    private func setupHeadingText() {
-        headingText.text = "About this medicine"
-        headingText.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft18)
-        headingText.translatesAutoresizingMaskIntoConstraints = false
+    private func setupMedicineDetailHeadingText() {
+        medicineDetailHeadingText.text = "About this medicine"
+        medicineDetailHeadingText.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft18)
+        medicineDetailHeadingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            headingText.centerYAnchor.constraint(equalTo: headingIcon.centerYAnchor),
-            headingText.leadingAnchor.constraint(equalTo: headingIcon.trailingAnchor, constant: Constants.Padding.pd8),
-            headingText.trailingAnchor.constraint(equalTo: trailingAnchor)
+            medicineDetailHeadingText.centerYAnchor.constraint(equalTo: medicineDetailHeadingIcon.centerYAnchor),
+            medicineDetailHeadingText.leadingAnchor.constraint(equalTo: medicineDetailHeadingIcon.trailingAnchor, constant: Constants.Padding.pd8),
+            medicineDetailHeadingText.trailingAnchor.constraint(equalTo: trailingAnchor)
         ])
     }
     
-    private func setupDescriptionText() {
+    private func setupMedicineDetailDescriptionText() {
         let markdownString = "Tap **Save** to keep *all* changes, or visit [Apple](https://apple.com)."
         let attributedString = try! AttributedString(markdown: markdownString)
         let nsAttributedString = NSAttributedString(attributedString)
-        descriptionText.attributedText = nsAttributedString
-        descriptionText.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
-        descriptionText.numberOfLines = 0
-        descriptionText.translatesAutoresizingMaskIntoConstraints = false
+        medicineDetailDescriptionText.attributedText = nsAttributedString
+        medicineDetailDescriptionText.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
+        medicineDetailDescriptionText.numberOfLines = 0
+        medicineDetailDescriptionText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            descriptionText.topAnchor.constraint(equalTo: headingIcon.bottomAnchor, constant: Constants.Padding.pd6),
-            descriptionText.leadingAnchor.constraint(equalTo: leadingAnchor),
-            descriptionText.trailingAnchor.constraint(equalTo: trailingAnchor),
-            descriptionText.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Constants.Padding.pd6),
+            medicineDetailDescriptionText.topAnchor.constraint(equalTo: medicineDetailHeadingIcon.bottomAnchor, constant: Constants.Padding.pd6),
+            medicineDetailDescriptionText.leadingAnchor.constraint(equalTo: leadingAnchor),
+            medicineDetailDescriptionText.trailingAnchor.constraint(equalTo: trailingAnchor),
+            medicineDetailDescriptionText.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Constants.Padding.pd6),
         ])
     }
     
     func configure(headingText: String, descriptionText: String) {
-        self.headingText.text = headingText
+        self.medicineDetailHeadingText.text = headingText
         
         let options = AttributedString.MarkdownParsingOptions(
             interpretedSyntax: .inlineOnlyPreservingWhitespace
         )
         if let attributedString = try? AttributedString(markdown: descriptionText, options: options) {
-            self.descriptionText.attributedText = NSAttributedString(attributedString)
+            self.medicineDetailDescriptionText.attributedText = NSAttributedString(attributedString)
         }
     }
 }
