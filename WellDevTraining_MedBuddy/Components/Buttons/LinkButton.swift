@@ -2,7 +2,7 @@ import UIKit
 
 final class LinkButton: UIButton {
 
-    init(title: String, systemImageName: String? = nil) {
+    init(title: String? = nil, systemImageName: String? = nil) {
         super.init(frame: .zero)
         setupConfiguration(title: title, systemImageName: systemImageName)
     }
@@ -11,10 +11,10 @@ final class LinkButton: UIButton {
         super.init(coder: coder)
     }
 
-    private func setupConfiguration(title: String, systemImageName: String?) {
+    private func setupConfiguration(title: String?, systemImageName: String?) {
         var config = UIButton.Configuration.plain()
-        var attributedTitle = AttributedString(title)
-        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: 15)
+        var attributedTitle = AttributedString(title ?? "")
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft15)
         config.attributedTitle = attributedTitle
         config.image = UIImage(systemName: "arrow.up.forward")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
@@ -47,7 +47,10 @@ final class LinkButton: UIButton {
         self.configuration = config
     }
     
-    func configure(image: UIImage?) {
-        self.configuration?.image = image
+    func configure(title: String?, systemImageName: String?) {
+        var attributedTitle = AttributedString(title ?? "")
+        attributedTitle.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft15)
+        self.configuration?.attributedTitle = attributedTitle
+        self.configuration?.image = UIImage(systemName: systemImageName ?? "")
     }
 }

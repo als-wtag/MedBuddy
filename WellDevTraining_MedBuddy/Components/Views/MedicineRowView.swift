@@ -3,8 +3,8 @@ import UIKit
 class MedicineRowView: UIView {
     private let medicineIcon = UIImageView()
     private let medicineInfoWrapper = UIStackView()
-    private let strengthLabel = UILabel()
-    private let brandNameWrapper = UIStackView()
+    private let medicineStrengthLabel = UILabel()
+    private let medicineBrandNameWrapper = UIStackView()
     private let medicineLabel = UILabel()
     private let medicineSubLabel = UILabel()
 
@@ -13,6 +13,10 @@ class MedicineRowView: UIView {
         setupView()
         addSubviews()
         setupMedicineIcon()
+        setupMedicineLabel()
+        setupStrengthLabel()
+        setupBrandNameWrapper()
+        setupMedicineSubLabel()
         setupMedicineTextWraper()
     }
 
@@ -47,10 +51,10 @@ class MedicineRowView: UIView {
     }
     
     private func setupStrengthLabel() {
-        strengthLabel.text = "500 mg"
-        strengthLabel.textAlignment = .left
-        strengthLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft12)
-        strengthLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        medicineStrengthLabel.text = "500 mg"
+        medicineStrengthLabel.textAlignment = .left
+        medicineStrengthLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft12)
+        medicineStrengthLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
     }
 
     private func setupMedicineLabel() {
@@ -69,28 +73,23 @@ class MedicineRowView: UIView {
     }
     
     private func setupBrandNameWrapper() {
-        brandNameWrapper.axis = .horizontal
-        brandNameWrapper.alignment = .firstBaseline
-        brandNameWrapper.distribution = .fill
-        brandNameWrapper.spacing = Constants.Padding.pd8
-        brandNameWrapper.translatesAutoresizingMaskIntoConstraints = false
-        setupMedicineLabel()
-        setupStrengthLabel()
-        brandNameWrapper.addArrangedSubview(medicineLabel)
-        brandNameWrapper.addArrangedSubview(strengthLabel)
+        medicineBrandNameWrapper.axis = .horizontal
+        medicineBrandNameWrapper.alignment = .firstBaseline
+        medicineBrandNameWrapper.distribution = .fill
+        medicineBrandNameWrapper.spacing = Constants.Padding.pd8
+        medicineBrandNameWrapper.translatesAutoresizingMaskIntoConstraints = false
+        medicineBrandNameWrapper.addArrangedSubview(medicineLabel)
+        medicineBrandNameWrapper.addArrangedSubview(medicineStrengthLabel)
     }
 
     private func setupMedicineTextWraper() {
-        setupBrandNameWrapper()
-        setupMedicineSubLabel()
         medicineInfoWrapper.axis = .vertical
         medicineInfoWrapper.alignment = .fill
         medicineInfoWrapper.distribution = .fill
         medicineInfoWrapper.spacing = Constants.Padding.pd4
         medicineInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
-        medicineInfoWrapper.addArrangedSubview(brandNameWrapper)
+        medicineInfoWrapper.addArrangedSubview(medicineBrandNameWrapper)
         medicineInfoWrapper.addArrangedSubview(medicineSubLabel)
-
         NSLayoutConstraint.activate([
             medicineInfoWrapper.leadingAnchor.constraint(
                 equalTo: medicineIcon.trailingAnchor,
@@ -108,7 +107,7 @@ class MedicineRowView: UIView {
         strength: String,
         imageText: String = "tablet"
     ) {
-        strengthLabel.text = strength
+        medicineStrengthLabel.text = strength
         medicineLabel.text = title
         medicineSubLabel.text = subTitle
         medicineIcon.image = UIImage(named: imageText)

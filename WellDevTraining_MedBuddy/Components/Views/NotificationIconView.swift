@@ -1,9 +1,9 @@
 import UIKit
 
 class NotificationIconView: UIView {
-    private let iconImageView = UIImageView()
-    private let badgeView = UIView()
-    private let badgeLabel = UILabel()
+    private let notificationIconImageView = UIImageView()
+    private let notificationBadgeView = UIView()
+    private let notificationBadgeLabel = UILabel()
     
     init(notificationCount: Int = 0) {
         super.init(frame: .zero)
@@ -32,53 +32,53 @@ class NotificationIconView: UIView {
     }
     
     private func addSubViews() {
-        addSubview(iconImageView)
-        addSubview(badgeView)
-        badgeView.addSubview(badgeLabel)
+        addSubview(notificationIconImageView)
+        addSubview(notificationBadgeView)
+        notificationBadgeView.addSubview(notificationBadgeLabel)
     }
     
     private func setupIconImageView() {
-        iconImageView.translatesAutoresizingMaskIntoConstraints = false
-        iconImageView.image = UIImage(systemName: "bell")
-        iconImageView.tintColor = .white
-        iconImageView.contentMode = .scaleAspectFit
+        notificationIconImageView.translatesAutoresizingMaskIntoConstraints = false
+        notificationIconImageView.image = UIImage(systemName: "bell")
+        notificationIconImageView.tintColor = .white
+        notificationIconImageView.contentMode = .scaleAspectFit
         NSLayoutConstraint.activate([
-            iconImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
-            iconImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
-            iconImageView.widthAnchor.constraint(equalToConstant: Constants.Height.ht26),
-            iconImageView.heightAnchor.constraint(equalToConstant: Constants.Height.ht26),
+            notificationIconImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
+            notificationIconImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
+            notificationIconImageView.widthAnchor.constraint(equalToConstant: Constants.Height.ht26),
+            notificationIconImageView.heightAnchor.constraint(equalToConstant: Constants.Height.ht26),
         ])
     }
 
     private func setupBadgeView() {
-        badgeView.translatesAutoresizingMaskIntoConstraints = false
-        badgeView.backgroundColor = .systemRed
-        badgeView.layer.cornerRadius = Constants.Radius.rd10
+        notificationBadgeView.translatesAutoresizingMaskIntoConstraints = false
+        notificationBadgeView.backgroundColor = .systemRed
+        notificationBadgeView.layer.cornerRadius = Constants.Radius.rd10
         NSLayoutConstraint.activate([
-            badgeView.topAnchor.constraint(equalTo: topAnchor, constant: -Constants.Padding.pd2),
-            badgeView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: Constants.Padding.pd2),
-            badgeView.heightAnchor.constraint(equalToConstant: Constants.Padding.pd20),
-            badgeView.widthAnchor.constraint(greaterThanOrEqualToConstant: Constants.Padding.pd20),
+            notificationBadgeView.topAnchor.constraint(equalTo: topAnchor, constant: -Constants.Padding.pd2),
+            notificationBadgeView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: Constants.Padding.pd2),
+            notificationBadgeView.heightAnchor.constraint(equalToConstant: Constants.Padding.pd20),
+            notificationBadgeView.widthAnchor.constraint(greaterThanOrEqualToConstant: Constants.Padding.pd20),
         ])
     }
 
     private func setupBadgeLabel() {
-        badgeLabel.translatesAutoresizingMaskIntoConstraints = false
-        badgeLabel.textColor = .white
-        badgeLabel.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft12)
-        badgeLabel.textAlignment = .center
-        badgeLabel.adjustsFontSizeToFitWidth = true
+        notificationBadgeLabel.translatesAutoresizingMaskIntoConstraints = false
+        notificationBadgeLabel.textColor = .white
+        notificationBadgeLabel.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft12)
+        notificationBadgeLabel.textAlignment = .center
+        notificationBadgeLabel.adjustsFontSizeToFitWidth = true
         NSLayoutConstraint.activate([
-            badgeLabel.topAnchor.constraint(equalTo: badgeView.topAnchor),
-            badgeLabel.bottomAnchor.constraint(equalTo: badgeView.bottomAnchor),
-            badgeLabel.leadingAnchor.constraint(equalTo: badgeView.leadingAnchor, constant: Constants.Padding.pd4),
-            badgeLabel.trailingAnchor.constraint(equalTo: badgeView.trailingAnchor, constant: -Constants.Padding.pd4)
+            notificationBadgeLabel.topAnchor.constraint(equalTo: notificationBadgeView.topAnchor),
+            notificationBadgeLabel.bottomAnchor.constraint(equalTo: notificationBadgeView.bottomAnchor),
+            notificationBadgeLabel.leadingAnchor.constraint(equalTo: notificationBadgeView.leadingAnchor, constant: Constants.Padding.pd4),
+            notificationBadgeLabel.trailingAnchor.constraint(equalTo: notificationBadgeView.trailingAnchor, constant: -Constants.Padding.pd4)
         ])
     }
     
     func setNotificationCount(_ count: Int) {
         let count = max(0, count)
-        badgeView.isHidden = count == 0
-        badgeLabel.text = count > 99 ? "99+" : "\(count)"
+        notificationBadgeView.isHidden = count == 0
+        notificationBadgeLabel.text = count > 99 ? "99+" : "\(count)"
     }
 }
