@@ -31,8 +31,16 @@ class MedicineDetailsViewController: UIViewController {
         setupView()
         addSubviews()
         setupMedicineSummaryWrapper()
+        setupMedicineIconWrapper()
+        setupMedicineIcon()
+        setupMedicineBrandName()
+        setupMedicineGenericName()
+        setupMedicineStrength()
+        setupManufacturerName()
         setupMedicineDetailsTabBar()
+        setupActionButtonsStack()
         setupMedicineDetailsWrapper()
+        setupDetailView()
     }
     
     private func setupView() {
@@ -41,6 +49,8 @@ class MedicineDetailsViewController: UIViewController {
     
     private func addSubviews() {
         view.addSubview(medicineSummaryWrapper)
+        view.addSubview(medicineDetailsTabBar)
+        view.addSubview(medicineActionButtonsStack)
         view.addSubview(medicinesDetailsWrapper)
     }
     
@@ -55,7 +65,6 @@ class MedicineDetailsViewController: UIViewController {
             medicineIconWrapper.widthAnchor.constraint(equalToConstant: Constants.Height.ht100)
         ])
         medicineIconWrapper.addSubview(medicineIcon)
-        setupMedicineIcon()
     }
     
     private func setupMedicineIcon() {
@@ -116,11 +125,6 @@ class MedicineDetailsViewController: UIViewController {
         medicineSummaryWrapper.addSubview(medicineGenericName)
         medicineSummaryWrapper.addSubview(medicineStrength)
         medicineSummaryWrapper.addSubview(medicineManufacturerName)
-        setupMedicineIconWrapper()
-        setupMedicineBrandName()
-        setupMedicineGenericName()
-        setupMedicineStrength()
-        setupManufacturerName()
         medicineSummaryWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineSummaryWrapper.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Constants.Padding.pd16),
@@ -132,7 +136,6 @@ class MedicineDetailsViewController: UIViewController {
     
     private func setupMedicineDetailsTabBar() {
         medicineDetailsTabBar.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(medicineDetailsTabBar)
         NSLayoutConstraint.activate([
             medicineDetailsTabBar.topAnchor.constraint(equalTo: medicineSummaryWrapper.bottomAnchor, constant: Constants.Padding.pd24),
             medicineDetailsTabBar.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.Padding.pd16),
@@ -155,7 +158,6 @@ class MedicineDetailsViewController: UIViewController {
         medicineActionButtonsStack.addArrangedSubview(addToPlanButton)
         medicineActionButtonsStack.addArrangedSubview(findAlternativesButton)
         medicineActionButtonsStack.spacing = Constants.Padding.pd12
-        view.addSubview(medicineActionButtonsStack)
         NSLayoutConstraint.activate([
             medicineActionButtonsStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.Padding.pd10),
             medicineActionButtonsStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: Constants.Padding.pd20),
@@ -164,7 +166,6 @@ class MedicineDetailsViewController: UIViewController {
     }
     
     private func setupMedicineDetailsWrapper() {
-        setupActionButtonsStack()
         medicinesDetailsWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicinesDetailsWrapper.topAnchor.constraint(equalTo: medicineDetailsTabBar.bottomAnchor, constant: Constants.Padding.pd10),
@@ -173,7 +174,6 @@ class MedicineDetailsViewController: UIViewController {
             medicinesDetailsWrapper.bottomAnchor.constraint(equalTo: medicineActionButtonsStack.topAnchor, constant: -Constants.Padding.pd10),
         ])
         medicinesDetailsWrapper.addSubview(medicineDetailView)
-        setupDetailView()
     }
     
     private func setupDetailView() {
