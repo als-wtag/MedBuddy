@@ -22,7 +22,7 @@ class DashboardViewController: UIViewController {
     }
     
     @objc func didTapProfile() {
-        tabBarController?.selectedIndex = 3
+        tabBarController?.selectedIndex = ScreenTabs.profile
     }
 
     private func setupGreetingCard() {

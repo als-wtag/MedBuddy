@@ -43,7 +43,6 @@ final class LinkButton: UIButton {
             config.baseBackgroundColor = .white
             config.baseForegroundColor = .primary
         }
-
         self.configuration = config
     }
     

@@ -61,6 +61,7 @@ class MedicineRowView: UIView {
         medicineLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         medicineLabel.text = "Metformin"
         medicineLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
+        medicineLabel.textColor = .label
         medicineLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
@@ -68,7 +69,7 @@ class MedicineRowView: UIView {
         medicineSubLabel.text = "1 tablet - 9:00 AM"
         medicineSubLabel.numberOfLines = Constants.NumberOfLines.ln1
         medicineSubLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
-        medicineSubLabel.textColor = .darkGray
+        medicineSubLabel.textColor = .secondaryLabel
         medicineSubLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
