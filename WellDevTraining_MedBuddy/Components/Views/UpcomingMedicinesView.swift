@@ -3,7 +3,7 @@ import UIKit
 class UpcomingMedicinesView: UIView {
     private let upcomingMedicinesCardHeaderStack = UIStackView()
     private let upcomingMedicinesCardLabel = UILabel()
-    private let seeAllUpcomingMedicinesButton = LinkButton(title: "see All")
+    private let seeAllUpcomingMedicinesButton = LinkButton()
     private let upcomingMedicinesTable = UITableView(frame: .zero, style: .grouped)
     private var upcomingMedicinesTableSections: [Section] = []
     

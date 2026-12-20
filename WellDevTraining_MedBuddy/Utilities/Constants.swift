@@ -54,6 +54,7 @@ struct Constants {
     }
     
     struct ImageSize {
+        static let im15 = 15.0
         static let im16 = 16.0
         static let im20 = 20.0
         static let im22 = 22.0
