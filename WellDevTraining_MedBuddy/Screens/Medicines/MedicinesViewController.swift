@@ -12,7 +12,7 @@ class MedicinesViewController: UIViewController {
         setupView()
         addSubviews()
         setupLoadingIndicator()
-        setupSearchBar()
+        setupMedicinesSearchBar()
         setupMedicineTable()
         fetchMedicines()
     }
@@ -42,7 +42,7 @@ class MedicinesViewController: UIViewController {
         view.addSubview(medicineTable)
     }
 
-    private func setupSearchBar() {
+    private func setupMedicinesSearchBar() {
         medicinesSearchBar.delegate = self
         medicinesSearchBar.placeholder = "Search medicines..."
         medicinesSearchBar.searchBarStyle = .prominent
@@ -151,7 +151,7 @@ extension MedicinesViewController: UITableViewDelegate {
     ) {
         let medicine = medicinesViewModel.medicines[indexPath.row]
         Task {
-            guard let generic = await medicinesViewModel.fetchGenericByName(genericName: medicine.genericName) else { return }
+            guard let generic = await medicinesViewModel.fetchGenericByName(genericName: medicine.genericName ?? "") else { return }
             navigationController?.pushViewController(
                 MedicineDetailsViewController(medicine: medicine, generic: generic),
                 animated: true

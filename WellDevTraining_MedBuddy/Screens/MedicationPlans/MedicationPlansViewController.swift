@@ -8,7 +8,7 @@ class MedicationPlansViewController: UIViewController {
         super.viewDidLoad()
         setupView()
         addSubviews()
-        setupMedicineTable()
+        setupPlansTable()
     }
     
     private func setupView() {
@@ -16,7 +16,9 @@ class MedicationPlansViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
         navigationItem.title = "Medication Plans"
-        navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(didTapAddPlanButton))
+        navigationItem.rightBarButtonItem = UIBarButtonItem(systemItem: .add, primaryAction: UIAction { index in
+            self.didTapAddPlanButton(mode: .new, index: nil)
+        })
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()
         appearance.largeTitleTextAttributes = [
@@ -35,12 +37,35 @@ class MedicationPlansViewController: UIViewController {
         view.addSubview(plansTable)
     }
     
-    @objc func didTapAddPlanButton() {
-        viewModel.plans.append(MedicationPlan(title: "Dog", isActive: false, reminders: [], prescriptionImagePath: nil))
-        navigationController?.pushViewController(NewPlanViewController(), animated: true)
+    func didTapAddPlanButton(mode: EditingMode, index: Int?) {
+        var newPlanViewController = NewPlanViewController()
+        
+        if mode == .update, let index {
+            let selectedPlan = viewModel.plans[index]
+            newPlanViewController = NewPlanViewController(editingMode: .update, plan: selectedPlan)
+        }
+
+        newPlanViewController.onPlanSave = { [weak self] plan in
+            guard let self else { return }
+            
+            if mode == .update, let index {
+                self.viewModel.plans[index] = plan
+            } else {
+                self.viewModel.plans.append(plan)
+            }
+
+            if plan.isActive {
+                self.updateActivePlan(mode: mode, index: index)
+            }
+            Task {@MainActor in
+                self.plansTable.reloadData()
+            }
+            self.navigationController?.popViewController(animated: true)
+        }
+        navigationController?.pushViewController(newPlanViewController, animated: true)
     }
     
-    private func setupMedicineTable() {
+    private func setupPlansTable() {
         plansTable.dataSource = self
         plansTable.delegate = self
         plansTable.rowHeight = Constants.Height.ht80
@@ -64,6 +89,18 @@ class MedicationPlansViewController: UIViewController {
             ),
         ])
     }
+    
+    private func updateActivePlan(mode: EditingMode, index: Int?) {
+        var targetIndex = viewModel.plans.count - 1
+        if mode == .update, let index {
+            targetIndex = index
+        }
+        for i in 0..<viewModel.plans.count {
+            if i != targetIndex {
+                viewModel.plans[i].isActive = false
+            }
+        }
+    }
 }
 
 extension MedicationPlansViewController: UITableViewDataSource {
@@ -86,10 +123,10 @@ extension MedicationPlansViewController: UITableViewDataSource {
             contents.topAnchor.constraint(equalTo: cell.contentView.topAnchor),
             contents.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor)
         ])
-        
+        let medicinesCount = viewModel.plans[indexPath.row].reminders.count
         contents.configure(
             title: viewModel.plans[indexPath.row].title,
-            subTitle: "\(viewModel.plans[indexPath.row].reminders.count) medicines",
+            subTitle: "\(medicinesCount) medicine\(medicinesCount != 1 ? "s" : "")",
             isActive: viewModel.plans[indexPath.row].isActive,
             imageText: "capsuleJar"
         )
@@ -103,7 +140,7 @@ extension MedicationPlansViewController: UITableViewDelegate {
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        didTapAddPlanButton()
+        didTapAddPlanButton(mode: .update, index: indexPath.row)
         tableView.deselectRow(at: indexPath, animated: true)
     }
     

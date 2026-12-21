@@ -1,16 +1,16 @@
 import Foundation
 
 struct Medicine: Codable, Identifiable {
-    let id: Int
+    let id: Int?
     let brandName: String
-    let type: String
-    let genericName: String
-    let dosageForm: String
-    let strength: String
-    let manufacturer: String
-    let packageContainer: String
-    let packageSize: String
-    let unitPrice: Decimal
+    let type: String?
+    let genericName: String?
+    let dosageForm: String?
+    let strength: String?
+    let manufacturer: String?
+    let packageContainer: String?
+    let packageSize: String?
+    let unitPrice: Decimal?
 
     enum CodingKeys: String, CodingKey {
         case id = "brand_id"

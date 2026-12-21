@@ -1,5 +1,10 @@
 import UIKit
 
+enum ContentType {
+    case medicine
+    case reminder
+}
+
 class MedicineRowView: UIView {
     private let medicineIcon = UIImageView()
     private let medicineInfoWrapper = UIStackView()
@@ -7,8 +12,12 @@ class MedicineRowView: UIView {
     private let medicineBrandNameWrapper = UIStackView()
     private let medicineLabel = UILabel()
     private let medicineSubLabel = UILabel()
-
-    init() {
+    private let contentType: ContentType
+    private let reminderItem: ReminderItem?
+    
+    init(contentType: ContentType = .medicine, reminderItem: ReminderItem? = nil) {
+        self.contentType = contentType
+        self.reminderItem = reminderItem
         super.init(frame: .zero)
         setupView()
         addSubviews()
@@ -83,9 +92,35 @@ class MedicineRowView: UIView {
         medicineBrandNameWrapper.addArrangedSubview(medicineStrengthLabel)
     }
 
+    func addReminderDayBadges(days: [Weekday]) {
+        let reminderDaysWrapper = UIStackView()
+        reminderDaysWrapper.axis = .horizontal
+        reminderDaysWrapper.translatesAutoresizingMaskIntoConstraints = false
+        reminderDaysWrapper.distribution = .equalCentering
+        reminderDaysWrapper.alignment = .center
+        reminderDaysWrapper.spacing = Constants.Padding.pd8
+
+        for day in Weekday.allCases {
+            let dayBadge = StatusBadgeView()
+            dayBadge.configure(text: day.shortName, style: days.contains(day) ? .info : .neutral)
+
+            dayBadge.contentInsets = UIEdgeInsets(
+                top: Constants.Padding.pd3,
+                left: Constants.Padding.pd4,
+                bottom: Constants.Padding.pd3,
+                right: Constants.Padding.pd4
+            )
+            dayBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            dayBadge.textAlignment = .center
+            dayBadge.clipsToBounds = false
+            reminderDaysWrapper.addArrangedSubview(dayBadge)
+        }
+        medicineInfoWrapper.addArrangedSubview(reminderDaysWrapper)
+    }
+    
     private func setupMedicineTextWraper() {
         medicineInfoWrapper.axis = .vertical
-        medicineInfoWrapper.alignment = .fill
+        medicineInfoWrapper.alignment = .leading
         medicineInfoWrapper.distribution = .fill
         medicineInfoWrapper.spacing = Constants.Padding.pd4
         medicineInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
@@ -100,12 +135,31 @@ class MedicineRowView: UIView {
                 equalTo: centerYAnchor
             ),
         ])
+        if contentType == .reminder, let reminderItem {
+            addReminderDayBadges(days: reminderItem.schedule.weekdays)
+            let dayBadge = StatusBadgeView()
+            let reminderTimeString = String(
+                format: "%2d:%02d%@",
+                (reminderItem.schedule.time.hour! % 12 == 0 ? 12 : reminderItem.schedule.time.hour! % 12),
+                reminderItem.schedule.time.minute!,
+                reminderItem.schedule.time.hour! >= 12 ? "PM" : "AM"
+            )
+            dayBadge.configure(text: reminderTimeString, style: .info)
+            dayBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            dayBadge.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(dayBadge)
+            NSLayoutConstraint.activate([
+                dayBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd4),
+                dayBadge.centerYAnchor.constraint(equalTo: centerYAnchor),
+                medicineInfoWrapper.trailingAnchor.constraint(equalTo: dayBadge.leadingAnchor)
+            ])
+        }
     }
 
     func configure(
         title: String,
-        subTitle: String,
-        strength: String,
+        subTitle: String?,
+        strength: String?,
         imageText: String = "tablet"
     ) {
         medicineStrengthLabel.text = strength

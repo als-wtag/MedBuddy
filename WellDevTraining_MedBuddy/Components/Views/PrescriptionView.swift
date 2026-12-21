@@ -4,7 +4,7 @@ import PhotosUI
 class PrescriptionView: UIView {
     private let headingWraper = UIView()
     private let addPrescriptionButton = DashedButton()
-    private let prescriptionImageView = UIImageView()
+    let prescriptionImageView = UIImageView()
     private let clearButton = UIButton(type: .system)
     private(set) var selectedImage: UIImage?
     var onTapAddPrescription: ((PHPickerViewController) -> ())?
@@ -146,7 +146,8 @@ class PrescriptionView: UIView {
         )
     }
     
-    private func displayImage(_ image: UIImage) {
+    func displayImage(_ image: UIImage?) {
+        guard let image else { return }
         selectedImage = image
         prescriptionImageView.image = image
         addPrescriptionButton.isHidden = true

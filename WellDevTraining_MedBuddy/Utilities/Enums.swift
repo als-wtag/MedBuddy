@@ -1,20 +1,35 @@
+import Foundation
+
 enum ButtonStyle {
     case primary
     case secondary
 }
 
-enum Weekday: String, Codable, CaseIterable {
-    case sunday, monday, tuesday, wednesday
-    case thursday, friday, saturday
+enum Weekday: Int, CaseIterable, Codable {
+    case sunday = 1
+    case monday
+    case tuesday
+    case wednesday
+    case thursday
+    case friday
+    case saturday
+
+    var shortName: String {
+        switch self {
+        case .sunday: "S"
+        case .monday: "M"
+        case .tuesday: "T"
+        case .wednesday: "W"
+        case .thursday: "T"
+        case .friday: "F"
+        case .saturday: "S"
+        }
+    }
 }
 
 enum ApiError: Error {
     case networkError
     case invalidURL
-}
-
-enum ServerURL: String {
-    case base = "https://drug-database-api.onrender.com/api"
 }
 
 enum APIResponse {

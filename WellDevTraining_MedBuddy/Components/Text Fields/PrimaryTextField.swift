@@ -1,7 +1,7 @@
 import UIKit
 
 class PrimaryTextField: UITextField {
-    private var padding = UIEdgeInsets(top: 0, left: Constants.Padding.pd12, bottom: 0, right: Constants.Padding.pd12)
+    private var padding = UIEdgeInsets(top: Constants.Padding.pd0, left: Constants.Padding.pd12, bottom: Constants.Padding.pd0, right: Constants.Padding.pd12)
     
     init() {
         super.init(frame: .zero)
