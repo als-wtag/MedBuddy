@@ -12,13 +12,13 @@ final class StatusBadgeView: UILabel {
         var colors: (background: UIColor, text: UIColor) {
             switch self {
             case .success:
-                return (UIColor.systemGreen.withAlphaComponent(Constants.Opacity.op20), .systemGreen)
+                return (UIColor.systemGreen, .white)
             case .warning:
                 return (UIColor.systemOrange.withAlphaComponent(Constants.Opacity.op30 / 2), .systemOrange)
             case .danger:
                 return (UIColor.systemRed.withAlphaComponent(Constants.Opacity.op30 / 2), .systemRed)
             case .info:
-                return (UIColor.systemBlue.withAlphaComponent(Constants.Opacity.op30 / 2), .systemBlue)
+                return (UIColor.systemBlue, .white)
             case .neutral:
                 return (UIColor.systemGray.withAlphaComponent(Constants.Opacity.op30 / 2), .secondaryLabel)
             }
@@ -55,15 +55,12 @@ final class StatusBadgeView: UILabel {
         textColor = palette.text
     }
 
-    override func drawText(in rect: CGRect) {
-        super.drawText(in: rect.inset(by: contentInsets))
-    }
-
     override var intrinsicContentSize: CGSize {
         let size = super.intrinsicContentSize
+
         return CGSize(
-            width: size.width + contentInsets.left + contentInsets.right,
-            height: size.height + contentInsets.top + contentInsets.bottom
+            width: ceil(size.width) + contentInsets.left + contentInsets.right,
+            height: ceil(size.height) + contentInsets.top + contentInsets.bottom
         )
     }
 

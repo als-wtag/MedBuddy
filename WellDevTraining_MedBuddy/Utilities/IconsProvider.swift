@@ -1,7 +1,10 @@
 import Foundation
 
 class IconsProvider {
-    static func getMedicineIconImageText(dosageType: String) -> String {
+    static func getMedicineIconImageText(dosageType: String?) -> String {
+        guard let dosageType else {
+            return "tablet"
+        }
         if dosageType == "Capsule" {
             return "capsuleJar"
         }

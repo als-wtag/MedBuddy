@@ -2,6 +2,10 @@ import UIKit
 
 final class FilledButton: UIButton {
     let style: ButtonStyle
+    var imagePlacement: NSDirectionalRectEdge = .leading {
+        didSet { self.configuration?.imagePlacement = imagePlacement }
+    }
+    
     init(style: ButtonStyle = .primary) {
         self.style = style
         super.init(frame: .zero)

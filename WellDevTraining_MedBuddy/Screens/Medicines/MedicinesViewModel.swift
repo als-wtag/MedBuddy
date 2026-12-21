@@ -2,16 +2,13 @@ import Foundation
 
 final class MedicinesViewModel {
     var medicines: [Medicine] = []
+    private let service: MedicinesServiceProtocol & GenericsServiceProtocol
     private(set) var pagination: Pagination?
     private(set) var isLoading = false
     private(set) var currentQuery = ""
     private var requestID = 0
-    var currentPage: Int {
-        (pagination?.page ?? 0) + 1
-    }
-    var hasMorePages: Bool {
-        pagination?.hasNextPage ?? true
-    }
+    var currentPage: Int { (pagination?.page ?? 0) + 1 }
+    var hasMorePages: Bool { pagination?.hasNextPage ?? true }
     var fetchCompletion: (() -> Void)?
     var onResultsReset: (() -> Void)?
 
@@ -19,8 +16,6 @@ final class MedicinesViewModel {
         currentQuery = ""
         fetchNextPage()
     }
-    
-    private let service: MedicinesServiceProtocol & GenericsServiceProtocol
     
     init(service: MedicinesServiceProtocol & GenericsServiceProtocol = APIService.shared) {
         self.service = service
@@ -100,7 +95,10 @@ final class MedicinesViewModel {
         return nil
     }
     
-    func compressGenericName(_ input: String, maxLength: Int, wordLength: Int = 4) -> String {
+    func compressGenericName(_ input: String?, maxLength: Int, wordLength: Int = 4) -> String? {
+        guard let input else {
+            return nil
+        }
         let cleanedInput = input
             .replacingOccurrences(of: "\\s*\\[[^\\]]*\\]", with: "", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)

@@ -5,16 +5,14 @@ import SwiftData
 class MedicationSchedule {
     var startDate: Date
     var endDate: Date?
-    var frequency: Int
     var weekdays: [Weekday]
-    var times: [DateComponents]
+    var time: DateComponents
     
-    init(startDate: Date, endDate: Date? = nil, frequency: Int, weekdays: [Weekday], times: [DateComponents]) {
+    init(startDate: Date, endDate: Date? = nil, weekdays: [Weekday], time: DateComponents) {
         self.startDate = startDate
         self.endDate = endDate
-        self.frequency = frequency
         self.weekdays = weekdays
-        self.times = times
+        self.time = time
     }
 }
 

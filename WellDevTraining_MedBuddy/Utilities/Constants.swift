@@ -27,6 +27,7 @@ struct Constants {
     }
     
     struct FontSize {
+        static let ft10 = 10.0
         static let ft12 = 12.0
         static let ft13 = 13.0
         static let ft14 = 14.0
@@ -52,9 +53,11 @@ struct Constants {
         static let ht26 = 26.0
         static let ht30 = 30.0
         static let ht32 = 32.0
+        static let ht36 = 36.0
         static let ht40 = 40.0
         static let ht44 = 44.0
         static let ht48 = 48.0
+        static let ht52 = 52.0
         static let ht54 = 54.0
         static let ht60 = 60.0
         static let ht64 = 64.0

@@ -5,7 +5,7 @@ final class APIService: MedicinesServiceProtocol, GenericsServiceProtocol {
     static let shared = APIService()
 
     private let baseURL = URL(
-        string: "https://drug-database-api.onrender.com/api"
+        string: Environment.apiBaseURL
     )!
 
     private let session: URLSession
@@ -43,6 +43,7 @@ final class APIService: MedicinesServiceProtocol, GenericsServiceProtocol {
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
+        request.setValue(Environment.apiKey, forHTTPHeaderField: "x-api-key")
 
         do {
             let (data, response) = try await session.data(for: request)
