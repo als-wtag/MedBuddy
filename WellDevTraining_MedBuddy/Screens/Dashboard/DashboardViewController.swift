@@ -5,6 +5,7 @@ class DashboardViewController: UIViewController {
     private let upNextCard = UpNextCardView()
     private let upcomingMedicinesCard = UpcomingMedicinesView()
     private let gradientBackgroundView = BlueWhiteGradientView()
+    private let dashboardViewModel = DashboardViewModel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -14,20 +15,64 @@ class DashboardViewController: UIViewController {
         setupUpNextCard()
         setupUpcomingMedicineCard()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        refreshDashboardState()
+    }
+    
+    private func populateGreetingCard() {
+        greetingCard.configure(
+            text: "Hello, Minhaj",
+            todaysMedicationRemaining: dashboardViewModel.dashboardData?.todaysMedicationRemaining ?? 0,
+            notificationCount: 2,
+            profileTapAction: UITapGestureRecognizer(
+                target: self,
+                action: #selector(didTapProfile)
+            )
+        )
+    }
+    
+    private func populateUpNextCard() {
+        if let dashboardData = dashboardViewModel.dashboardData, let upNext = dashboardData.upNext {
+            upNextCard.configure(
+                brandName: upNext.reminder.medicine.brandName,
+                strength: upNext.reminder.medicine.strength,
+                dosage: upNext.reminder.dosage,
+                timeStr: formatTimeString(for: upNext.reminder),
+                todaysProgressStr: "\(dashboardData.todaysMedicationCount - dashboardData.todaysMedicationRemaining + 1) of \(dashboardData.todaysMedicationCount)"
+            )
+        } else {
+            upNextCard.setEmpty()
+        }
+    }
+    
+    private func populateUpcomingMedicinesCard() {
+        var sections = [Section]()
+        
+        if let groups = dashboardViewModel.dashboardData?.upcomingGroups {
+            for group in groups {
+                var items: [MedicationLog] = []
+                for occurrence in group.occurrences {
+                    items.append(MedicationLog(reminder: occurrence.reminder, scheduledDate: occurrence.scheduledTime))
+                }
+                sections.append(Section(title: group.id, image: UIImage(systemName: "calendar.badge.clock"), items: items))
+            }
+        }
+        upcomingMedicinesCard.configureSections(sections: sections)
+    }
 
     private func addSubviews() {
         view.addSubview(greetingCard)
         view.addSubview(upNextCard)
         view.addSubview(upcomingMedicinesCard)
     }
-    
+
     @objc func didTapProfile() {
         tabBarController?.selectedIndex = ScreenTabs.profile
     }
 
     private func setupGreetingCard() {
-        greetingCard.configure(text: "Hello, Minhaj", notificationCount: 2,
-                               profileTapAction: UITapGestureRecognizer(target: self, action: #selector(didTapProfile)))
         NSLayoutConstraint.activate([
             greetingCard.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor,
@@ -59,22 +104,47 @@ class DashboardViewController: UIViewController {
                 constant: -Constants.Padding.pd12
             ),
         ])
+        
+        upNextCard.takeNowButton.addTarget(self, action: #selector(didTapTakeNow), for: .touchUpInside)
+        upNextCard.skipButton.addTarget(self, action: #selector(didTakeSkip), for: .touchUpInside)
+    }
+    
+    func refreshDashboardState() {
+        dashboardViewModel.refreshDashboard()
+        populateGreetingCard()
+        populateUpNextCard()
+        populateUpcomingMedicinesCard()
+    }
+    
+    @objc private func didTapTakeNow() {
+        if let upNext = dashboardViewModel.dashboardData?.upNext {
+            if let nextOcc = DashboardService.shared.nextOccurrence(for: upNext.reminder, logs: upNext.reminder.logs) {
+                dashboardViewModel.takeNow(nextOcc)
+                refreshDashboardState()
+            }
+        }
+    }
+    
+    @objc private func didTakeSkip() {
+        if let upNext = dashboardViewModel.dashboardData?.upNext {
+            if let nextOcc = DashboardService.shared.nextOccurrence(for: upNext.reminder, logs: upNext.reminder.logs) {
+                dashboardViewModel.skipThisTime(nextOcc)
+                refreshDashboardState()
+            }
+        }
+    }
+    
+    func formatTimeString(for reminderItem: ReminderItem) -> String {
+        let reminderTimeString = String(
+            format: "%2d:%02d%@",
+            (reminderItem.schedule.hour % 12 == 0 ? 12 : reminderItem.schedule.hour % 12),
+            reminderItem.schedule.minute,
+            reminderItem.schedule.hour >= 12 ? "PM" : "AM"
+        )
+        return reminderTimeString
     }
 
     private func setupUpcomingMedicineCard() {
-        let sections = [
-            Section(
-                title: "Later Today",
-                image: UIImage(systemName: "sun.righthalf.filled"),
-                items: ["Etorix"]
-            ),
-            Section(
-                title: "Tomorrow",
-                image: UIImage(systemName: "calendar.badge.clock"),
-                items: ["Ace XR", "Sergel"]
-            ),
-        ]
-        upcomingMedicinesCard.configureSections(sections: sections)
         NSLayoutConstraint.activate([
             upcomingMedicinesCard.topAnchor.constraint(
                 equalTo: upNextCard.bottomAnchor,
@@ -119,7 +189,7 @@ class DashboardViewController: UIViewController {
 
     @objc func didTapSeeAll() {
         navigationController?.pushViewController(
-            UpcomingMedicinesViewController(),
+            UpcomingMedicinesViewController(data: self.dashboardViewModel.dashboardData),
             animated: true
         )
     }

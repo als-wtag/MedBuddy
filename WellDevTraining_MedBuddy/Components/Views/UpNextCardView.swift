@@ -1,73 +1,264 @@
 import UIKit
 
+enum ViewState {
+    case empty
+    case populated
+}
+
 class UpNextCardView: UIView {
+    private var currentState: ViewState = .empty
+    
+    private let containerView = UIView()
     private let contentWrapperStack = UIStackView()
+
     private let nextMedicineHeadingStack = UIStackView()
     private let nextMedicineCardLabel = UILabel()
     private let seeAllNextMedicinesButton = LinkButton()
     private let medicineInfo = MedicineRowView()
+
     private let actionButtonsStack = UIStackView()
-    
+    let takeNowButton = FilledButton()
+    let skipButton = FilledButton(style: .secondary)
+
+    private let emptyStateStack = UIStackView()
+    private let emptyStateIconWrapper = UIView()
+    private let emptyStateIcon = UIImageView()
+    private let emptyStateTitle = UILabel()
+    private let emptyStateSubtitle = UILabel()
+
     init() {
         super.init(frame: .zero)
+        constructView()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    private func constructView() {
         setupView()
         addSubviews()
         setupTopStack()
         setupActionButtonsStack()
-        setupWraperStack()
+        setupWrapperStack()
+        setupEmptyState()
+        showEmptyState()
     }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
+
     private func setupView() {
-        backgroundColor = .systemBackground
-        layer.cornerRadius = Constants.Radius.rd10
+        addSubview(containerView)
         translatesAutoresizingMaskIntoConstraints = false
+        containerView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            containerView.topAnchor.constraint(equalTo: topAnchor),
+            containerView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            containerView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            containerView.bottomAnchor.constraint(equalTo: bottomAnchor)
+        ])
+        containerView.backgroundColor = .systemBackground
+        containerView.layer.cornerRadius = Constants.Radius.rd10
     }
-    
+
     private func addSubviews() {
-        addSubview(contentWrapperStack)
+        containerView.addSubview(contentWrapperStack)
     }
-    
-    private func setupWraperStack() {
+
+    private func setupWrapperStack() {
         contentWrapperStack.translatesAutoresizingMaskIntoConstraints = false
         contentWrapperStack.axis = .vertical
+        contentWrapperStack.spacing = Constants.Padding.pd12
         NSLayoutConstraint.activate([
-            contentWrapperStack.topAnchor.constraint(equalTo: topAnchor, constant: Constants.Padding.pd20),
-            contentWrapperStack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd20),
-            contentWrapperStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd20),
-            contentWrapperStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -Constants.Padding.pd20),
+            contentWrapperStack.topAnchor.constraint(
+                equalTo: containerView.topAnchor,
+                constant: Constants.Padding.pd20
+            ),
+            contentWrapperStack.leadingAnchor.constraint(
+                equalTo: containerView.leadingAnchor,
+                constant: Constants.Padding.pd20
+            ),
+            contentWrapperStack.trailingAnchor.constraint(
+                equalTo: containerView.trailingAnchor,
+                constant: -Constants.Padding.pd20
+            ),
+            contentWrapperStack.bottomAnchor.constraint(
+                equalTo: containerView.bottomAnchor,
+                constant: -Constants.Padding.pd20
+            )
         ])
         contentWrapperStack.addArrangedSubview(nextMedicineHeadingStack)
         contentWrapperStack.addArrangedSubview(medicineInfo)
         contentWrapperStack.addArrangedSubview(actionButtonsStack)
-        contentWrapperStack.spacing = Constants.Padding.pd12
     }
-    
+
     private func setupTopStack() {
         nextMedicineCardLabel.text = "Up Next"
-        nextMedicineCardLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft21)
-        nextMedicineHeadingStack.translatesAutoresizingMaskIntoConstraints = false
+        nextMedicineCardLabel.font = UIFont.PlusJakartaSansRegular(
+            size: Constants.FontSize.ft21
+        )
         nextMedicineHeadingStack.axis = .horizontal
-        nextMedicineHeadingStack.addArrangedSubview(nextMedicineCardLabel)
-        nextMedicineHeadingStack.addArrangedSubview(seeAllNextMedicinesButton)
-        seeAllNextMedicinesButton.configure(title: "1 of 3", systemImageName: "arrow.up.forward" )
         nextMedicineHeadingStack.alignment = .center
         nextMedicineHeadingStack.distribution = .equalSpacing
-        nextMedicineHeadingStack.heightAnchor.constraint(equalToConstant: Constants.Height.ht24).isActive = true
+        nextMedicineHeadingStack.addArrangedSubview(nextMedicineCardLabel)
+        nextMedicineHeadingStack.addArrangedSubview(seeAllNextMedicinesButton)
+        nextMedicineHeadingStack.heightAnchor.constraint(
+            equalToConstant: Constants.Height.ht24
+        ).isActive = true
     }
 
     private func setupActionButtonsStack() {
         actionButtonsStack.axis = .horizontal
-        actionButtonsStack.translatesAutoresizingMaskIntoConstraints = false
-        let takeNowButton = FilledButton()
-        takeNowButton.configure(title: "Take Now", systemImageName: "checkmark")
-        let skipButton = FilledButton(style: .secondary)
-        skipButton.configure(title: "Skip Once", systemImageName: "chevron.right.dotted.chevron.right")
+        actionButtonsStack.spacing = Constants.Padding.pd12
+        actionButtonsStack.distribution = .fillEqually
+        takeNowButton.configure(
+            title: "Take Now",
+            systemImageName: "checkmark"
+        )
+        skipButton.configure(
+            title: "Skip Once",
+            systemImageName: "chevron.right.dotted.chevron.right"
+        )
         actionButtonsStack.addArrangedSubview(takeNowButton)
         actionButtonsStack.addArrangedSubview(skipButton)
-        actionButtonsStack.spacing = Constants.Padding.pd12
+    }
+
+    private func setupEmptyState() {
+        emptyStateStack.axis = .vertical
+        emptyStateStack.alignment = .center
+        emptyStateStack.spacing = Constants.Padding.pd8
+        emptyStateStack.translatesAutoresizingMaskIntoConstraints = false
+        emptyStateIconWrapper.backgroundColor = UIColor.systemGreen.withAlphaComponent(0.12)
+        emptyStateIconWrapper.layer.cornerRadius = 28
+        emptyStateIconWrapper.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            emptyStateIconWrapper.widthAnchor.constraint(equalToConstant: 56),
+            emptyStateIconWrapper.heightAnchor.constraint(equalToConstant: 56)
+        ])
+        emptyStateIcon.image = UIImage(systemName: "checkmark")
+        emptyStateIcon.tintColor = .systemGreen
+        emptyStateIcon.contentMode = .scaleAspectFit
+        emptyStateIcon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(
+            pointSize: 24,
+            weight: .bold
+        )
+        emptyStateIcon.translatesAutoresizingMaskIntoConstraints = false
+        emptyStateIconWrapper.addSubview(emptyStateIcon)
+        NSLayoutConstraint.activate([
+            emptyStateIcon.centerXAnchor.constraint(
+                equalTo: emptyStateIconWrapper.centerXAnchor
+            ),
+            emptyStateIcon.centerYAnchor.constraint(
+                equalTo: emptyStateIconWrapper.centerYAnchor
+            )
+        ])
+        emptyStateTitle.text = "No medications today"
+        emptyStateTitle.font = UIFont.PlusJakartaSansMedium(
+            size: Constants.FontSize.ft18
+        )
+        emptyStateTitle.textColor = .label
+        emptyStateTitle.textAlignment = .center
+        emptyStateSubtitle.text = "You're all caught up! Enjoy your day."
+        emptyStateSubtitle.font = UIFont.PlusJakartaSansRegular(
+            size: Constants.FontSize.ft14
+        )
+        emptyStateSubtitle.textColor = .secondaryLabel
+        emptyStateSubtitle.textAlignment = .center
+        emptyStateSubtitle.numberOfLines = 0
+        emptyStateStack.addArrangedSubview(emptyStateIconWrapper)
+        emptyStateStack.addArrangedSubview(emptyStateTitle)
+        emptyStateStack.addArrangedSubview(emptyStateSubtitle)
+        containerView.addSubview(emptyStateStack)
+        NSLayoutConstraint.activate([
+            emptyStateStack.centerXAnchor.constraint(
+                equalTo: containerView.centerXAnchor
+            ),
+            emptyStateStack.centerYAnchor.constraint(
+                equalTo: containerView.centerYAnchor
+            ),
+            emptyStateStack.leadingAnchor.constraint(
+                greaterThanOrEqualTo: containerView.leadingAnchor,
+                constant: Constants.Padding.pd20
+            ),
+            emptyStateStack.trailingAnchor.constraint(
+                lessThanOrEqualTo: containerView.trailingAnchor,
+                constant: -Constants.Padding.pd20
+            )
+        ])
+    }
+
+    private func showEmptyState() {
+        currentState = .empty
+        contentWrapperStack.isHidden = true
+        emptyStateStack.isHidden = false
+    }
+
+    private func showPopulatedState() {
+        currentState = .populated
+        emptyStateStack.isHidden = true
+        contentWrapperStack.isHidden = false
+        containerView.backgroundColor = .systemBackground
+    }
+    
+    private func transitionToState(_ newState: ViewState) {
+        let isSameState = currentState == newState
+
+        if isSameState && newState == .empty {
+            return
+        }
+
+        currentState = newState
+
+        let incomingView = newState == .empty
+            ? emptyStateStack
+            : contentWrapperStack
+
+        let outgoingView = newState == .empty
+            ? contentWrapperStack
+            : emptyStateStack
+
+        let width = containerView.bounds.width
+
+        incomingView.isHidden = false
+        incomingView.transform = CGAffineTransform(translationX: width, y: 0)
+
+        UIView.animate(
+            withDuration: 0.65,
+            delay: 0,
+            options: [.curveEaseInOut, .beginFromCurrentState],
+            animations: {
+                outgoingView.transform = CGAffineTransform(translationX: -width, y: 0)
+                incomingView.transform = .identity
+            },
+            completion: { _ in
+                outgoingView.isHidden = true
+                outgoingView.transform = .identity
+                incomingView.transform = .identity
+            }
+        )
+    }
+
+    func configure(
+        brandName: String,
+        strength: String?,
+        dosage: String?,
+        timeStr: String?,
+        todaysProgressStr: String
+    ) {
+        medicineInfo.configure(
+            title: brandName,
+            subTitle: "\(dosage ?? "") - \(timeStr ?? "")",
+            strength: strength
+        )
+        
+        seeAllNextMedicinesButton.configure(
+            title: todaysProgressStr,
+            systemImageName: "arrow.up.forward"
+        )
+
+        transitionToState(.populated)
+    }
+
+    func setEmpty() {
+        guard currentState != .empty else { return }
+        transitionToState(.empty)
     }
 }

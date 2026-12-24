@@ -90,11 +90,32 @@ extension UpcomingMedicinesView: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell()
         cell.backgroundColor = .systemBackground
-        let contents = MedicineRowView()
-        contents.configure(title: upcomingMedicinesTableSections[indexPath.section].items[indexPath.row], subTitle: "genericName - strength", strength: "100 mg")
+        let contents = MedicineRowView(contentType: .medicationLogItem)
+
+        let medicationLog = upcomingMedicinesTableSections[indexPath.section].items[indexPath.row]
+        let timeStr = formatTimeString(for: medicationLog.reminder)
+        contents.configure(title: medicationLog.reminder.medicine.brandName, subTitle: "\(medicationLog.reminder.dosage) - \(timeStr)", strength: medicationLog.reminder.medicine.strength, status: medicationLog.status)
+        
         cell.contentView.addSubview(contents)
+        NSLayoutConstraint.activate([
+            contents.leadingAnchor.constraint(equalTo: cell.contentView.leadingAnchor),
+            contents.trailingAnchor.constraint(equalTo: cell.contentView.trailingAnchor),
+            contents.topAnchor.constraint(equalTo: cell.contentView.topAnchor),
+            contents.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor)
+        ])
+        
         cell.accessoryType = .disclosureIndicator
         return cell
+    }
+    
+    func formatTimeString(for reminderItem: ReminderItem) -> String {
+        let reminderTimeString = String(
+            format: "%2d:%02d%@",
+            (reminderItem.schedule.hour % 12 == 0 ? 12 : reminderItem.schedule.hour % 12),
+            reminderItem.schedule.minute,
+            reminderItem.schedule.hour >= 12 ? "PM" : "AM"
+        )
+        return reminderTimeString
     }
 }
 

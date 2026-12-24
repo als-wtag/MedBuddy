@@ -71,10 +71,11 @@ class DashboardGreetingView: UIView {
         ])
     }
     
-    func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
+    func configure(text: String, fontSize: Double = Constants.FontSize.ft25, todaysMedicationRemaining: Int = 0, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
         dashboardGreetingText.text = text
         dashboardGreetingText.textColor = UIColor.white
         dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
+        dashboardStatusMessage.text = "You have \(todaysMedicationRemaining) medications today"
         dashboardNotificationIcon.setNotificationCount(notificationCount)
         dashboardProfileIcon.addGestureRecognizer(profileTapAction)
     }

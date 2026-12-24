@@ -1,15 +1,33 @@
 import Foundation
+import SwiftData
 
-let mockPlans: [MedicationPlan] = [
-    MedicationPlan(title: "Daily Medication", isActive: true, reminders: [], prescriptionImage: nil),
-    MedicationPlan(title: "Vitamin Care", isActive: false, reminders: [], prescriptionImage: nil),
-    MedicationPlan(title: "Dengue Medicines", isActive: false, reminders: [], prescriptionImage: nil),
-]
-
+@MainActor
 final class MedicationsPlansViewModel {
     var plans = [MedicationPlan]()
+    private let medicationPlansService: MedicationPlansServiceProtocol
     
-    init(plans: [MedicationPlan] = mockPlans) {
+    init(medicationPlansService: MedicationPlansServiceProtocol? = nil) {
+        self.medicationPlansService = medicationPlansService ?? MedicationPlansService.shared
+        loadMedicationPlans()
+    }
+    
+    func loadMedicationPlans() {
+        let plans = (try? medicationPlansService.fetchMedicationPlans()) ?? []
         self.plans = plans
+    }
+    
+    func insertPlan(plan: MedicationPlan) {
+        try? medicationPlansService.insertMedicationPlan(plan: plan)
+        loadMedicationPlans()
+    }
+    
+    func updatePlan(at index: Int, with updatedPlan: MedicationPlan) {
+        try? medicationPlansService.updateMedicationPlan(forId: plans[index].id, with: updatedPlan)
+        loadMedicationPlans()
+    }
+    
+    func remove(at index: Int) {
+        try? medicationPlansService.removeMedicationPlan(forId: plans[index].id)
+        loadMedicationPlans()
     }
 }

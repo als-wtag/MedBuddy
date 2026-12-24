@@ -44,3 +44,10 @@ enum ScreenTabs {
     static let calendar = 3
     static let profile = 4
 }
+
+enum MedicationLogStatus: String, Codable {
+    case pending
+    case taken
+    case skipped
+    case missed
+}

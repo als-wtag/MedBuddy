@@ -1,7 +1,7 @@
 import UIKit
 
 class FinalizeSchedulingViewController: UIViewController {
-    private var medicineInfo: Medicine
+    private var medicineInfo: MedicineSummary
     private var selectedWeekdays = Set<Weekday>()
     private var reminderHasEndDate = false
     private let scrollViewWrapper = UIScrollView()
@@ -18,7 +18,7 @@ class FinalizeSchedulingViewController: UIViewController {
     private let saveButton = FilledButton()
     var onReminderSaved: ((ReminderItem) -> Void)?
     
-    init(medicineInfo: Medicine) {
+    init(medicineInfo: MedicineSummary) {
         self.medicineInfo = medicineInfo
         super.init(nibName: nil, bundle: nil)
     }
@@ -325,7 +325,6 @@ class FinalizeSchedulingViewController: UIViewController {
         )
 
         let reminderItem = ReminderItem(
-            id: UUID(),
             medicine: medicineInfo,
             dosage: medicineDosageField.textField.text?.trimmingCharacters(
                 in: .whitespacesAndNewlines
@@ -336,7 +335,8 @@ class FinalizeSchedulingViewController: UIViewController {
                 weekdays: selectedWeekdays.sorted {
                     $0.rawValue < $1.rawValue
                 },
-                time: reminderTime
+                hour: reminderTime.hour ?? 0,
+                minute: reminderTime.minute ?? 0
             ),
             isReminderEnabled: enableReminderSwitch.isOn
         )

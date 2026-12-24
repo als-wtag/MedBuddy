@@ -1,8 +1,9 @@
 import UIKit
 
 enum ContentType {
-    case medicine
-    case reminder
+    case medicineItem
+    case reminderItem
+    case medicationLogItem
 }
 
 class MedicineRowView: UIView {
@@ -10,12 +11,14 @@ class MedicineRowView: UIView {
     private let medicineInfoWrapper = UIStackView()
     private let medicineStrengthLabel = UILabel()
     private let medicineBrandNameWrapper = UIStackView()
-    private let medicineLabel = UILabel()
-    private let medicineSubLabel = UILabel()
+    private let medicineBrandNameLabel = UILabel()
+    private let medicineGenericNameLabel = UILabel()
+    private let medicineScheduleLabel = UILabel()
+    private let activityStatusBadge = StatusBadgeView()
     private let contentType: ContentType
     private let reminderItem: ReminderItem?
     
-    init(contentType: ContentType = .medicine, reminderItem: ReminderItem? = nil) {
+    init(contentType: ContentType = .medicineItem, reminderItem: ReminderItem? = nil) {
         self.contentType = contentType
         self.reminderItem = reminderItem
         super.init(frame: .zero)
@@ -25,6 +28,7 @@ class MedicineRowView: UIView {
         setupMedicineLabel()
         setupStrengthLabel()
         setupBrandNameWrapper()
+        setupMedicineGenericNameLabel()
         setupMedicineSubLabel()
         setupMedicineTextWraper()
     }
@@ -67,19 +71,26 @@ class MedicineRowView: UIView {
     }
 
     private func setupMedicineLabel() {
-        medicineLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
-        medicineLabel.text = "Metformin"
-        medicineLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
-        medicineLabel.textColor = .label
-        medicineLabel.translatesAutoresizingMaskIntoConstraints = false
+        medicineBrandNameLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+        medicineBrandNameLabel.text = "Metformin"
+        medicineBrandNameLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
+        medicineBrandNameLabel.textColor = .label
+        medicineBrandNameLabel.translatesAutoresizingMaskIntoConstraints = false
+    }
+
+    private func setupMedicineGenericNameLabel() {
+        medicineGenericNameLabel.text = "Esomeprazole"
+        medicineGenericNameLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
+        medicineGenericNameLabel.textColor = .secondaryLabel
+        medicineGenericNameLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
     private func setupMedicineSubLabel() {
-        medicineSubLabel.text = "1 tablet - 9:00 AM"
-        medicineSubLabel.numberOfLines = Constants.NumberOfLines.ln1
-        medicineSubLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
-        medicineSubLabel.textColor = .secondaryLabel
-        medicineSubLabel.translatesAutoresizingMaskIntoConstraints = false
+        medicineScheduleLabel.text = "1 tablet - 9:00 AM"
+        medicineScheduleLabel.numberOfLines = Constants.NumberOfLines.ln1
+        medicineScheduleLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
+        medicineScheduleLabel.textColor = .secondaryLabel
+        medicineScheduleLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
     private func setupBrandNameWrapper() {
@@ -88,7 +99,7 @@ class MedicineRowView: UIView {
         medicineBrandNameWrapper.distribution = .fill
         medicineBrandNameWrapper.spacing = Constants.Padding.pd8
         medicineBrandNameWrapper.translatesAutoresizingMaskIntoConstraints = false
-        medicineBrandNameWrapper.addArrangedSubview(medicineLabel)
+        medicineBrandNameWrapper.addArrangedSubview(medicineBrandNameLabel)
         medicineBrandNameWrapper.addArrangedSubview(medicineStrengthLabel)
     }
 
@@ -122,10 +133,22 @@ class MedicineRowView: UIView {
         medicineInfoWrapper.axis = .vertical
         medicineInfoWrapper.alignment = .leading
         medicineInfoWrapper.distribution = .fill
-        medicineInfoWrapper.spacing = Constants.Padding.pd4
+        medicineInfoWrapper.spacing = Constants.Padding.pd3
         medicineInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
         medicineInfoWrapper.addArrangedSubview(medicineBrandNameWrapper)
-        medicineInfoWrapper.addArrangedSubview(medicineSubLabel)
+        if contentType == .medicationLogItem {
+            medicineInfoWrapper.addArrangedSubview(medicineGenericNameLabel)
+            activityStatusBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            activityStatusBadge.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(activityStatusBadge)
+            NSLayoutConstraint.activate([
+                activityStatusBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd4),
+                activityStatusBadge.centerYAnchor.constraint(equalTo: centerYAnchor),
+                medicineInfoWrapper.trailingAnchor.constraint(equalTo: activityStatusBadge.leadingAnchor)
+            ])
+        }
+        medicineInfoWrapper.addArrangedSubview(medicineScheduleLabel)
+        
         NSLayoutConstraint.activate([
             medicineInfoWrapper.leadingAnchor.constraint(
                 equalTo: medicineIcon.trailingAnchor,
@@ -135,14 +158,14 @@ class MedicineRowView: UIView {
                 equalTo: centerYAnchor
             ),
         ])
-        if contentType == .reminder, let reminderItem {
+        if contentType == .reminderItem, let reminderItem {
             addReminderDayBadges(days: reminderItem.schedule.weekdays)
             let dayBadge = StatusBadgeView()
             let reminderTimeString = String(
                 format: "%2d:%02d%@",
-                (reminderItem.schedule.time.hour! % 12 == 0 ? 12 : reminderItem.schedule.time.hour! % 12),
-                reminderItem.schedule.time.minute!,
-                reminderItem.schedule.time.hour! >= 12 ? "PM" : "AM"
+                (reminderItem.schedule.hour % 12 == 0 ? 12 : reminderItem.schedule.hour % 12),
+                reminderItem.schedule.minute,
+                reminderItem.schedule.hour >= 12 ? "PM" : "AM"
             )
             dayBadge.configure(text: reminderTimeString, style: .info)
             dayBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
@@ -160,11 +183,19 @@ class MedicineRowView: UIView {
         title: String,
         subTitle: String?,
         strength: String?,
-        imageText: String = "tablet"
+        imageText: String = "tablet",
+        status: MedicationLogStatus = .pending
     ) {
         medicineStrengthLabel.text = strength
-        medicineLabel.text = title
-        medicineSubLabel.text = subTitle
+        medicineBrandNameLabel.text = title
+        medicineScheduleLabel.text = subTitle
         medicineIcon.image = UIImage(named: imageText)
+        if status == .missed {
+            activityStatusBadge.configure(text: status.rawValue, style: .danger)
+        } else if status == .skipped {
+            activityStatusBadge.configure(text: status.rawValue, style: .warning)
+        } else if status == .taken {
+            activityStatusBadge.configure(text: status.rawValue, style: .success)
+        }
     }
 }

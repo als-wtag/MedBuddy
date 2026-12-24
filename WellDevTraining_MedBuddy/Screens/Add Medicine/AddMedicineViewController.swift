@@ -257,7 +257,7 @@ extension AddMedicineViewController: UITableViewDataSource {
 
 extension AddMedicineViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let medicine = medicinesViewModel.medicines[indexPath.row]
+        let medicine = MedicineSummary(from: medicinesViewModel.medicines[indexPath.row])
         let finalizeSchedulingViewController = FinalizeSchedulingViewController(medicineInfo: medicine)
         
         finalizeSchedulingViewController.onReminderSaved = { [weak self] reminderItem in

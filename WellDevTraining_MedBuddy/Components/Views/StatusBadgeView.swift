@@ -14,9 +14,9 @@ final class StatusBadgeView: UILabel {
             case .success:
                 return (UIColor.systemGreen, .white)
             case .warning:
-                return (UIColor.systemOrange.withAlphaComponent(Constants.Opacity.op30 / 2), .systemOrange)
+                return (UIColor.systemOrange, .white)
             case .danger:
-                return (UIColor.systemRed.withAlphaComponent(Constants.Opacity.op30 / 2), .systemRed)
+                return (UIColor.systemRed, .white)
             case .info:
                 return (UIColor.systemBlue, .white)
             case .neutral:

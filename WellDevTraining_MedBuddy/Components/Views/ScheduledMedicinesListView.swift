@@ -201,7 +201,7 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
     ) -> UITableViewCell {
 
         let cell = UITableViewCell()
-        let contents = MedicineRowView(contentType: .reminder, reminderItem: reminderItems[indexPath.row])
+        let contents = MedicineRowView(contentType: .reminderItem, reminderItem: reminderItems[indexPath.row])
         contents.translatesAutoresizingMaskIntoConstraints = false
         cell.contentView.addSubview(contents)
         NSLayoutConstraint.activate([

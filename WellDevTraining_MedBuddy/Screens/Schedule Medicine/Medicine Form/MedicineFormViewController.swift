@@ -10,7 +10,7 @@ class MedicineFormViewController: UIViewController {
     private let strengthField = TextFieldView()
     private let manufacturerField = TextFieldView()
     private let nextButton = FilledButton()
-    var onTapNext: ((Medicine) -> Void)?
+    var onTapNext: ((MedicineSummary) -> Void)?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -131,17 +131,12 @@ class MedicineFormViewController: UIViewController {
             showError("Brand name is required.")
             return
         }
-        let medicine = Medicine(
-            id: 42,
+        let medicine = MedicineSummary(
             brandName: brandName,
-            type: "",
             genericName: optionalValue(genericNameField.textField),
             dosageForm: optionalValue(dosageTypeField.textField),
             strength: optionalValue(strengthField.textField),
-            manufacturer: optionalValue(manufacturerField.textField),
-            packageContainer: "",
-            packageSize: "",
-            unitPrice: 0.0
+            manufacturer: optionalValue(manufacturerField.textField)
         )
         onTapNext?(medicine)
     }

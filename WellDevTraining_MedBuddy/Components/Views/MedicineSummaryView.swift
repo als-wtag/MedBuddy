@@ -8,7 +8,7 @@ class MedicineSummaryView: UIView {
     private let medicineStrength = UILabel()
     private let manufacturerName = UILabel()
     
-    private var medicineInfo: Medicine? = nil
+    private var medicineInfo: MedicineSummary? = nil
     
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
@@ -94,7 +94,7 @@ class MedicineSummaryView: UIView {
         ])
     }
     
-    func configure(medicine: Medicine? = nil) {
+    func configure(medicine: MedicineSummary? = nil) {
         self.medicineInfo = medicine
         setupView()
     }

@@ -207,7 +207,7 @@ class NewPlanViewController: UIViewController {
             title: medicationPlanNameField.textField.text ?? "",
             isActive: planStatusSwitch.isOn,
             reminders: medicationPlanMedicinesSection.reminderItems,
-            prescriptionImage: medicationPlanPrescriptionSection.selectedImage?.pngData()
+            prescriptionImage: medicationPlanPrescriptionSection.selectedImage?.jpegData(compressionQuality: 0.8)
         )
         onPlanSave?(plan)
     }
