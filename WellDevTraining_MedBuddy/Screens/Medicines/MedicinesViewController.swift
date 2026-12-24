@@ -14,7 +14,7 @@ class MedicinesViewController: UIViewController {
         setupLoadingIndicator()
         setupSearchBar()
         setupMedicineTable()
-        fetchMedicines()
+        loadMedicines()
     }
 
     private func setupView() {
@@ -71,6 +71,10 @@ class MedicinesViewController: UIViewController {
     private func setupMedicineTable() {
         medicineTable.dataSource = self
         medicineTable.delegate = self
+        medicineTable.register(
+            MedicineTableViewCell.self,
+            forCellReuseIdentifier: MedicineTableViewCell.identifier
+        )
         medicineTable.rowHeight = Constants.Height.ht80
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
@@ -96,7 +100,7 @@ class MedicinesViewController: UIViewController {
         }
     }
 
-    private func fetchMedicines() {
+    private func loadMedicines() {
         self.loadingIndicator.startAnimating()
         medicinesViewModel.fetchCompletion = {
             Task { @MainActor in
@@ -122,24 +126,27 @@ extension MedicinesViewController: UITableViewDataSource {
             return UITableViewCell()
         }
         
-        let cell = UITableViewCell()
-        let contents = MedicineRowView()
-        let brandName = medicinesViewModel.medicines[indexPath.row].brandName
-        let genericName = medicinesViewModel.medicines[indexPath.row].genericName
-        let strength = medicinesViewModel.medicines[indexPath.row].strength
-        let dosageType = medicinesViewModel.medicines[indexPath.row].dosageForm
-        let imageText: String = IconsProvider.getMedicineIconImageText(
-            dosageType: dosageType
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: MedicineTableViewCell.identifier,
+            for: indexPath
+        ) as? MedicineTableViewCell else {
+            return UITableViewCell()
+        }
+
+        let medicineBrandName = medicinesViewModel.medicines[indexPath.row].brandName
+        let medicineGenericName = medicinesViewModel.medicines[indexPath.row].genericName
+        let medicineStrength = medicinesViewModel.medicines[indexPath.row].strength
+        let medicineDosageType = medicinesViewModel.medicines[indexPath.row].dosageForm
+        let medicineIconimageText: String = IconsProvider.getMedicineIconImageText(
+            dosageType: medicineDosageType
         )
-        let compressedGeneric = medicinesViewModel.compressGenericName(genericName, maxLength: 20)
-        contents.configure(
-            title: brandName,
-            subTitle: compressedGeneric,
-            strength: strength,
-            imageText: imageText
+        let compressedGenericName = medicinesViewModel.compressGenericName(medicineGenericName, maxLength: 20)
+        cell.configure(
+            title: medicineBrandName,
+            subTitle: compressedGenericName,
+            strength: medicineStrength,
+            imageText: medicineIconimageText
         )
-        cell.contentView.addSubview(contents)
-        cell.accessoryType = .disclosureIndicator
         return cell
     }
 }
@@ -154,7 +161,6 @@ extension MedicinesViewController: UITableViewDelegate {
             if let medicine = await medicinesViewModel.fetchMedicineById(
                 id: "\(medicine.id)"
             ) {
-                print(medicine)
                 navigationController?.pushViewController(
                     MedicineDetailsViewController(),
                     animated: true
