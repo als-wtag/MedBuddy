@@ -133,9 +133,10 @@ extension MedicinesViewController: UITableViewDataSource {
         )
         let compressedGeneric = medicinesViewModel.compressGenericName(genericName, maxLength: 20)
         contents.configure(
-            title: brandName,
-            subTitle: compressedGeneric,
+            brandName: brandName,
+            genericName: compressedGeneric,
             strength: strength,
+            scheduleInfo: nil,
             imageText: imageText
         )
         cell.contentView.addSubview(contents)

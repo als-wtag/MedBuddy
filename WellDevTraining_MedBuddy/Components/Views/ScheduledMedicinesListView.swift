@@ -148,6 +148,7 @@ class ScheduledMedicinesListView: UIView {
             ),
             tableHeightConstraint,
         ])
+        medicinesTable.register(MedicineTableViewCell.self, forCellReuseIdentifier: MedicineTableViewCell.identifier)
     }
 
     private func updateTableHeight() {
@@ -200,28 +201,16 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
 
-        let cell = UITableViewCell()
-        let contents = MedicineRowView(contentType: .reminderItem, reminderItem: reminderItems[indexPath.row])
-        contents.translatesAutoresizingMaskIntoConstraints = false
-        cell.contentView.addSubview(contents)
-        NSLayoutConstraint.activate([
-            contents.leadingAnchor.constraint(
-                equalTo: cell.contentView.leadingAnchor
-            ),
-            contents.trailingAnchor.constraint(
-                equalTo: cell.contentView.trailingAnchor
-            ),
-            contents.topAnchor.constraint(
-                equalTo: cell.contentView.topAnchor
-            ),
-            contents.bottomAnchor.constraint(
-                equalTo: cell.contentView.bottomAnchor
-            ),
-        ])
-        contents.configure(
-            title: reminderItems[indexPath.row].medicine.brandName,
-            subTitle: reminderItems[indexPath.row].medicine.genericName,
-            strength: reminderItems[indexPath.row].medicine.strength
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: MedicineTableViewCell.identifier, for: indexPath) as? MedicineTableViewCell else {
+            return UITableViewCell()
+        }
+        cell.configure(
+            contentType: .reminderItem,
+            reminderItem: reminderItems[indexPath.row],
+            brandName: reminderItems[indexPath.row].medicine.brandName,
+            genericName: reminderItems[indexPath.row].medicine.genericName,
+            strength: reminderItems[indexPath.row].medicine.strength,
+            scheduleInfo: ""
         )
         return cell
     }

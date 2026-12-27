@@ -136,8 +136,8 @@ class MedicineRowView: UIView {
         medicineInfoWrapper.spacing = Constants.Padding.pd3
         medicineInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
         medicineInfoWrapper.addArrangedSubview(medicineBrandNameWrapper)
+        medicineInfoWrapper.addArrangedSubview(medicineGenericNameLabel)
         if contentType == .medicationLogItem {
-            medicineInfoWrapper.addArrangedSubview(medicineGenericNameLabel)
             activityStatusBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
             activityStatusBadge.translatesAutoresizingMaskIntoConstraints = false
             addSubview(activityStatusBadge)
@@ -180,15 +180,17 @@ class MedicineRowView: UIView {
     }
 
     func configure(
-        title: String,
-        subTitle: String?,
+        brandName: String,
+        genericName: String?,
         strength: String?,
+        scheduleInfo: String?,
         imageText: String = "tablet",
         status: MedicationLogStatus = .pending
     ) {
+        medicineBrandNameLabel.text = brandName
+        medicineGenericNameLabel.text = genericName
         medicineStrengthLabel.text = strength
-        medicineBrandNameLabel.text = title
-        medicineScheduleLabel.text = subTitle
+        medicineScheduleLabel.text = scheduleInfo
         medicineIcon.image = UIImage(named: imageText)
         if status == .missed {
             activityStatusBadge.configure(text: status.rawValue, style: .danger)

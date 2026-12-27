@@ -17,7 +17,7 @@ class AddMedicineViewController: UIViewController {
         setupLoadingIndicator()
         setupMedicineSearchBar()
         setupMedicineTable()
-        fetchMedicines()
+        loadMedicines()
         setupManualEntryButton()
         setupManualEntryActionPanel()
     }
@@ -95,6 +95,7 @@ class AddMedicineViewController: UIViewController {
         medicinesViewModel.onResultsReset = { @MainActor [weak self] in
             self?.medicineTable.reloadData()
         }
+        medicineTable.register(MedicineTableViewCell.self,forCellReuseIdentifier: MedicineTableViewCell.identifier)
     }
 
     func getDividerLine() -> UIView {
@@ -205,7 +206,7 @@ class AddMedicineViewController: UIViewController {
         )
     }
 
-    private func fetchMedicines() {
+    private func loadMedicines() {
         self.loadingIndicator.startAnimating()
         medicinesViewModel.fetchCompletion = {
             Task { @MainActor in
@@ -231,26 +232,22 @@ extension AddMedicineViewController: UITableViewDataSource {
             return UITableViewCell()
         }
 
-        let cell = UITableViewCell()
-        let contents = MedicineRowView()
-        let brandName = medicinesViewModel.medicines[indexPath.row].brandName
-        let genericName = medicinesViewModel.medicines[indexPath.row].genericName
-        let strength = medicinesViewModel.medicines[indexPath.row].strength
-        let dosageType = medicinesViewModel.medicines[indexPath.row].dosageForm
-        let imageText: String = IconsProvider.getMedicineIconImageText(
-            dosageType: dosageType
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: MedicineTableViewCell.identifier, for: indexPath) as? MedicineTableViewCell else {
+            return UITableViewCell()
+        }
+        let medicineBrandName = medicinesViewModel.medicines[indexPath.row].brandName
+        let medicineGenericName = medicinesViewModel.medicines[indexPath.row].genericName
+        let medicineStrength = medicinesViewModel.medicines[indexPath.row].strength
+        let medicineDosageForm = medicinesViewModel.medicines[indexPath.row].dosageForm
+        let medicineIconImageText: String = IconsProvider.getMedicineIconImageText(dosageType: medicineDosageForm)
+        let compressedGenericName = medicinesViewModel.compressGenericName(medicineGenericName,maxLength: 20)
+        cell.configure(
+            brandName: medicineBrandName,
+            genericName: compressedGenericName,
+            strength: medicineStrength,
+            scheduleInfo: nil,
+            imageText: medicineIconImageText
         )
-        let compressedGeneric = medicinesViewModel.compressGenericName(
-            genericName,
-            maxLength: 20
-        )
-        contents.configure(
-            title: brandName,
-            subTitle: compressedGeneric,
-            strength: strength,
-            imageText: imageText
-        )
-        cell.contentView.addSubview(contents)
         return cell
     }
 }

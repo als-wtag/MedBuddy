@@ -18,7 +18,7 @@ class DashboardViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        refreshDashboardState()
+        refreshDashboardState(animated: false)
     }
     
     private func populateGreetingCard() {
@@ -33,17 +33,19 @@ class DashboardViewController: UIViewController {
         )
     }
     
-    private func populateUpNextCard() {
+    private func populateUpNextCard(animated: Bool = false) {
         if let dashboardData = dashboardViewModel.dashboardData, let upNext = dashboardData.upNext {
             upNextCard.configure(
                 brandName: upNext.reminder.medicine.brandName,
+                genericName: upNext.reminder.medicine.genericName,
                 strength: upNext.reminder.medicine.strength,
                 dosage: upNext.reminder.dosage,
                 timeStr: formatTimeString(for: upNext.reminder),
-                todaysProgressStr: "\(dashboardData.todaysMedicationCount - dashboardData.todaysMedicationRemaining + 1) of \(dashboardData.todaysMedicationCount)"
+                todaysProgressStr: "\(dashboardData.todaysMedicationCount - dashboardData.todaysMedicationRemaining + 1) of \(dashboardData.todaysMedicationCount)",
+                animated: animated
             )
         } else {
-            upNextCard.setEmpty()
+            upNextCard.setEmptyState(animated: animated)
         }
     }
     
@@ -109,10 +111,10 @@ class DashboardViewController: UIViewController {
         upNextCard.skipButton.addTarget(self, action: #selector(didTakeSkip), for: .touchUpInside)
     }
     
-    func refreshDashboardState() {
+    func refreshDashboardState(animated: Bool = false) {
         dashboardViewModel.refreshDashboard()
         populateGreetingCard()
-        populateUpNextCard()
+        populateUpNextCard(animated: animated)
         populateUpcomingMedicinesCard()
     }
     
@@ -120,7 +122,7 @@ class DashboardViewController: UIViewController {
         if let upNext = dashboardViewModel.dashboardData?.upNext {
             if let nextOcc = DashboardService.shared.nextOccurrence(for: upNext.reminder, logs: upNext.reminder.logs) {
                 dashboardViewModel.takeNow(nextOcc)
-                refreshDashboardState()
+                refreshDashboardState(animated: true)
             }
         }
     }
@@ -129,7 +131,7 @@ class DashboardViewController: UIViewController {
         if let upNext = dashboardViewModel.dashboardData?.upNext {
             if let nextOcc = DashboardService.shared.nextOccurrence(for: upNext.reminder, logs: upNext.reminder.logs) {
                 dashboardViewModel.skipThisTime(nextOcc)
-                refreshDashboardState()
+                refreshDashboardState(animated: true)
             }
         }
     }

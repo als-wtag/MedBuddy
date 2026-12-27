@@ -7,7 +7,7 @@ enum ViewState {
 
 class UpNextCardView: UIView {
     private var currentState: ViewState = .empty
-    
+
     private let containerView = UIView()
     private let contentWrapperStack = UIStackView()
 
@@ -53,7 +53,7 @@ class UpNextCardView: UIView {
             containerView.topAnchor.constraint(equalTo: topAnchor),
             containerView.leadingAnchor.constraint(equalTo: leadingAnchor),
             containerView.trailingAnchor.constraint(equalTo: trailingAnchor),
-            containerView.bottomAnchor.constraint(equalTo: bottomAnchor)
+            containerView.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
         containerView.backgroundColor = .systemBackground
         containerView.layer.cornerRadius = Constants.Radius.rd10
@@ -83,7 +83,7 @@ class UpNextCardView: UIView {
             contentWrapperStack.bottomAnchor.constraint(
                 equalTo: containerView.bottomAnchor,
                 constant: -Constants.Padding.pd20
-            )
+            ),
         ])
         contentWrapperStack.addArrangedSubview(nextMedicineHeadingStack)
         contentWrapperStack.addArrangedSubview(medicineInfo)
@@ -126,20 +126,22 @@ class UpNextCardView: UIView {
         emptyStateStack.alignment = .center
         emptyStateStack.spacing = Constants.Padding.pd8
         emptyStateStack.translatesAutoresizingMaskIntoConstraints = false
-        emptyStateIconWrapper.backgroundColor = UIColor.systemGreen.withAlphaComponent(0.12)
+        emptyStateIconWrapper.backgroundColor = UIColor.systemGreen
+            .withAlphaComponent(0.12)
         emptyStateIconWrapper.layer.cornerRadius = 28
         emptyStateIconWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             emptyStateIconWrapper.widthAnchor.constraint(equalToConstant: 56),
-            emptyStateIconWrapper.heightAnchor.constraint(equalToConstant: 56)
+            emptyStateIconWrapper.heightAnchor.constraint(equalToConstant: 56),
         ])
         emptyStateIcon.image = UIImage(systemName: "checkmark")
         emptyStateIcon.tintColor = .systemGreen
         emptyStateIcon.contentMode = .scaleAspectFit
-        emptyStateIcon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(
-            pointSize: 24,
-            weight: .bold
-        )
+        emptyStateIcon.preferredSymbolConfiguration =
+            UIImage.SymbolConfiguration(
+                pointSize: 24,
+                weight: .bold
+            )
         emptyStateIcon.translatesAutoresizingMaskIntoConstraints = false
         emptyStateIconWrapper.addSubview(emptyStateIcon)
         NSLayoutConstraint.activate([
@@ -148,7 +150,7 @@ class UpNextCardView: UIView {
             ),
             emptyStateIcon.centerYAnchor.constraint(
                 equalTo: emptyStateIconWrapper.centerYAnchor
-            )
+            ),
         ])
         emptyStateTitle.text = "No medications today"
         emptyStateTitle.font = UIFont.PlusJakartaSansMedium(
@@ -181,7 +183,7 @@ class UpNextCardView: UIView {
             emptyStateStack.trailingAnchor.constraint(
                 lessThanOrEqualTo: containerView.trailingAnchor,
                 constant: -Constants.Padding.pd20
-            )
+            ),
         ])
     }
 
@@ -197,8 +199,8 @@ class UpNextCardView: UIView {
         contentWrapperStack.isHidden = false
         containerView.backgroundColor = .systemBackground
     }
-    
-    private func transitionToState(_ newState: ViewState) {
+
+    private func transitionToState(_ newState: ViewState, animated: Bool = false) {
         let isSameState = currentState == newState
 
         if isSameState && newState == .empty {
@@ -207,13 +209,21 @@ class UpNextCardView: UIView {
 
         currentState = newState
 
-        let incomingView = newState == .empty
+        let incomingView =
+            newState == .empty
             ? emptyStateStack
             : contentWrapperStack
 
-        let outgoingView = newState == .empty
+        let outgoingView =
+            newState == .empty
             ? contentWrapperStack
             : emptyStateStack
+        
+        if !animated {
+            outgoingView.isHidden = true
+            incomingView.isHidden = false
+            return
+        }
 
         let width = containerView.bounds.width
 
@@ -225,7 +235,10 @@ class UpNextCardView: UIView {
             delay: 0,
             options: [.curveEaseInOut, .beginFromCurrentState],
             animations: {
-                outgoingView.transform = CGAffineTransform(translationX: -width, y: 0)
+                outgoingView.transform = CGAffineTransform(
+                    translationX: -width,
+                    y: 0
+                )
                 incomingView.transform = .identity
             },
             completion: { _ in
@@ -238,27 +251,30 @@ class UpNextCardView: UIView {
 
     func configure(
         brandName: String,
+        genericName: String?,
         strength: String?,
         dosage: String?,
         timeStr: String?,
-        todaysProgressStr: String
+        todaysProgressStr: String,
+        animated: Bool = false
     ) {
         medicineInfo.configure(
-            title: brandName,
-            subTitle: "\(dosage ?? "") - \(timeStr ?? "")",
-            strength: strength
+            brandName: brandName,
+            genericName: genericName,
+            strength: strength,
+            scheduleInfo: "\(dosage ?? "") - \(timeStr ?? "")"
         )
-        
+
         seeAllNextMedicinesButton.configure(
             title: todaysProgressStr,
             systemImageName: "arrow.up.forward"
         )
 
-        transitionToState(.populated)
+        transitionToState(.populated, animated: animated)
     }
 
-    func setEmpty() {
+    func setEmptyState(animated: Bool = false) {
         guard currentState != .empty else { return }
-        transitionToState(.empty)
+        transitionToState(.empty, animated: animated)
     }
 }
