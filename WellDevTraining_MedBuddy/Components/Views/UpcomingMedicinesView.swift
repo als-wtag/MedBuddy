@@ -12,7 +12,7 @@ class UpcomingMedicinesView: UIView {
 
     init(showHeaderStack: Bool = true) {
         super.init(frame: .zero)
-        setupView()
+        setupView(showHeaderStack)
         addSubviews()
         if showHeaderStack {
             setupTopStack()
@@ -24,9 +24,13 @@ class UpcomingMedicinesView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    private func setupView() {
-        layer.cornerRadius = Constants.Radius.rd10
-        backgroundColor = .systemBackground
+    private func setupView(_ showHeaderStack: Bool) {
+        if showHeaderStack {
+            layer.cornerRadius = Constants.Radius.rd12
+            layer.borderWidth = Constants.StrokeWidth.st1
+            layer.borderColor = UIColor.medbuddyPrimaryCardBorder.cgColor
+        }
+        backgroundColor = .medbuddySecondaryCardBackground
         translatesAutoresizingMaskIntoConstraints = false
     }
 
@@ -75,7 +79,7 @@ class UpcomingMedicinesView: UIView {
     }
 
     private func setupUpcomingMedicinesTable() {
-        upcomingMedicinesTable.backgroundColor = .systemBackground
+        upcomingMedicinesTable.backgroundColor = .clear
         upcomingMedicinesTable.register(
             TableSectionHeader.self,
             forHeaderFooterViewReuseIdentifier: TableSectionHeader

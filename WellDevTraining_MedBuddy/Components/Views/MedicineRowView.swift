@@ -73,22 +73,22 @@ class MedicineRowView: UIView {
     private func setupMedicineLabel() {
         medicineBrandNameLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         medicineBrandNameLabel.text = "Metformin"
-        medicineBrandNameLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
-        medicineBrandNameLabel.textColor = .label
+        medicineBrandNameLabel.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft16)
+        medicineBrandNameLabel.textColor = .medbuddyPrimaryLabel
         medicineBrandNameLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
     private func setupMedicineGenericNameLabel() {
         medicineGenericNameLabel.text = "Esomeprazole"
-        medicineGenericNameLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
-        medicineGenericNameLabel.textColor = .secondaryLabel
+        medicineGenericNameLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
+        medicineGenericNameLabel.textColor = .medbuddySecondaryLabel
         medicineGenericNameLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
     private func setupMedicineSubLabel() {
         medicineScheduleLabel.text = "1 tablet - 9:00 AM"
         medicineScheduleLabel.numberOfLines = Constants.NumberOfLines.ln1
-        medicineScheduleLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
+        medicineScheduleLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
         medicineScheduleLabel.textColor = .secondaryLabel
         medicineScheduleLabel.translatesAutoresizingMaskIntoConstraints = false
     }

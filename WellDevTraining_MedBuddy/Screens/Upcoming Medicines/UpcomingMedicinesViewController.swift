@@ -66,7 +66,7 @@ class UpcomingMedicinesViewController: UIViewController {
     
     private func setupView() {
         title = "Upcoming Medicines"
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddySecondaryCardBackground
     }
     
     private func addSubviews() {

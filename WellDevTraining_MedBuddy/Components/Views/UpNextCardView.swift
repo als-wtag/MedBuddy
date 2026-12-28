@@ -55,8 +55,10 @@ class UpNextCardView: UIView {
             containerView.trailingAnchor.constraint(equalTo: trailingAnchor),
             containerView.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
-        containerView.backgroundColor = .systemBackground
-        containerView.layer.cornerRadius = Constants.Radius.rd10
+        containerView.backgroundColor = .medbuddyPrimaryCardBackground
+        containerView.layer.cornerRadius = Constants.Radius.rd12
+        containerView.layer.borderColor = UIColor.medbuddyPrimaryCardBorder.cgColor
+        containerView.layer.borderWidth = Constants.StrokeWidth.st1
     }
 
     private func addSubviews() {

@@ -25,7 +25,7 @@ class MedicineFormViewController: UIViewController {
     private func setupView() {
         view.addSubview(scrollView)
         view.addSubview(nextButton)
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddyPrimaryBackground
 
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         contentStack.translatesAutoresizingMaskIntoConstraints = false

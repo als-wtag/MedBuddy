@@ -23,7 +23,7 @@ class AddMedicineViewController: UIViewController {
     }
 
     private func setupView() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddyPrimaryBackground
         title = "Select from database"
     }
 
@@ -39,9 +39,10 @@ class AddMedicineViewController: UIViewController {
     }
 
     private func setupMedicineSearchBar() {
+        medicineSearchBar.backgroundColor = .clear
         medicineSearchBar.delegate = self
         medicineSearchBar.placeholder = "Search medicines..."
-        medicineSearchBar.searchBarStyle = .prominent
+        medicineSearchBar.searchBarStyle = .minimal
         medicineSearchBar.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineSearchBar.topAnchor.constraint(
@@ -70,6 +71,7 @@ class AddMedicineViewController: UIViewController {
     }
 
     private func setupMedicineTable() {
+        medicineTable.backgroundColor = .clear
         medicineTable.dataSource = self
         medicineTable.delegate = self
         medicineTable.rowHeight = Constants.Height.ht80

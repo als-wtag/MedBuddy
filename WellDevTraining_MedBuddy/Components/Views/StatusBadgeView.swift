@@ -18,9 +18,9 @@ final class StatusBadgeView: UILabel {
             case .danger:
                 return (UIColor.systemRed, .white)
             case .info:
-                return (UIColor.systemBlue, .white)
+                return (UIColor.accent, .white)
             case .neutral:
-                return (UIColor.systemGray.withAlphaComponent(Constants.Opacity.op30 / 2), .secondaryLabel)
+                return (.medbuddySecondaryBackground, .medbuddySecondaryLabel)
             }
         }
     }

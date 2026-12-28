@@ -24,7 +24,7 @@ final class LinkButton: UIButton {
         )
         config.imagePlacement = .trailing
         config.imagePadding = Constants.Padding.pd4
-        config.baseForegroundColor = .primary
+        config.baseForegroundColor = .medbuddyLinkText
         config.contentInsets = .zero
         self.configuration = config
         self.contentHorizontalAlignment = .center
@@ -40,8 +40,8 @@ final class LinkButton: UIButton {
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
         default:
-            config.baseBackgroundColor = .white
-            config.baseForegroundColor = .primary
+            config.baseBackgroundColor = .clear
+            config.baseForegroundColor = .medbuddyLinkText
         }
         self.configuration = config
     }

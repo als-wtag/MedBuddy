@@ -25,7 +25,7 @@ class MedicineDetailsViewController: UIViewController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
@@ -44,7 +44,7 @@ class MedicineDetailsViewController: UIViewController {
     }
     
     private func setupView() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddyPrimaryCardBackground
     }
     
     private func addSubviews() {
@@ -56,7 +56,7 @@ class MedicineDetailsViewController: UIViewController {
     
     private func setupMedicineIconWrapper() {
         medicineIconWrapper.translatesAutoresizingMaskIntoConstraints = false
-        medicineIconWrapper.backgroundColor = UIColor.primary.withAlphaComponent(Constants.Opacity.op20)
+        medicineIconWrapper.backgroundColor = UIColor.accent.withAlphaComponent(Constants.Opacity.op20)
         medicineIconWrapper.layer.cornerRadius = Constants.Radius.rd20
         NSLayoutConstraint.activate([
             medicineIconWrapper.leadingAnchor.constraint(equalTo: medicineSummaryWrapper.leadingAnchor),
@@ -92,7 +92,7 @@ class MedicineDetailsViewController: UIViewController {
     private func setupMedicineGenericName() {
         medicineGenericName.translatesAutoresizingMaskIntoConstraints = false
         medicineGenericName.text = medicineInfo?.genericName ?? "Esomeprazole"
-        medicineGenericName.font = UIFont.PlusJakartaSansLight(size: Constants.Padding.pd16)
+        medicineGenericName.font = UIFont.PlusJakartaSansMedium(size: Constants.Padding.pd16)
         NSLayoutConstraint.activate([
             medicineGenericName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
             medicineGenericName.topAnchor.constraint(equalTo: medicineBrandName.bottomAnchor),
@@ -112,7 +112,7 @@ class MedicineDetailsViewController: UIViewController {
     private func setupMedicineManufacturerName() {
         medicineManufacturerName.translatesAutoresizingMaskIntoConstraints = false
         medicineManufacturerName.text = medicineInfo?.manufacturer ?? "Healthcare Pharmaceuticals Ltd."
-        medicineManufacturerName.font = UIFont.PlusJakartaSansExtraLight(size: Constants.FontSize.ft14)
+        medicineManufacturerName.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft14)
         NSLayoutConstraint.activate([
             medicineManufacturerName.leadingAnchor.constraint(equalTo: medicineIconWrapper.trailingAnchor, constant: Constants.Padding.pd20),
             medicineManufacturerName.topAnchor.constraint(equalTo: medicineGenericName.bottomAnchor, constant: Constants.Padding.pd6)

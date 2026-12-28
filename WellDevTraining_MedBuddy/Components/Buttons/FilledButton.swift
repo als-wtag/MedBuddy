@@ -31,13 +31,13 @@ final class FilledButton: UIButton {
         config.background.cornerRadius = Constants.Radius.rd10
         switch style {
         case .primary:
-            config.baseBackgroundColor = .primary
+            config.baseBackgroundColor = .accent
             config.baseForegroundColor = .white
         case .secondary:
-            config.background.strokeColor = .primary
-            config.background.strokeWidth = Constants.StrokeWidth.st1
-            config.baseBackgroundColor = .systemBackground
-            config.baseForegroundColor = .primary
+//            config.background.strokeColor = .accent
+//            config.background.strokeWidth = Constants.StrokeWidth.st1
+            config.baseBackgroundColor = .medbuddySecondaryButtonBackground
+            config.baseForegroundColor = .label
         }
         heightAnchor.constraint(equalToConstant: Constants.Height.ht44)
             .isActive = true
@@ -48,16 +48,13 @@ final class FilledButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(
-                Constants.Opacity.op80
-            )
-            config.baseForegroundColor = .white
+            config.baseBackgroundColor = style == .primary ? .medbuddyTabSelected : .medbuddySecondaryButtonBackgroundHighlighted
         case .disabled:
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
         default:
-            config.baseBackgroundColor = style == .primary ? .primary : .systemBackground
-            config.baseForegroundColor = style == .primary ? .white : .primary
+            config.baseBackgroundColor = style == .primary ? .accent : .medbuddySecondaryButtonBackground
+            config.baseForegroundColor = style == .primary ? .white : .label
         }
 
         self.configuration = config

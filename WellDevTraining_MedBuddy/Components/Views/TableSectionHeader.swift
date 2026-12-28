@@ -40,7 +40,7 @@ class TableSectionHeader: UITableViewHeaderFooterView {
     
     func configure(title: String, image: UIImage?) {
         sectionTitleLabel.text = title
-        sectionIconImage.image = image
+        sectionIconImage.image = image?.withTintColor(.medbuddyTableSectionHeaderIcon, renderingMode: .alwaysOriginal)
         iconAspectRatioConstraint?.isActive = false
         if let image = image, image.size.height > 0 {
             let aspectRatio = image.size.width / image.size.height

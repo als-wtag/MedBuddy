@@ -16,6 +16,7 @@ class ScheduledMedicinesListView: UIView {
 
     var onHeightChange: (() -> Void)?
     var onTapAddMedicine: (() -> Void)?
+    var onTapEditMedicine: ((ReminderItem) -> Void)?
 
     init() {
         super.init(frame: .zero)
@@ -124,6 +125,7 @@ class ScheduledMedicinesListView: UIView {
     }
 
     private func setupMedicineTable() {
+        medicinesTable.backgroundColor = .clear
         medicinesTable.dataSource = self
         medicinesTable.delegate = self
         medicinesTable.rowHeight = Constants.Height.ht80
@@ -222,6 +224,8 @@ extension ScheduledMedicinesListView: UITableViewDelegate {
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
+        let reminderItem = reminderItems[indexPath.row]
+        onTapEditMedicine?(reminderItem)
         tableView.deselectRow(at: indexPath, animated: true)
     }
     

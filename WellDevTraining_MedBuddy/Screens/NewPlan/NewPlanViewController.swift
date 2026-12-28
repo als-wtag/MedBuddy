@@ -21,7 +21,7 @@ class NewPlanViewController: UIViewController {
     private let newPlanScreenContentsWrapper = UIView()
     
     var onPlanSave: ((MedicationPlan) -> ())?
-    
+
     
     init(editingMode: EditingMode = .new, plan: MedicationPlan? = nil) {
         self.editingMode = editingMode
@@ -47,7 +47,7 @@ class NewPlanViewController: UIViewController {
     }
 
     private func setupView() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddyPrimaryBackground
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
         navigationItem.title = editingMode == .new ? "New Plan" : "Modify Plan"
@@ -71,7 +71,7 @@ class NewPlanViewController: UIViewController {
         planStatusWrapper.distribution = .equalSpacing
         planStatusLabel.text = "Active Plan"
         planStatusLabel.font = .PlusJakartaSansMedium(size: Constants.FontSize.ft16)
-        planStatusLabel.textColor = .label
+        planStatusLabel.textColor = .medbuddyPrimaryLabel
         planStatusSwitch.isOn = false
         NSLayoutConstraint.activate([
             planStatusWrapper.topAnchor.constraint(
@@ -130,9 +130,10 @@ class NewPlanViewController: UIViewController {
     }
     
     private func setupMedicationPlanMedicinesSection() {
+        medicationPlanMedicinesSection.backgroundColor = .medbuddySecondaryCardBackground
         medicationPlanMedicinesSection.layer.cornerRadius = Constants.Radius.rd12
         medicationPlanMedicinesSection.layer.borderWidth = Constants.StrokeWidth.st1
-        medicationPlanMedicinesSection.layer.borderColor = UIColor.systemGray4.cgColor
+        medicationPlanMedicinesSection.layer.borderColor = UIColor.medbuddyPrimaryCardBorder.cgColor
         NSLayoutConstraint.activate([
             medicationPlanMedicinesSection.topAnchor.constraint(
                 equalTo: planStatusWrapper.bottomAnchor,
@@ -156,14 +157,21 @@ class NewPlanViewController: UIViewController {
             }
             self.present(UINavigationController(rootViewController: addMedicineViewController), animated: true)
         }
+        
+        medicationPlanMedicinesSection.onTapEditMedicine = { reminderItem in
+            let finalizeSchedulingViewController = FinalizeSchedulingViewController(medicineInfo: reminderItem.medicine, viewMode: .edit, reminderItem: reminderItem)
+            self.present(UINavigationController(rootViewController: finalizeSchedulingViewController), animated: true)
+        }
+        
         medicationPlanMedicinesSection.reloadMedicines(nil)
     }
 
     private func setupAddPrescriptionToPlanButton() {
+        medicationPlanPrescriptionSection.backgroundColor = .medbuddySecondaryCardBackground
         medicationPlanPrescriptionSection.translatesAutoresizingMaskIntoConstraints = false
         medicationPlanPrescriptionSection.layer.cornerRadius = Constants.Radius.rd12
         medicationPlanPrescriptionSection.layer.borderWidth = Constants.StrokeWidth.st1
-        medicationPlanPrescriptionSection.layer.borderColor = UIColor.systemGray4.cgColor
+        medicationPlanPrescriptionSection.layer.borderColor = UIColor.medbuddyPrimaryCardBorder.cgColor
         NSLayoutConstraint.activate([
             medicationPlanPrescriptionSection.topAnchor.constraint(
                 equalTo: medicationPlanMedicinesSection.bottomAnchor,

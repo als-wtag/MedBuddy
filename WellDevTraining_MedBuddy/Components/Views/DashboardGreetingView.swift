@@ -36,7 +36,7 @@ class DashboardGreetingView: UIView {
     
     private func setupDashboardGreetingText() {
         dashboardGreetingText.text = "Hello,\nSarowar!"
-        dashboardGreetingText.textColor = UIColor.white
+        dashboardGreetingText.textColor = UIColor.medbuddyPrimaryLabel
         dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
         dashboardGreetingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
@@ -47,7 +47,7 @@ class DashboardGreetingView: UIView {
     
     private func setupDashboardStatusMessage() {
         dashboardStatusMessage.text = "You have 2 medications today"
-        dashboardStatusMessage.textColor = UIColor.white
+        dashboardStatusMessage.textColor = UIColor.medbuddyHeaderSubtitle
         dashboardStatusMessage.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft15)
         dashboardStatusMessage.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
@@ -73,7 +73,6 @@ class DashboardGreetingView: UIView {
     
     func configure(text: String, fontSize: Double = Constants.FontSize.ft25, todaysMedicationRemaining: Int = 0, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
         dashboardGreetingText.text = text
-        dashboardGreetingText.textColor = UIColor.white
         dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
         dashboardStatusMessage.text = "You have \(todaysMedicationRemaining) medications today"
         dashboardNotificationIcon.setNotificationCount(notificationCount)

@@ -1,5 +1,10 @@
 import UIKit
 
+enum ScheduleMedicineMode {
+    case new
+    case edit
+}
+
 class FinalizeSchedulingViewController: UIViewController {
     private var medicineInfo: MedicineSummary
     private var selectedWeekdays = Set<Weekday>()
@@ -13,13 +18,19 @@ class FinalizeSchedulingViewController: UIViewController {
     private let reminderEndDatePicker = UIDatePicker()
     private let reminderEndDateSwitch = UISwitch()
     private let enableReminderSwitch = UISwitch()
+    private let everydaySwitch = UISwitch()
+    private let repeatDaysStack = UIStackView()
     private let weekdayStack = UIStackView()
     private var weekdayButtons: [UIButton] = []
     private let saveButton = FilledButton()
     var onReminderSaved: ((ReminderItem) -> Void)?
+    private var viewMode: ScheduleMedicineMode
+    private var reminderItem: ReminderItem?
     
-    init(medicineInfo: MedicineSummary) {
+    init(medicineInfo: MedicineSummary, viewMode: ScheduleMedicineMode = .new, reminderItem: ReminderItem? = nil) {
         self.medicineInfo = medicineInfo
+        self.viewMode = viewMode
+        self.reminderItem = reminderItem
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -32,8 +43,41 @@ class FinalizeSchedulingViewController: UIViewController {
         setupView()
         setupReminderFields()
         setupWeekdays()
+        setupRepeatDays()
         buildScheduleMedicineForm()
         setupSchedulingActions()
+        if let reminderItem {
+            populateFields(reminderItem)
+        }
+    }
+    
+    
+    private func populateFields(_ reminderItem: ReminderItem) {
+        medicineSummary.configure(medicine: reminderItem.medicine)
+        medicineDosageField.textField.text = reminderItem.dosage
+        
+        var components = DateComponents()
+        components.hour = reminderItem.schedule.hour
+        components.minute = reminderItem.schedule.minute
+        if let targetDate = Calendar.current.date(from: components) {
+            reminderTimePicker.setDate(targetDate, animated: true)
+        }
+        
+
+        selectedWeekdays = Set(reminderItem.schedule.weekdays)
+        updateWeekdayButtons()
+        if selectedWeekdays.count == Weekday.allCases.count {
+            everydaySwitch.isOn = true
+        }
+        
+        reminderStartDatePicker.setDate(reminderItem.schedule.startDate, animated: true)
+        
+        if let endDate = reminderItem.schedule.endDate {
+            reminderHasEndDate = true
+            reminderEndDateSwitch.isOn = true
+            reminderEndDatePicker.setDate(endDate, animated: true)
+        }
+        enableReminderSwitch.isOn = reminderItem.isReminderEnabled
     }
 
     private func setupView() {
@@ -41,7 +85,7 @@ class FinalizeSchedulingViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .never
         view.addSubview(scrollViewWrapper)
         view.addSubview(saveButton)
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .medbuddyPrimaryBackground
 
         scrollViewWrapper.translatesAutoresizingMaskIntoConstraints = false
         contentStack.translatesAutoresizingMaskIntoConstraints = false
@@ -51,7 +95,7 @@ class FinalizeSchedulingViewController: UIViewController {
 
         scrollViewWrapper.addSubview(contentStack)
         
-        saveButton.configure(style: .primary, title: "Add Medicine", systemImageName: "checkmark")
+        saveButton.configure(style: .primary, title: viewMode == .new ? "Add Medicine" : "Save Changes", systemImageName: "checkmark")
         saveButton.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
@@ -145,7 +189,7 @@ class FinalizeSchedulingViewController: UIViewController {
                 title: "Schedule",
                 views: [
                     makePickerRow("Reminder Time", picker: reminderTimePicker),
-                    weekdayStack,
+                    repeatDaysStack,
                     makePickerRow("Start Date", picker: reminderStartDatePicker),
                     makeEndDateRow(),
                 ]
@@ -198,7 +242,8 @@ class FinalizeSchedulingViewController: UIViewController {
         let stack = UIStackView(arrangedSubviews: [label, control])
         stack.axis = .horizontal
         stack.alignment = .center
-        stack.distribution = .equalSpacing
+        stack.spacing = Constants.Padding.pd8
+
         return stack
     }
 
@@ -210,6 +255,39 @@ class FinalizeSchedulingViewController: UIViewController {
         )
         label.textColor = .secondaryLabel
         return label
+    }
+    
+    private func setupRepeatDays() {
+        everydaySwitch.isOn = false
+        everydaySwitch.addTarget(
+            self,
+            action: #selector(everydaySwitchChanged),
+            for: .valueChanged
+        )
+        let titleLabel = makeLabel("Repeat days")
+        let headerStack = UIStackView(
+            arrangedSubviews: [
+                titleLabel,
+                makeSwitchRow("Everyday", control: everydaySwitch)
+            ]
+        )
+        headerStack.axis = .horizontal
+        headerStack.alignment = .center
+        headerStack.distribution = .equalSpacing
+        repeatDaysStack.axis = .vertical
+        repeatDaysStack.spacing = Constants.Padding.pd12
+        repeatDaysStack.addArrangedSubview(headerStack)
+        repeatDaysStack.addArrangedSubview(weekdayStack)
+    }
+    
+    @objc private func everydaySwitchChanged() {
+        if everydaySwitch.isOn {
+            selectedWeekdays = Set(Weekday.allCases)
+        } else {
+            selectedWeekdays.removeAll()
+        }
+
+        updateWeekdayButtons()
     }
 
     private func setupWeekdays() {
@@ -250,7 +328,7 @@ class FinalizeSchedulingViewController: UIViewController {
             let isSelected = selectedWeekdays.contains(day)
             button.backgroundColor =
                 isSelected
-                ? .systemBlue
+                ? .accent
                 : .secondarySystemBackground
             button.setTitleColor(
                 isSelected ? .white : .secondaryLabel,
@@ -303,6 +381,10 @@ class FinalizeSchedulingViewController: UIViewController {
         } else {
             selectedWeekdays.insert(day)
         }
+
+        everydaySwitch.isOn =
+            selectedWeekdays.count == Weekday.allCases.count
+
         updateWeekdayButtons()
     }
 

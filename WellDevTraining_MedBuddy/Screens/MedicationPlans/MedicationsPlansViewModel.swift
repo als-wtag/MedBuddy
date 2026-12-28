@@ -26,8 +26,13 @@ final class MedicationsPlansViewModel {
         loadMedicationPlans()
     }
     
-    func remove(at index: Int) {
+    func removePlan(at index: Int) {
         try? medicationPlansService.removeMedicationPlan(forId: plans[index].id)
+        loadMedicationPlans()
+    }
+    
+    func removePlan(forId id: UUID) {
+        try? medicationPlansService.removeMedicationPlan(forId: id)
         loadMedicationPlans()
     }
 }

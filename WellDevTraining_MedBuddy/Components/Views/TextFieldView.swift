@@ -24,7 +24,7 @@ class TextFieldView: UIView, UITextFieldDelegate {
     private func setupFieldLabel() {
         fieldLabel.translatesAutoresizingMaskIntoConstraints = false
         fieldLabel.text = "Plan Name"
-        fieldLabel.textColor = .black
+        fieldLabel.textColor = .medbuddyPrimaryLabel
         fieldLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft16)
         NSLayoutConstraint.activate([
             fieldLabel.topAnchor.constraint(equalTo: topAnchor),

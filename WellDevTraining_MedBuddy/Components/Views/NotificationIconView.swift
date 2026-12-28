@@ -17,7 +17,7 @@ class NotificationIconView: UIView {
 
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = UIColor.white.withAlphaComponent(Constants.Opacity.op20)
+        backgroundColor = UIColor.medbuddyNotificationButton
         layer.cornerRadius = Constants.Radius.rd24
         clipsToBounds = false
         NSLayoutConstraint.activate([
@@ -40,7 +40,7 @@ class NotificationIconView: UIView {
     private func setupIconImageView() {
         notificationIconImageView.translatesAutoresizingMaskIntoConstraints = false
         notificationIconImageView.image = UIImage(systemName: "bell")
-        notificationIconImageView.tintColor = .white
+        notificationIconImageView.tintColor = .medbuddyNotificationIcon
         notificationIconImageView.contentMode = .scaleAspectFit
         NSLayoutConstraint.activate([
             notificationIconImageView.centerXAnchor.constraint(equalTo: centerXAnchor),

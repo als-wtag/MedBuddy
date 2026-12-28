@@ -1,14 +1,20 @@
 import UIKit
 
 class MedicationPlansViewController: UIViewController {
-    private let viewModel = MedicationsPlansViewModel()
+    private let medicationPlansViewModel = MedicationsPlansViewModel()
     private let plansTable = UITableView()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        AppBackgroundView.setupBackground(for: self.view)
         setupView()
         addSubviews()
         setupPlansTable()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        medicationPlansViewModel.loadMedicationPlans()
     }
     
     private func setupView() {
@@ -41,7 +47,7 @@ class MedicationPlansViewController: UIViewController {
         var newPlanViewController = NewPlanViewController()
         
         if mode == .update, let index {
-            let selectedPlan = viewModel.plans[index]
+            let selectedPlan = medicationPlansViewModel.plans[index]
             newPlanViewController = NewPlanViewController(editingMode: .update, plan: selectedPlan)
         }
 
@@ -49,9 +55,9 @@ class MedicationPlansViewController: UIViewController {
             guard let self else { return }
             
             if mode == .update, let index {
-                self.viewModel.updatePlan(at: index, with: plan)
+                self.medicationPlansViewModel.updatePlan(at: index, with: plan)
             } else {
-                self.viewModel.insertPlan(plan: plan)
+                self.medicationPlansViewModel.insertPlan(plan: plan)
             }
 
             if plan.isActive {
@@ -66,6 +72,7 @@ class MedicationPlansViewController: UIViewController {
     }
     
     private func setupPlansTable() {
+        plansTable.backgroundColor = .clear
         plansTable.dataSource = self
         plansTable.delegate = self
         plansTable.rowHeight = Constants.Height.ht80
@@ -91,13 +98,13 @@ class MedicationPlansViewController: UIViewController {
     }
     
     private func updateActivePlan(mode: EditingMode, index: Int?) {
-        var targetIndex = viewModel.plans.count - 1
+        var targetIndex = medicationPlansViewModel.plans.count - 1
         if mode == .update, let index {
             targetIndex = index
         }
-        for i in 0..<viewModel.plans.count {
+        for i in 0..<medicationPlansViewModel.plans.count {
             if i != targetIndex {
-                viewModel.plans[i].isActive = false
+                medicationPlansViewModel.plans[i].isActive = false
             }
         }
     }
@@ -107,7 +114,7 @@ extension MedicationPlansViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int)
         -> Int
     {
-        return viewModel.plans.count
+        return medicationPlansViewModel.plans.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
@@ -123,11 +130,11 @@ extension MedicationPlansViewController: UITableViewDataSource {
             contents.topAnchor.constraint(equalTo: cell.contentView.topAnchor),
             contents.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor)
         ])
-        let medicinesCount = viewModel.plans[indexPath.row].reminders.count
+        let medicinesCount = medicationPlansViewModel.plans[indexPath.row].reminders.count
         contents.configure(
-            title: viewModel.plans[indexPath.row].title,
+            title: medicationPlansViewModel.plans[indexPath.row].title,
             subTitle: "\(medicinesCount) medicine\(medicinesCount != 1 ? "s" : "")",
-            isActive: viewModel.plans[indexPath.row].isActive,
+            isActive: medicationPlansViewModel.plans[indexPath.row].isActive,
             imageText: "capsuleJar"
         )
         cell.accessoryType = .disclosureIndicator
@@ -146,7 +153,7 @@ extension MedicationPlansViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] (action, view, completionHandler) in
-            self?.viewModel.remove(at: indexPath.row)
+            self?.medicationPlansViewModel.removePlan(at: indexPath.row)
             tableView.deleteRows(at: [indexPath], with: .automatic)
             completionHandler(true)
         }

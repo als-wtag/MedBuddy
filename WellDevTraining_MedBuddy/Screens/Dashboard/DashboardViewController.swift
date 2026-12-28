@@ -4,12 +4,11 @@ class DashboardViewController: UIViewController {
     private let greetingCard = DashboardGreetingView()
     private let upNextCard = UpNextCardView()
     private let upcomingMedicinesCard = UpcomingMedicinesView()
-    private let gradientBackgroundView = BlueWhiteGradientView()
     private let dashboardViewModel = DashboardViewModel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupBackgroundGradient()
+        AppBackgroundView.setupBackground(for: self.view)
         addSubviews()
         setupGreetingCard()
         setupUpNextCard()
@@ -168,25 +167,6 @@ class DashboardViewController: UIViewController {
             target: self,
             selector: #selector(didTapSeeAll)
         )
-    }
-
-    private func setupBackgroundGradient() {
-        gradientBackgroundView.translatesAutoresizingMaskIntoConstraints = false
-        view.insertSubview(gradientBackgroundView, at: 0)
-        NSLayoutConstraint.activate([
-            gradientBackgroundView.topAnchor.constraint(
-                equalTo: view.topAnchor
-            ),
-            gradientBackgroundView.bottomAnchor.constraint(
-                equalTo: view.bottomAnchor
-            ),
-            gradientBackgroundView.leadingAnchor.constraint(
-                equalTo: view.leadingAnchor
-            ),
-            gradientBackgroundView.trailingAnchor.constraint(
-                equalTo: view.trailingAnchor
-            ),
-        ])
     }
 
     @objc func didTapSeeAll() {

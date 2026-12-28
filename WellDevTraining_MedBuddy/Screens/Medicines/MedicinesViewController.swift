@@ -18,7 +18,7 @@ class MedicinesViewController: UIViewController {
     }
 
     private func setupView() {
-        view.backgroundColor = .systemBackground
+        AppBackgroundView.setupBackground(for: self.view)
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
         title = "Medicines"
@@ -43,9 +43,10 @@ class MedicinesViewController: UIViewController {
     }
 
     private func setupMedicinesSearchBar() {
+        medicinesSearchBar.backgroundColor = .clear
         medicinesSearchBar.delegate = self
         medicinesSearchBar.placeholder = "Search medicines..."
-        medicinesSearchBar.searchBarStyle = .prominent
+        medicinesSearchBar.searchBarStyle = .minimal
         medicinesSearchBar.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicinesSearchBar.topAnchor.constraint(
@@ -72,6 +73,7 @@ class MedicinesViewController: UIViewController {
         medicineTable.dataSource = self
         medicineTable.delegate = self
         medicineTable.rowHeight = Constants.Height.ht80
+        medicineTable.backgroundColor = .clear
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineTable.topAnchor.constraint(
@@ -91,6 +93,7 @@ class MedicinesViewController: UIViewController {
                 constant: -Constants.Padding.pd10
             ),
         ])
+        medicineTable.register(MedicineTableViewCell.self,forCellReuseIdentifier: MedicineTableViewCell.identifier)
         medicinesViewModel.onResultsReset = { @MainActor [weak self] in
             self?.medicineTable.reloadData()
         }
@@ -121,9 +124,9 @@ extension MedicinesViewController: UITableViewDataSource {
         guard indexPath.row < medicinesViewModel.medicines.count else {
             return UITableViewCell()
         }
-        
-        let cell = UITableViewCell()
-        let contents = MedicineRowView()
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: MedicineTableViewCell.identifier, for: indexPath) as? MedicineTableViewCell else {
+            return UITableViewCell()
+        }
         let brandName = medicinesViewModel.medicines[indexPath.row].brandName
         let genericName = medicinesViewModel.medicines[indexPath.row].genericName
         let strength = medicinesViewModel.medicines[indexPath.row].strength
@@ -132,15 +135,15 @@ extension MedicinesViewController: UITableViewDataSource {
             dosageType: dosageType
         )
         let compressedGeneric = medicinesViewModel.compressGenericName(genericName, maxLength: 20)
-        contents.configure(
+        cell.configure(
+            contentType: .medicineItem,
+            reminderItem: nil,
             brandName: brandName,
             genericName: compressedGeneric,
             strength: strength,
             scheduleInfo: nil,
             imageText: imageText
         )
-        cell.contentView.addSubview(contents)
-        cell.accessoryType = .disclosureIndicator
         return cell
     }
 }

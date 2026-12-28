@@ -30,7 +30,7 @@ class MedicineDetailView: UIView {
     
     private func setupMedicineDetailHeadingIcon() {
         medicineDetailHeadingIcon.image = UIImage(systemName: "info.circle.fill")
-        medicineDetailHeadingIcon.tintColor = .primary
+        medicineDetailHeadingIcon.tintColor = .accent
         medicineDetailHeadingIcon.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             medicineDetailHeadingIcon.topAnchor.constraint(equalTo: topAnchor),

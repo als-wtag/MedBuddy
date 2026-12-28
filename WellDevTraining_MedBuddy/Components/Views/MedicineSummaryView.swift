@@ -30,7 +30,7 @@ class MedicineSummaryView: UIView {
     
     private func setupMedicineIconWrapper() {
         medicineIconWrapper.translatesAutoresizingMaskIntoConstraints = false
-        medicineIconWrapper.backgroundColor = UIColor.primary.withAlphaComponent(Constants.Opacity.op20)
+        medicineIconWrapper.backgroundColor = UIColor.accent.withAlphaComponent(Constants.Opacity.op20)
         medicineIconWrapper.layer.cornerRadius = Constants.Radius.rd20
         NSLayoutConstraint.activate([
             medicineIconWrapper.leadingAnchor.constraint(equalTo: leadingAnchor),

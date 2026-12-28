@@ -5,21 +5,21 @@ class PrimaryTextField: UITextField {
     
     init() {
         super.init(frame: .zero)
-        setup()
+        setupView()
     }
 
     required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        setup()
+        fatalError()
     }
 
-    private func setup() {
+    private func setupView() {
+        self.textColor = .medbuddyPrimaryLabel
         self.borderStyle = .none
         self.layer.masksToBounds = false
-        self.backgroundColor = .systemBackground
+        self.backgroundColor = .medbuddySecondaryCardBackground
         self.layer.cornerRadius = Constants.Radius.rd8
         self.layer.borderWidth = Constants.StrokeWidth.st1
-        self.layer.borderColor = UIColor.systemGray4.cgColor
+        self.layer.borderColor = UIColor.medbuddyPrimaryCardBorder.cgColor
     }
 
     override func textRect(forBounds bounds: CGRect) -> CGRect {

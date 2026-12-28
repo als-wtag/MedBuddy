@@ -6,7 +6,7 @@ final class PillTabBarView: UIView {
     private var medicineDetailTabButtons: [UIButton] = []
     private var selectedIndex: Int = 0
     private let containerBgColor = UIColor.brightGray
-    private let activeTabBgColor = UIColor.primary
+    private let activeTabBgColor = UIColor.accent
     private let inactiveTextColor = UIColor.darkGray
     private let containerPadding: CGFloat = Constants.Padding.pd4
     private let innerCornerRadius: CGFloat = Constants.Radius.rd12
