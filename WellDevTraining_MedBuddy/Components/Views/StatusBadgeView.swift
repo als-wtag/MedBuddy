@@ -20,7 +20,7 @@ final class StatusBadgeView: UILabel {
             case .info:
                 return (UIColor.accent, .white)
             case .neutral:
-                return (.medbuddySecondaryBackground, .medbuddySecondaryLabel)
+                return (.medbuddySecondaryButtonBackground, .medbuddySecondaryLabel)
             }
         }
     }

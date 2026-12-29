@@ -1,4 +1,5 @@
 import UIKit
+import SwiftUI
 
 class MainTabBarController: UITabBarController {
 
@@ -11,7 +12,7 @@ class MainTabBarController: UITabBarController {
         let appearance = UITabBarAppearance()
         appearance.configureWithDefaultBackground()
         appearance.backgroundEffect = UIBlurEffect(style: .systemThinMaterial)
-        appearance.backgroundColor = UIColor.systemBackground.withAlphaComponent(Constants.Opacity.op20)
+        appearance.backgroundColor = .medbuddyTabBarBackground
         tabBar.standardAppearance = appearance
         tabBar.scrollEdgeAppearance = appearance
         tabBar.isTranslucent = true
@@ -20,7 +21,7 @@ class MainTabBarController: UITabBarController {
         let medicinesViewController = MedicinesViewController()
         let medicationPlansViewController = MedicationPlansViewController()
         let calendarViewController = CalendarViewController()
-        let profileViewController = ProfileViewController()
+        let profileViewController = UIHostingController(rootView: ProfileView())
         
         let dashboardNav = UINavigationController(rootViewController: dashboardViewController)
         dashboardNav.tabBarItem = UITabBarItem(
@@ -51,12 +52,12 @@ class MainTabBarController: UITabBarController {
         )
         
         let profileNav = UINavigationController(rootViewController: profileViewController)
-        profileNav.tabBarItem = UITabBarItem(
+        profileViewController.tabBarItem = UITabBarItem(
             title: "Profile",
             image: UIImage(systemName: "person"),
             selectedImage: UIImage(systemName: "person.fill")
         )
         
-        setViewControllers([dashboardNav, medicinesNav, medicationPlansNav, calendarNav, profileNav], animated: true)
+        setViewControllers([dashboardNav, medicinesNav, medicationPlansNav, calendarNav, profileViewController], animated: true)
     }
 }

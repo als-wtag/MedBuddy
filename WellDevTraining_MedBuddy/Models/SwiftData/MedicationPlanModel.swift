@@ -16,8 +16,8 @@ class MedicationPlan {
     )
     var reminders: [ReminderItem]
     
-    init(title: String, isActive: Bool, reminders: [ReminderItem], prescriptionImage: Data?) {
-        self.id = UUID()
+    init(id: UUID = UUID(), title: String, isActive: Bool, reminders: [ReminderItem], prescriptionImage: Data?) {
+        self.id = id
         self.title = title
         self.isActive = isActive
         self.reminders = reminders

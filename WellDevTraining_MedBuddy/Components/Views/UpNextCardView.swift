@@ -130,18 +130,18 @@ class UpNextCardView: UIView {
         emptyStateStack.translatesAutoresizingMaskIntoConstraints = false
         emptyStateIconWrapper.backgroundColor = UIColor.systemGreen
             .withAlphaComponent(0.12)
-        emptyStateIconWrapper.layer.cornerRadius = 28
+        emptyStateIconWrapper.layer.cornerRadius = Constants.Radius.rd28
         emptyStateIconWrapper.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            emptyStateIconWrapper.widthAnchor.constraint(equalToConstant: 56),
-            emptyStateIconWrapper.heightAnchor.constraint(equalToConstant: 56),
+            emptyStateIconWrapper.widthAnchor.constraint(equalToConstant: Constants.Height.ht56),
+            emptyStateIconWrapper.heightAnchor.constraint(equalToConstant: Constants.Height.ht56),
         ])
         emptyStateIcon.image = UIImage(systemName: "checkmark")
         emptyStateIcon.tintColor = .systemGreen
         emptyStateIcon.contentMode = .scaleAspectFit
         emptyStateIcon.preferredSymbolConfiguration =
             UIImage.SymbolConfiguration(
-                pointSize: 24,
+                pointSize: Constants.ImageSize.im24,
                 weight: .bold
             )
         emptyStateIcon.translatesAutoresizingMaskIntoConstraints = false
@@ -158,13 +158,13 @@ class UpNextCardView: UIView {
         emptyStateTitle.font = UIFont.PlusJakartaSansMedium(
             size: Constants.FontSize.ft18
         )
-        emptyStateTitle.textColor = .label
+        emptyStateTitle.textColor = .medbuddyPrimaryLabel
         emptyStateTitle.textAlignment = .center
         emptyStateSubtitle.text = "You're all caught up! Enjoy your day."
         emptyStateSubtitle.font = UIFont.PlusJakartaSansRegular(
-            size: Constants.FontSize.ft14
+            size: Constants.FontSize.ft15
         )
-        emptyStateSubtitle.textColor = .secondaryLabel
+        emptyStateSubtitle.textColor = .medbuddySecondaryLabel
         emptyStateSubtitle.textAlignment = .center
         emptyStateSubtitle.numberOfLines = 0
         emptyStateStack.addArrangedSubview(emptyStateIconWrapper)

@@ -23,9 +23,10 @@ class FinalizeSchedulingViewController: UIViewController {
     private let weekdayStack = UIStackView()
     private var weekdayButtons: [UIButton] = []
     private let saveButton = FilledButton()
-    var onReminderSaved: ((ReminderItem) -> Void)?
     private var viewMode: ScheduleMedicineMode
     private var reminderItem: ReminderItem?
+    
+    var onReminderSaved: ((ReminderItem) -> Void)?
     
     init(medicineInfo: MedicineSummary, viewMode: ScheduleMedicineMode = .new, reminderItem: ReminderItem? = nil) {
         self.medicineInfo = medicineInfo
@@ -407,6 +408,7 @@ class FinalizeSchedulingViewController: UIViewController {
         )
 
         let reminderItem = ReminderItem(
+            id: self.reminderItem?.id ?? UUID(),
             medicine: medicineInfo,
             dosage: medicineDosageField.textField.text?.trimmingCharacters(
                 in: .whitespacesAndNewlines

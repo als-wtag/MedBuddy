@@ -59,6 +59,7 @@ struct Constants {
         static let ht48 = 48.0
         static let ht52 = 52.0
         static let ht54 = 54.0
+        static let ht56 = 56.0
         static let ht60 = 60.0
         static let ht64 = 64.0
         static let ht70 = 70.0
@@ -77,6 +78,7 @@ struct Constants {
         static let rd22 = 22.0
         static let rd24 = 24.0
         static let rd25 = 25.0
+        static let rd28 = 28.0
     }
     
     struct ImageSize {
@@ -84,6 +86,7 @@ struct Constants {
         static let im16 = 16.0
         static let im20 = 20.0
         static let im22 = 22.0
+        static let im24 = 24.0
     }
     
     struct StrokeWidth {

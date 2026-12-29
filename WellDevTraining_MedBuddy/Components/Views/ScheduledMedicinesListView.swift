@@ -1,7 +1,8 @@
 import UIKit
 
 class ScheduledMedicinesListView: UIView {
-    var reminderItems: [ReminderItem] = []
+    let newPlanViewModel: CreateOrUpdatePlanViewModel
+    var planCreationMode: PlanCreationMode = .create
     
     let headingWraper = UIView()
     private let headingLabel = UILabel()
@@ -18,7 +19,15 @@ class ScheduledMedicinesListView: UIView {
     var onTapAddMedicine: (() -> Void)?
     var onTapEditMedicine: ((ReminderItem) -> Void)?
 
-    init() {
+    init(planCreationMode: PlanCreationMode = .create) {
+        self.planCreationMode = planCreationMode
+        
+        switch planCreationMode {
+        case .create:
+            self.newPlanViewModel = CreateOrUpdatePlanViewModel()
+        case .update(let medicationPlan):
+            self.newPlanViewModel = CreateOrUpdatePlanViewModel(creationMode: .update(medicationPlan))
+        }
         super.init(frame: .zero)
         setupView()
     }
@@ -184,8 +193,9 @@ class ScheduledMedicinesListView: UIView {
     }
     
     func updateHeading() {
-        headingLabel.text = "Medicines\(reminderItems.count == 0 ? "" : " (\(reminderItems.count))")"
-        seeAllButton.isHidden = reminderItems.count == 0
+        let remindersCount = newPlanViewModel.reminderItems.count
+        headingLabel.text = "Medicines\(remindersCount == 0 ? "" : " (\(remindersCount))")"
+        seeAllButton.isHidden = remindersCount == 0
     }
 }
 
@@ -195,7 +205,7 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-        return reminderItems.count
+        return newPlanViewModel.reminderItems.count
     }
 
     func tableView(
@@ -208,11 +218,11 @@ extension ScheduledMedicinesListView: UITableViewDataSource {
         }
         cell.configure(
             contentType: .reminderItem,
-            reminderItem: reminderItems[indexPath.row],
-            brandName: reminderItems[indexPath.row].medicine.brandName,
-            genericName: reminderItems[indexPath.row].medicine.genericName,
-            strength: reminderItems[indexPath.row].medicine.strength,
-            scheduleInfo: ""
+            reminderItem: newPlanViewModel.reminderItems[indexPath.row],
+            brandName: newPlanViewModel.reminderItems[indexPath.row].medicine.brandName,
+            genericName: newPlanViewModel.reminderItems[indexPath.row].medicine.genericName,
+            strength: newPlanViewModel.reminderItems[indexPath.row].medicine.strength,
+            scheduleInfo: nil
         )
         return cell
     }
@@ -224,14 +234,14 @@ extension ScheduledMedicinesListView: UITableViewDelegate {
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        let reminderItem = reminderItems[indexPath.row]
+        let reminderItem = newPlanViewModel.reminderItems[indexPath.row]
         onTapEditMedicine?(reminderItem)
         tableView.deselectRow(at: indexPath, animated: true)
     }
     
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] (action, view, completionHandler) in
-            self?.reminderItems.remove(at: indexPath.row)
+            self?.newPlanViewModel.removeReminderItem(at: indexPath.row)
             tableView.deleteRows(at: [indexPath], with: .automatic)
             
             Task {@MainActor [weak self] in

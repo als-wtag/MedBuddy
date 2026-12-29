@@ -95,6 +95,7 @@ class MedicationPlansViewController: UIViewController {
                 constant: -Constants.Padding.pd10
             ),
         ])
+        plansTable.register(PlanTableViewCell.self, forCellReuseIdentifier: PlanTableViewCell.identifier)
     }
     
     private func updateActivePlan(mode: EditingMode, index: Int?) {
@@ -120,24 +121,16 @@ extension MedicationPlansViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath)
         -> UITableViewCell
     {
-        let cell = UITableViewCell()
-        let contents = PlanRowView()
-        
-        cell.contentView.addSubview(contents)
-        NSLayoutConstraint.activate([
-            contents.leadingAnchor.constraint(equalTo: cell.contentView.leadingAnchor),
-            contents.trailingAnchor.constraint(equalTo: cell.contentView.trailingAnchor),
-            contents.topAnchor.constraint(equalTo: cell.contentView.topAnchor),
-            contents.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor)
-        ])
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: PlanTableViewCell.identifier) as? PlanTableViewCell else {
+            return UITableViewCell()
+        }
         let medicinesCount = medicationPlansViewModel.plans[indexPath.row].reminders.count
-        contents.configure(
+        cell.configure(
             title: medicationPlansViewModel.plans[indexPath.row].title,
-            subTitle: "\(medicinesCount) medicine\(medicinesCount != 1 ? "s" : "")",
+            medicinesCount: medicationPlansViewModel.plans[indexPath.row].reminders.count,
             isActive: medicationPlansViewModel.plans[indexPath.row].isActive,
             imageText: "capsuleJar"
         )
-        cell.accessoryType = .disclosureIndicator
         return cell
     }
 }

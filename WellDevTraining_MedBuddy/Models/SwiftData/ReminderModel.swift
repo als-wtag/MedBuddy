@@ -35,8 +35,8 @@ class ReminderItem {
     )
     var logs: [MedicationLog] = []
     
-    init(medicine: MedicineSummary, dosage: String, schedule: MedicationSchedule, isReminderEnabled: Bool) {
-        self.id = UUID()
+    init(id: UUID = UUID(), medicine: MedicineSummary, dosage: String, schedule: MedicationSchedule, isReminderEnabled: Bool) {
+        self.id = id
         self.medicine = medicine
         self.dosage = dosage
         self.schedule = schedule

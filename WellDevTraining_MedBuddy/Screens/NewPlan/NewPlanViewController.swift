@@ -13,7 +13,7 @@ class NewPlanViewController: UIViewController {
     private let planStatusWrapper = UIStackView()
     private let planStatusLabel = UILabel()
     private let planStatusSwitch = UISwitch()
-    private let medicationPlanMedicinesSection = ScheduledMedicinesListView()
+    private let medicationPlanMedicinesSection: ScheduledMedicinesListView
     private let saveMedicationPlanButton = FilledButton()
     private var addPrescriptionToPlanButton = DashedButton()
     private let medicationPlanPrescriptionSection = PrescriptionView()
@@ -26,6 +26,12 @@ class NewPlanViewController: UIViewController {
     init(editingMode: EditingMode = .new, plan: MedicationPlan? = nil) {
         self.editingMode = editingMode
         self.plan = plan
+        if editingMode == .update, let plan {
+            medicationPlanMedicinesSection = ScheduledMedicinesListView(planCreationMode: .update(plan))
+        } else {
+            medicationPlanMedicinesSection = ScheduledMedicinesListView()
+        }
+
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -130,6 +136,7 @@ class NewPlanViewController: UIViewController {
     }
     
     private func setupMedicationPlanMedicinesSection() {
+        
         medicationPlanMedicinesSection.backgroundColor = .medbuddySecondaryCardBackground
         medicationPlanMedicinesSection.layer.cornerRadius = Constants.Radius.rd12
         medicationPlanMedicinesSection.layer.borderWidth = Constants.StrokeWidth.st1
@@ -151,16 +158,21 @@ class NewPlanViewController: UIViewController {
         medicationPlanMedicinesSection.onTapAddMedicine = {
             let addMedicineViewController = AddMedicineViewController()
             addMedicineViewController.onReminderItemSaved = { [weak self] reminderItem in
-                self?.medicationPlanMedicinesSection.reminderItems.append(reminderItem)
+                self?.medicationPlanMedicinesSection.newPlanViewModel.addReminderItem(reminderItem)
                 self?.medicationPlanMedicinesSection.reloadMedicines(nil)
                 self?.medicationPlanMedicinesSection.updateHeading()
             }
             self.present(UINavigationController(rootViewController: addMedicineViewController), animated: true)
         }
         
-        medicationPlanMedicinesSection.onTapEditMedicine = { reminderItem in
+        medicationPlanMedicinesSection.onTapEditMedicine = { [weak self] reminderItem in
             let finalizeSchedulingViewController = FinalizeSchedulingViewController(medicineInfo: reminderItem.medicine, viewMode: .edit, reminderItem: reminderItem)
-            self.present(UINavigationController(rootViewController: finalizeSchedulingViewController), animated: true)
+            finalizeSchedulingViewController.onReminderSaved = { [weak self] reminderItem in
+                self?.medicationPlanMedicinesSection.newPlanViewModel.updateReminderItem(reminderItem)
+                self?.medicationPlanMedicinesSection.reloadMedicines(nil)
+                self?.dismiss(animated: true)
+            }
+            self?.present(UINavigationController(rootViewController: finalizeSchedulingViewController), animated: true)
         }
         
         medicationPlanMedicinesSection.reloadMedicines(nil)
@@ -212,9 +224,10 @@ class NewPlanViewController: UIViewController {
     
     @objc func didTapSaveButton() {
         let plan = MedicationPlan(
+            id: self.plan?.id ?? UUID(),
             title: medicationPlanNameField.textField.text ?? "",
             isActive: planStatusSwitch.isOn,
-            reminders: medicationPlanMedicinesSection.reminderItems,
+            reminders: medicationPlanMedicinesSection.newPlanViewModel.reminderItems,
             prescriptionImage: medicationPlanPrescriptionSection.selectedImage?.jpegData(compressionQuality: 0.8)
         )
         onPlanSave?(plan)
@@ -226,7 +239,7 @@ class NewPlanViewController: UIViewController {
         }
         medicationPlanNameField.textField.text = plan.title
         planStatusSwitch.isOn = plan.isActive
-        medicationPlanMedicinesSection.reminderItems = plan.reminders
+        medicationPlanMedicinesSection.newPlanViewModel.reminderItems = plan.reminders
         if let data = plan.prescriptionImage {
             medicationPlanPrescriptionSection.displayImage(UIImage(data: data))
         }

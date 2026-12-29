@@ -140,7 +140,7 @@ class AddMedicineViewController: UIViewController {
     private func setupManualEntryActionPanel() {
         let separatorLine = UIStackView()
         manualEntryActionPanel.translatesAutoresizingMaskIntoConstraints = false
-        manualEntryActionPanel.backgroundColor = .secondarySystemBackground
+        manualEntryActionPanel.backgroundColor = .medbuddySecondaryButtonBackground
         NSLayoutConstraint.activate([
             manualEntryActionPanel.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             manualEntryActionPanel.trailingAnchor.constraint(equalTo: view.trailingAnchor),

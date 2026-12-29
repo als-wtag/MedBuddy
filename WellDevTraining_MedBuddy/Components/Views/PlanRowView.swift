@@ -58,7 +58,7 @@ class PlanRowView: UIView {
 
     private func setupPlanLabel() {
         planLabel.text = "Metformin"
-        planLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
+        planLabel.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft16)
         planLabel.numberOfLines = Constants.NumberOfLines.ln1
         planLabel.lineBreakMode = .byTruncatingTail
         planLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -68,8 +68,8 @@ class PlanRowView: UIView {
         planSubLabel.text = "1 tablet - 9:00 AM"
         planSubLabel.numberOfLines = Constants.NumberOfLines.ln1
         planSubLabel.lineBreakMode = .byTruncatingTail
-        planSubLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
-        planSubLabel.textColor = .darkGray
+        planSubLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
+        planSubLabel.textColor = .medbuddySecondaryLabel
         planSubLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     

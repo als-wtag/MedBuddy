@@ -16,7 +16,7 @@ class DashedButton: UIButton {
     func setupView() {
         setupBorder()
         config.title = "Add Medicine"
-        config.baseForegroundColor = .systemBlue
+        config.baseForegroundColor = .medbuddyPrimaryLabel
         let symbolConfig = UIImage.SymbolConfiguration(
             pointSize: Constants.ImageSize.im16,
             weight: .regular
@@ -38,7 +38,7 @@ class DashedButton: UIButton {
             outgoing.font = UIFont.PlusJakartaSansRegular(size: Constants.ImageSize.im16)
             return outgoing
         }
-        self.dashColor = .systemBlue
+        self.dashColor = .medbuddyPrimaryLabel
         self.dashPattern = [Constants.Length.lt4, Constants.Length.lt2].map{ NSNumber(value: $0) }
         self.cornerRadius = Constants.Radius.rd12
         self.configuration = config
