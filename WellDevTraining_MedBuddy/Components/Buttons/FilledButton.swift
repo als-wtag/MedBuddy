@@ -1,5 +1,10 @@
 import UIKit
 
+enum ButtonStyle {
+    case primary
+    case secondary
+}
+
 final class FilledButton: UIButton {
     let style: ButtonStyle
     init(style: ButtonStyle, title: String, systemImageName: String? = nil) {

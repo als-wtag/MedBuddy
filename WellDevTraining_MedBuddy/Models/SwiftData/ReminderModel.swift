@@ -1,6 +1,11 @@
 import Foundation
 import SwiftData
 
+enum Weekday: String, Codable, CaseIterable {
+    case sunday, monday, tuesday, wednesday
+    case thursday, friday, saturday
+}
+
 @Model
 class MedicationSchedule {
     var startDate: Date
