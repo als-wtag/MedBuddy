@@ -3,20 +3,20 @@ import Foundation
 class IconsProvider {
     static func getMedicineIconImageText(dosageType: String) -> String {
         if dosageType == "Capsule" {
-            return "capsuleJar"
+            return Constants.Images.capsuleJar
         }
         if dosageType == "Injection" {
-            return "injection"
+            return Constants.Images.injection
         }
         if dosageType == "Suspension" || dosageType == "Oral Solution" {
-            return "syrup"
+            return Constants.Images.syrup
         }
         if dosageType.lowercased().contains("drop") {
-            return "drop"
+            return Constants.Images.drop
         }
         if dosageType.lowercased().contains("inhal") {
-            return "inhaler"
+            return Constants.Images.inhaler
         }
-        return "tablet"
+        return Constants.Images.tablet
     }
 }

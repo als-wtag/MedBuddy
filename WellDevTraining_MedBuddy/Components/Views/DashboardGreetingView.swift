@@ -23,7 +23,9 @@ class DashboardGreetingView: UIView {
     }
     
     private func setupGreetingText() {
-        greetingText.text = "Hello,\nSarowar!"
+        let helloStr = String(localized: "Hello")
+        let nameStr = String(localized: "Minhaj")
+        greetingText.text = "\(helloStr),\n\(nameStr)!"
         greetingText.numberOfLines = Constants.NumberOfLines.ln2
         greetingText.textColor = .label
         greetingText.font = UIFont.systemFont(ofSize: Constants.FontSize.ft25, weight: .bold)

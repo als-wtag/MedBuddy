@@ -1,7 +1,7 @@
 import UIKit
 
 class LoadingSpinnerAlert {
-    static func loadingAlert(message: String = "Please wait...") -> UIAlertController {
+    static func loadingAlert(message: String = "\(String(localized: "Please wait"))...") -> UIAlertController {
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
         let spinner = UIActivityIndicatorView(style: .medium)
         spinner.translatesAutoresizingMaskIntoConstraints = false

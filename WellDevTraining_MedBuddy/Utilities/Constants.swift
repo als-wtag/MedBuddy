@@ -56,5 +56,13 @@ struct Constants {
         static let ln1 = 1
         static let ln2 = 2
     }
-
+    
+    struct Images {
+        static let tablet = "tablet"
+        static let capsuleJar = "capsuleJar"
+        static let injection = "injection"
+        static let syrup = "syrup"
+        static let drop = "drop"
+        static let inhaler = "inhaler"
+    }
 }
