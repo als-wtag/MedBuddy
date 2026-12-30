@@ -3,13 +3,23 @@ import SwiftData
 
 @Model
 class MedicationPlan {
-    var isActive: Bool
-    var reminders: [ReminderItem]
-    var prescriptionImagePath: String?
+    @Attribute(.unique) var id: UUID
     
-    init(isActive: Bool, reminders: [ReminderItem], prescriptionImagePath: String?) {
+    var title: String
+    var isActive: Bool
+    var prescriptionImage: Data?
+    
+    @Relationship(
+        deleteRule: .cascade,
+        inverse: \ReminderItem.plan
+    )
+    var reminders: [ReminderItem]
+    
+    init(id: UUID = UUID(), title: String, isActive: Bool, reminders: [ReminderItem], prescriptionImage: Data?) {
+        self.id = id
+        self.title = title
         self.isActive = isActive
         self.reminders = reminders
-        self.prescriptionImagePath = prescriptionImagePath
+        self.prescriptionImage = prescriptionImage
     }
 }
