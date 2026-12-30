@@ -40,7 +40,7 @@ final class StatusBadgeView: UILabel {
     }
 
     private func setupView() {
-        font = UIFont.systemFont(ofSize: Constants.FontSize.ft12, weight: .bold)
+        font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft12)
         adjustsFontForContentSizeCategory = true
         textAlignment = .center
         clipsToBounds = true
