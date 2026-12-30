@@ -2,33 +2,131 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Hello" : {
-      "extractionState" : "manual",
       "localizations" : {
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "হ্যালো"
+            "value" : "শুভেচ্ছা"
           }
         }
       }
     },
-    "Minhaj" : {
-      "extractionState" : "manual",
+    "Later Today" : {
       "localizations" : {
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "মিনহাজ"
+            "value" : "আজ"
           }
         }
       }
     },
-    "Please wait" : {
+    "medications today" : {
       "localizations" : {
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "অনুগ্রহ করে অপেক্ষা করুন"
+            "value" : "টি ঔষধ রয়েছে"
+          }
+        }
+      }
+    },
+    "No medications today" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আজ কোনো ঔষধ নেই"
+          }
+        }
+      }
+    },
+    "Past" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পূর্ববর্তী "
+          }
+        }
+      }
+    },
+    "See All" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব দেখুন"
+          }
+        }
+      }
+    },
+    "Skip Once" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বাদ দিন"
+          }
+        }
+      }
+    },
+    "Take Now" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এখন নিন"
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আগামীকাল"
+          }
+        }
+      }
+    },
+    "Up Next" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পরবর্তী"
+          }
+        }
+      }
+    },
+    "Upcoming Medicines" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আসন্ন ওষুধগুলো"
+          }
+        }
+      }
+    },
+    "You have" : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আজ আপনার"
+          }
+        }
+      }
+    },
+    "You're all caught up! Enjoy your day." : {
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার দিনটি উপভোগ করুন"
           }
         }
       }
