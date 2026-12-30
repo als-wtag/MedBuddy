@@ -124,7 +124,6 @@ extension MedicationPlansViewController: UITableViewDataSource {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: PlanTableViewCell.identifier) as? PlanTableViewCell else {
             return UITableViewCell()
         }
-        let medicinesCount = medicationPlansViewModel.plans[indexPath.row].reminders.count
         cell.configure(
             title: medicationPlansViewModel.plans[indexPath.row].title,
             medicinesCount: medicationPlansViewModel.plans[indexPath.row].reminders.count,

@@ -16,93 +16,13 @@ struct ProfileView: View {
     @State private var showShareSheet = false
     @State private var showModal = false
     
+    
+    
     var body: some View {
         NavigationStack {
             VStack {
-                HStack(spacing: 20) {
-                    ZStack {
-                        Circle()
-                            .frame(width: 72, height: 72)
-                            .foregroundStyle(Color.profileAvatar)
-                        Text("SM")
-                            .font(Font.system(size: 28, weight: .bold))
-                            .foregroundStyle(Color.white)
-                    }
-                    VStack(alignment: .leading) {
-                        Text("Sarowar Alam Minhaj")
-                            .font(Font.system(size: 22, weight: .semibold))
-                        Text("sarowar.alam@gmail.com")
-                    }
-
-                }
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
-                VStack {
-                    HStack {
-                        Text(
-                            "My Medication Plans (\(medicationsPlansViewModel.plans.count))"
-                        )
-                        .font(.headline)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        
-                        Button {
-                            // Action here
-                        } label: {
-                            HStack(spacing: 4) {
-                                Text("See All")
-                                Image(systemName: "arrow.up.right")
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                 
-                    if medicationsPlansViewModel.plans.count == 0 {
-                        EmptyPlanView()
-                    } else {
-                        MedicationPlansListView(
-                            medicationsPlansViewModel: medicationsPlansViewModel,
-                            selectedIDs: $selectedIDs,
-                            editMode: $editMode,
-                            tableHeight: tableHeight
-                        )
-                    }
-                    
-                    HStack {
-                        Button {
-                            print("Tapped")
-                        } label: {
-                            Label(
-                                "Import Plans",
-                                systemImage: "square.and.arrow.down"
-                            )
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: Constants.Height.ht26)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.accentColor)
-                        .padding(medicationsPlansViewModel.plans.count == 0 ? .horizontal : .leading)
-
-                        if medicationsPlansViewModel.plans.count > 0 {
-                            ExportButton(
-                                selectedIDs: $selectedIDs,
-                                editMode: $editMode,
-                                showShareSheet: $showShareSheet
-                            )
-                        }
-  
-                    }
-                }
-                .padding(.vertical)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.gray, lineWidth: 0.5)
-                )
-                .padding(.horizontal)
-                .onAppear {
-                    medicationsPlansViewModel.loadMedicationPlans()
-                }
+                profileSectionView
+                something
                 Spacer()
             }
             .navigationTitle("Profile")
@@ -121,6 +41,100 @@ struct ProfileView: View {
 
         }
     }
+    
+    private var profileSectionView: some View {
+        HStack(spacing: 20) {
+            ZStack {
+                Circle()
+                    .frame(width: 72, height: 72)
+                    .foregroundStyle(Color.profileAvatar)
+                Text("SM")
+                    .font(Font.system(size: 28, weight: .bold))
+                    .foregroundStyle(Color.white)
+            }
+            VStack(alignment: .leading) {
+                Text("Sarowar Alam Minhaj")
+                    .font(Font.system(size: 22, weight: .semibold))
+                Text("sarowar.alam@gmail.com")
+            }
+            
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    
+    
+    
+    private var something: some View {
+        VStack {
+            HStack {
+                Text(
+                    "My Medication Plans (\(medicationsPlansViewModel.plans.count))"
+                )
+                .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+                Button {
+                    // Action here
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("See All")
+                        Image(systemName: "arrow.up.right")
+                    }
+                }
+            }
+            .padding(.horizontal)
+         
+            if medicationsPlansViewModel.plans.count == 0 {
+                EmptyPlanView()
+            } else {
+                MedicationPlansListView(
+                    medicationsPlansViewModel: medicationsPlansViewModel,
+                    selectedIDs: $selectedIDs,
+                    editMode: $editMode,
+                    tableHeight: tableHeight
+                )
+            }
+            
+            HStack {
+                Button {
+                    print("Tapped")
+                } label: {
+                    Label(
+                        "Import Plans",
+                        systemImage: "square.and.arrow.down"
+                    )
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 20)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.accentColor)
+                .padding(medicationsPlansViewModel.plans.count == 0 ? .horizontal : .leading)
+
+                if medicationsPlansViewModel.plans.count > 0 {
+                    ExportButton(
+                        selectedIDs: $selectedIDs,
+                        editMode: $editMode,
+                        showShareSheet: $showShareSheet
+                    )
+                }
+
+            }
+        }
+        .padding(.vertical)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.gray, lineWidth: 0.5)
+        )
+        .padding(.horizontal)
+        .onAppear {
+            medicationsPlansViewModel.loadMedicationPlans()
+        }
+    }
+    
+    
 
     func delete(_ item: MedicationPlan) {
         //        people.removeAll { $0.id == item.id }
@@ -238,7 +252,9 @@ struct ExportButton: View {
             withAnimation {
                 editMode =
                 editMode.isEditing ? .inactive : .active
-                showShareSheet = true
+                if editMode == .inactive && selectedIDs.count > 0 {
+                    showShareSheet = true
+                }
             }
         } label: {
             Label(
@@ -263,3 +279,5 @@ struct ExportButton: View {
         }
     }
 }
+
+

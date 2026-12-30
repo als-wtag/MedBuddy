@@ -34,8 +34,6 @@ final class FilledButton: UIButton {
             config.baseBackgroundColor = .accent
             config.baseForegroundColor = .white
         case .secondary:
-//            config.background.strokeColor = .accent
-//            config.background.strokeWidth = Constants.StrokeWidth.st1
             config.baseBackgroundColor = .medbuddySecondaryButtonBackground
             config.baseForegroundColor = .label
         }
