@@ -1,0 +1,71 @@
+import UIKit
+
+final class StatusBadgeView: UILabel {
+
+    enum Style {
+        case success
+        case warning
+        case danger
+        case info
+        case neutral
+
+        var colors: (background: UIColor, text: UIColor) {
+            switch self {
+            case .success:
+                return (UIColor.systemGreen, .white)
+            case .warning:
+                return (UIColor.systemOrange, .white)
+            case .danger:
+                return (UIColor.systemRed, .white)
+            case .info:
+                return (.primary, .white)
+            case .neutral:
+                return (.systemGray5, .darkGray)
+            }
+        }
+    }
+
+    var contentInsets = UIEdgeInsets(top: Constants.Padding.pd3, left: Constants.Padding.pd8, bottom: Constants.Padding.pd3, right: Constants.Padding.pd8) {
+        didSet { invalidateIntrinsicContentSize() }
+    }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupView()
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        setupView()
+    }
+
+    private func setupView() {
+        font = UIFont.systemFont(ofSize: Constants.FontSize.ft12, weight: .bold)
+        adjustsFontForContentSizeCategory = true
+        textAlignment = .center
+        clipsToBounds = true
+        setContentHuggingPriority(.required, for: .horizontal)
+        setContentCompressionResistancePriority(.required, for: .horizontal)
+    }
+
+    func configure(text: String, style: Style) {
+        self.text = text
+        let palette = style.colors
+        backgroundColor = palette.background
+        textColor = palette.text
+    }
+
+    override var intrinsicContentSize: CGSize {
+        let size = super.intrinsicContentSize
+
+        return CGSize(
+            width: ceil(size.width) + contentInsets.left + contentInsets.right,
+            height: ceil(size.height) + contentInsets.top + contentInsets.bottom
+        )
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        layer.cornerRadius = bounds.height / 2
+    }
+}
