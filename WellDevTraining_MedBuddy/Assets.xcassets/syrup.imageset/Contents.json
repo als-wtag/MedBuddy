@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "syrup_1.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
