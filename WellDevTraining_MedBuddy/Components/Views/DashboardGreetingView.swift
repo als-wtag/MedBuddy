@@ -34,14 +34,10 @@ class DashboardGreetingView: UIView {
         addSubview(dashboardProfileIcon)
     }
     
-    private func setupGreetingText() {
-        let helloStr = String(localized: "Hello")
-        let nameStr = String(localized: "Minhaj")
-        greetingText.text = "\(helloStr),\n\(nameStr)!"
-        greetingText.numberOfLines = Constants.NumberOfLines.ln2
-        greetingText.textColor = .label
-        greetingText.font = UIFont.systemFont(ofSize: Constants.FontSize.ft25, weight: .bold)
-        greetingText.translatesAutoresizingMaskIntoConstraints = false
+    private func setupDashboardGreetingText() {
+        dashboardGreetingText.textColor = UIColor.label
+        dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
+        dashboardGreetingText.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             dashboardGreetingText.topAnchor.constraint(equalTo: topAnchor),
             dashboardGreetingText.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.Padding.pd12)
@@ -49,8 +45,7 @@ class DashboardGreetingView: UIView {
     }
     
     private func setupDashboardStatusMessage() {
-        dashboardStatusMessage.text = "You have 2 medications today"
-        dashboardStatusMessage.textColor = UIColor.white
+        dashboardStatusMessage.textColor = UIColor.label
         dashboardStatusMessage.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft15)
         dashboardStatusMessage.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
@@ -74,11 +69,12 @@ class DashboardGreetingView: UIView {
         ])
     }
     
-    func configure(text: String, fontSize: Double = Constants.FontSize.ft25, notificationCount: Int = 30, profileTapAction: UITapGestureRecognizer) {
-        dashboardGreetingText.text = text
-        dashboardGreetingText.textColor = UIColor.white
-        dashboardGreetingText.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft25)
+    func configure(userProfile: UserProfile?, todaysMedicationRemaining: Int, notificationCount: Int, profileTapAction: UITapGestureRecognizer, ) {
+        if let userProfile {
+            dashboardGreetingText.text = "\(String(localized: "Hello")), \(userProfile.firstName)"
+            dashboardStatusMessage.text = "\(String(localized: "You have")) \(todaysMedicationRemaining) \(String(localized: "medications today"))"
+        }
         dashboardNotificationIcon.setNotificationCount(notificationCount)
-        dashboardProfileIcon.addGestureRecognizer(profileTapAction)
+        dashboardProfileIcon.configure(userProfile: userProfile, tapAction: profileTapAction)
     }
 }

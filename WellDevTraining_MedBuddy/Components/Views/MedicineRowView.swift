@@ -1,14 +1,26 @@
 import UIKit
 
+enum ContentType {
+    case medicineItem
+    case reminderItem
+    case medicationLogItem
+}
+
 class MedicineRowView: UIView {
     private let medicineIcon = UIImageView()
     private let medicineInfoWrapper = UIStackView()
     private let medicineStrengthLabel = UILabel()
     private let medicineBrandNameWrapper = UIStackView()
-    private let medicineLabel = UILabel()
-    private let medicineSubLabel = UILabel()
-
-    init() {
+    private let medicineBrandNameLabel = UILabel()
+    private let medicineGenericNameLabel = UILabel()
+    private let medicineScheduleLabel = UILabel()
+    private let activityStatusBadge = StatusBadgeView()
+    private let contentType: ContentType
+    private let reminderItem: ReminderItem?
+    
+    init(contentType: ContentType = .medicineItem, reminderItem: ReminderItem? = nil) {
+        self.contentType = contentType
+        self.reminderItem = reminderItem
         super.init(frame: .zero)
         setupView()
         addSubviews()
@@ -16,6 +28,7 @@ class MedicineRowView: UIView {
         setupMedicineLabel()
         setupStrengthLabel()
         setupBrandNameWrapper()
+        setupMedicineGenericNameLabel()
         setupMedicineSubLabel()
         setupMedicineTextWraper()
     }
@@ -51,25 +64,29 @@ class MedicineRowView: UIView {
     }
     
     private func setupStrengthLabel() {
-        medicineStrengthLabel.text = "500 mg"
         medicineStrengthLabel.textAlignment = .left
         medicineStrengthLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft12)
         medicineStrengthLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
     }
 
     private func setupMedicineLabel() {
-        medicineLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
-        medicineLabel.text = "Metformin"
-        medicineLabel.font = UIFont.PlusJakartaSansRegular(size: Constants.FontSize.ft16)
-        medicineLabel.translatesAutoresizingMaskIntoConstraints = false
+        medicineBrandNameLabel.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+        medicineBrandNameLabel.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft16)
+        medicineBrandNameLabel.textColor = .label
+        medicineBrandNameLabel.translatesAutoresizingMaskIntoConstraints = false
+    }
+
+    private func setupMedicineGenericNameLabel() {
+        medicineGenericNameLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
+        medicineGenericNameLabel.textColor = .label
+        medicineGenericNameLabel.translatesAutoresizingMaskIntoConstraints = false
     }
 
     private func setupMedicineSubLabel() {
-        medicineSubLabel.text = "1 tablet - 9:00 AM"
-        medicineSubLabel.numberOfLines = Constants.NumberOfLines.ln1
-        medicineSubLabel.font = UIFont.InterTightRegular(size: Constants.FontSize.ft14)
-        medicineSubLabel.textColor = .darkGray
-        medicineSubLabel.translatesAutoresizingMaskIntoConstraints = false
+        medicineScheduleLabel.numberOfLines = Constants.NumberOfLines.ln1
+        medicineScheduleLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft14)
+        medicineScheduleLabel.textColor = .secondaryLabel
+        medicineScheduleLabel.translatesAutoresizingMaskIntoConstraints = false
     }
     
     private func setupBrandNameWrapper() {
@@ -78,18 +95,56 @@ class MedicineRowView: UIView {
         medicineBrandNameWrapper.distribution = .fill
         medicineBrandNameWrapper.spacing = Constants.Padding.pd8
         medicineBrandNameWrapper.translatesAutoresizingMaskIntoConstraints = false
-        medicineBrandNameWrapper.addArrangedSubview(medicineLabel)
+        medicineBrandNameWrapper.addArrangedSubview(medicineBrandNameLabel)
         medicineBrandNameWrapper.addArrangedSubview(medicineStrengthLabel)
     }
 
+    func addReminderDayBadges(days: [Weekday]) {
+        let reminderDaysWrapper = UIStackView()
+        reminderDaysWrapper.axis = .horizontal
+        reminderDaysWrapper.translatesAutoresizingMaskIntoConstraints = false
+        reminderDaysWrapper.distribution = .equalCentering
+        reminderDaysWrapper.alignment = .center
+        reminderDaysWrapper.spacing = Constants.Padding.pd8
+
+        for day in Weekday.allCases {
+            let dayBadge = StatusBadgeView()
+            dayBadge.configure(text: day.shortName, style: days.contains(day) ? .info : .neutral)
+
+            dayBadge.contentInsets = UIEdgeInsets(
+                top: Constants.Padding.pd3,
+                left: Constants.Padding.pd4,
+                bottom: Constants.Padding.pd3,
+                right: Constants.Padding.pd4
+            )
+            dayBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            dayBadge.textAlignment = .center
+            dayBadge.clipsToBounds = false
+            reminderDaysWrapper.addArrangedSubview(dayBadge)
+        }
+        medicineInfoWrapper.addArrangedSubview(reminderDaysWrapper)
+    }
+    
     private func setupMedicineTextWraper() {
         medicineInfoWrapper.axis = .vertical
-        medicineInfoWrapper.alignment = .fill
+        medicineInfoWrapper.alignment = .leading
         medicineInfoWrapper.distribution = .fill
-        medicineInfoWrapper.spacing = Constants.Padding.pd4
+        medicineInfoWrapper.spacing = Constants.Padding.pd3
         medicineInfoWrapper.translatesAutoresizingMaskIntoConstraints = false
         medicineInfoWrapper.addArrangedSubview(medicineBrandNameWrapper)
-        medicineInfoWrapper.addArrangedSubview(medicineSubLabel)
+        medicineInfoWrapper.addArrangedSubview(medicineGenericNameLabel)
+        if contentType == .medicationLogItem {
+            activityStatusBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            activityStatusBadge.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(activityStatusBadge)
+            NSLayoutConstraint.activate([
+                activityStatusBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd4),
+                activityStatusBadge.centerYAnchor.constraint(equalTo: centerYAnchor),
+                medicineInfoWrapper.trailingAnchor.constraint(equalTo: activityStatusBadge.leadingAnchor)
+            ])
+        }
+        medicineInfoWrapper.addArrangedSubview(medicineScheduleLabel)
+        
         NSLayoutConstraint.activate([
             medicineInfoWrapper.leadingAnchor.constraint(
                 equalTo: medicineIcon.trailingAnchor,
@@ -99,17 +154,46 @@ class MedicineRowView: UIView {
                 equalTo: centerYAnchor
             ),
         ])
+        if contentType == .reminderItem, let reminderItem {
+            addReminderDayBadges(days: reminderItem.schedule.weekdays)
+            let dayBadge = StatusBadgeView()
+            let reminderTimeString = String(
+                format: "%2d:%02d%@",
+                (reminderItem.schedule.hour % 12 == 0 ? 12 : reminderItem.schedule.hour % 12),
+                reminderItem.schedule.minute,
+                reminderItem.schedule.hour >= 12 ? "PM" : "AM"
+            )
+            dayBadge.configure(text: reminderTimeString, style: .info)
+            dayBadge.font = UIFont.PlusJakartaSansSemiBold(size: Constants.FontSize.ft10)
+            dayBadge.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(dayBadge)
+            NSLayoutConstraint.activate([
+                dayBadge.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -Constants.Padding.pd4),
+                dayBadge.centerYAnchor.constraint(equalTo: centerYAnchor),
+                medicineInfoWrapper.trailingAnchor.constraint(equalTo: dayBadge.leadingAnchor)
+            ])
+        }
     }
 
     func configure(
-        title: String,
-        subTitle: String,
-        strength: String,
-        imageText: String = "tablet"
+        brandName: String,
+        genericName: String?,
+        strength: String?,
+        scheduleInfo: String?,
+        imageText: String = "tablet",
+        status: MedicationLogStatus = .pending
     ) {
+        medicineBrandNameLabel.text = brandName
+        medicineGenericNameLabel.text = genericName
         medicineStrengthLabel.text = strength
-        medicineLabel.text = title
-        medicineSubLabel.text = subTitle
+        medicineScheduleLabel.text = scheduleInfo
         medicineIcon.image = UIImage(named: imageText)
+        if status == .missed {
+            activityStatusBadge.configure(text: status.rawValue, style: .danger)
+        } else if status == .skipped {
+            activityStatusBadge.configure(text: status.rawValue, style: .warning)
+        } else if status == .taken {
+            activityStatusBadge.configure(text: status.rawValue, style: .success)
+        }
     }
 }

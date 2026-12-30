@@ -1,6 +1,6 @@
 import UIKit
 
-class ProfileIconView: UIView {
+class ProfileIconView: UIImageView {
     private let profileAvatarLetterView = UILabel()
     
     init(notificationCount: Int = 0) {
@@ -21,22 +21,26 @@ class ProfileIconView: UIView {
             widthAnchor.constraint(equalToConstant: Constants.Height.ht48),
             heightAnchor.constraint(equalToConstant: Constants.Height.ht48),
         ])
-        addSubViews()
-        setupAvatarLetterView()
     }
     
-    private func addSubViews() {
-        addSubview(profileAvatarLetterView)
-    }
-    
-    private func setupAvatarLetterView() {
+    private func setupAvatarLetterView(lettersStr: String) {
         profileAvatarLetterView.translatesAutoresizingMaskIntoConstraints = false
-        profileAvatarLetterView.text = "SM"
+        profileAvatarLetterView.text = lettersStr
         profileAvatarLetterView.textColor = .white
         profileAvatarLetterView.font = UIFont.PlusJakartaSansBold(size: Constants.FontSize.ft18)
         NSLayoutConstraint.activate([
             profileAvatarLetterView.centerXAnchor.constraint(equalTo: centerXAnchor),
             profileAvatarLetterView.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
+    }
+    
+    func configure(userProfile: UserProfile?, tapAction: UIGestureRecognizer) {
+        if let userProfile, let profileImage = userProfile.profileImage {
+            self.image = UIImage(data: profileImage)
+        } else {
+            addSubview(profileAvatarLetterView)
+            setupAvatarLetterView(lettersStr: "SM")
+        }
+        addGestureRecognizer(tapAction)
     }
 }

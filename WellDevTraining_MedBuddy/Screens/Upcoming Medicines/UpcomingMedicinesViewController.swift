@@ -2,6 +2,24 @@ import UIKit
 
 class UpcomingMedicinesViewController: UIViewController {
     private let upcomingMedicinesCard = UpcomingMedicinesView(showHeaderStack: false)
+    private let dashboardViewModel = DashboardViewModel()
+    private lazy var upcomingMedicinesViewModel = UpcomingMedicinesViewModel(dashboardViewModel: dashboardViewModel)
+    
+    let dashBoardData: DashboardData?
+    
+    init(data: DashboardData? = nil) {
+        self.dashBoardData = data
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        populateSections()
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -10,8 +28,38 @@ class UpcomingMedicinesViewController: UIViewController {
         setupUpcomingMedicinesCard()
     }
     
+    private func populateSections() {
+        var sections = [TableSection]()
+        let upcomingGroups = upcomingMedicinesViewModel.getUpcomingMedicines()
+        for group in upcomingGroups {
+            let items = group.occurrences.map {
+                MedicationLog(reminder: $0.reminder, scheduledDate: $0.scheduledTime)
+            }
+            let imageName = group.title == String(localized: "Up Next") ? "sun.max" : "calendar.badge.clock"
+            sections.append(
+                TableSection(
+                    title: group.title,
+                    image: UIImage(systemName: imageName),
+                    items: items
+                )
+            )
+        }
+
+        let pastMedicines = upcomingMedicinesViewModel.getPastMedicines()
+        if !pastMedicines.isEmpty {
+            sections.append(
+                TableSection(
+                    title: String(localized: "Past"),
+                    image: UIImage(systemName: "calendar.badge.clock"),
+                    items: pastMedicines
+                )
+            )
+        }
+        upcomingMedicinesCard.configureSections(sections: sections)
+    }
+
     private func setupView() {
-        title = "Upcoming Medicines"
+        title = String(localized: "Upcoming Medicines")
         view.backgroundColor = .systemBackground
     }
     
@@ -20,25 +68,6 @@ class UpcomingMedicinesViewController: UIViewController {
     }
     
     private func setupUpcomingMedicinesCard() {
-        let sections = [
-            Section(
-                title: "Up Next",
-                image: UIImage(systemName: "pills"),
-                items: ["Metroformin 500mg"]
-            ),
-            Section(
-                title: "Later Today",
-                image: UIImage(systemName: "sun.righthalf.filled"),
-                items: ["Napa"]
-            ),
-            Section(
-                title: "Tomorrow",
-                image: UIImage(systemName: "calendar.badge.clock"),
-                items: ["Ace", "Sergel"]
-            )
-        ]
-        
-        upcomingMedicinesCard.configureSections(sections: sections)
         upcomingMedicinesCard.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             upcomingMedicinesCard.topAnchor.constraint(

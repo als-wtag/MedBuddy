@@ -23,17 +23,27 @@ class MedicineTableViewCell: UITableViewCell {
     }
 
     func configure(
+        contentType: ContentType = .medicineItem,
+        reminderItem: ReminderItem? = nil,
         brandName: String,
         genericName: String?,
         strength: String?,
-        dosage: String?,
         scheduleInfo: String?,
-        imageText: String = "tablet"
+        imageText: String = "tablet",
+        status: MedicationLogStatus = .pending
     ) {
         medicineRowView?.removeFromSuperview()
-        let medicineRowView = MedicineRowView()
+        let medicineRowView = MedicineRowView(
+            contentType: contentType,
+            reminderItem: reminderItem
+        )
         medicineRowView.configure(
-            title: brandName, subTitle: "\(dosage ?? "") - \(scheduleInfo ?? "")", imageText: imageText
+            brandName: brandName,
+            genericName: genericName,
+            strength: strength,
+            scheduleInfo: scheduleInfo,
+            imageText: imageText,
+            status: status
         )
         contentView.addSubview(medicineRowView)
         medicineRowView.translatesAutoresizingMaskIntoConstraints = false
