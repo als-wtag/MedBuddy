@@ -20,7 +20,7 @@ final class StatusBadgeView: UILabel {
             case .info:
                 return (.primary, .white)
             case .neutral:
-                return (.systemGray5, .darkGray)
+                return (.systemGray4, .darkGray)
             }
         }
     }

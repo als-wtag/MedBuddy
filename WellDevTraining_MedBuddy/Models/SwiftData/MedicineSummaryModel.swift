@@ -18,4 +18,13 @@ class MedicineSummary {
         self.strength = strength
         self.manufacturer = manufacturer
     }
+    
+    init(from medicine: Medicine) {
+        self.id = UUID()
+        self.brandName = medicine.brandName
+        self.genericName = medicine.genericName
+        self.dosageForm = medicine.dosageForm
+        self.strength = medicine.strength
+        self.manufacturer = medicine.manufacturer
+    }
 }

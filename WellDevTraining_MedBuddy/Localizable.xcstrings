@@ -4,6 +4,9 @@
     "About this medicine" : {
 
     },
+    "Active Plan" : {
+
+    },
     "Add to Plan" : {
 
     },
@@ -11,6 +14,12 @@
 
     },
     "Alternatives" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Diabetes Medicines" : {
 
     },
     "Dosage information" : {
@@ -36,6 +45,9 @@
         }
       }
     },
+    "Medication Plans" : {
+
+    },
     "medications today" : {
       "localizations" : {
         "bn" : {
@@ -45,6 +57,15 @@
           }
         }
       }
+    },
+    "Medicines" : {
+
+    },
+    "Modify Plan" : {
+
+    },
+    "New Plan" : {
+
     },
     "No medications today" : {
       "localizations" : {
@@ -66,7 +87,16 @@
         }
       }
     },
+    "Plan name" : {
+
+    },
+    "Save Plan" : {
+
+    },
     "Search medicines" : {
+
+    },
+    "See all" : {
 
     },
     "See All" : {
@@ -78,6 +108,9 @@
           }
         }
       }
+    },
+    "Select from database" : {
+
     },
     "Side effect information" : {
 
