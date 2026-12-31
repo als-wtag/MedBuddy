@@ -1,6 +1,21 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "About this medicine" : {
+
+    },
+    "Add to Plan" : {
+
+    },
+    "Additional information" : {
+
+    },
+    "Alternatives" : {
+
+    },
+    "Dosage information" : {
+
+    },
     "Hello" : {
       "localizations" : {
         "bn" : {
@@ -51,6 +66,9 @@
         }
       }
     },
+    "Search medicines" : {
+
+    },
     "See All" : {
       "localizations" : {
         "bn" : {
@@ -60,6 +78,9 @@
           }
         }
       }
+    },
+    "Side effect information" : {
+
     },
     "Skip Once" : {
       "localizations" : {

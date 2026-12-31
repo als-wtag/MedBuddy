@@ -7,6 +7,10 @@ enum ButtonStyle {
 
 final class FilledButton: UIButton {
     let style: ButtonStyle
+    var imagePlacement: NSDirectionalRectEdge = .leading {
+        didSet { self.configuration?.imagePlacement = imagePlacement }
+    }
+    
     init(style: ButtonStyle = .primary) {
         self.style = style
         super.init(frame: .zero)
@@ -26,19 +30,17 @@ final class FilledButton: UIButton {
                 scale: .default
             )
         config.imagePlacement = .leading
-        config.imagePadding = Constants.Padding.pd4
+        config.imagePadding = Constants.Padding.pd6
         config.buttonSize = .large
         config.cornerStyle = .fixed
-        config.background.cornerRadius = Constants.Radius.rd22
+        config.background.cornerRadius = Constants.Radius.rd10
         switch style {
         case .primary:
             config.baseBackgroundColor = .primary
             config.baseForegroundColor = .white
         case .secondary:
-            config.background.strokeColor = .primary
-            config.background.strokeWidth = Constants.StrokeWidth.st1
-            config.baseBackgroundColor = .systemBackground
-            config.baseForegroundColor = .primary
+            config.baseBackgroundColor = .systemGray4
+            config.baseForegroundColor = .label
         }
         heightAnchor.constraint(equalToConstant: Constants.Height.ht44)
             .isActive = true
@@ -49,16 +51,13 @@ final class FilledButton: UIButton {
         guard var config = configuration else { return }
         switch state {
         case .highlighted:
-            config.baseBackgroundColor = UIColor.systemBlue.withAlphaComponent(
-                Constants.Opacity.op80
-            )
-            config.baseForegroundColor = .white
+            config.baseBackgroundColor = style == .primary ? .blue : .systemGray6
         case .disabled:
             config.baseBackgroundColor = .systemGray4
             config.baseForegroundColor = .systemGray
         default:
-            config.baseBackgroundColor = style == .primary ? .primary : .systemBackground
-            config.baseForegroundColor = style == .primary ? .white : .primary
+            config.baseBackgroundColor = style == .primary ? .primary : .systemGray4
+            config.baseForegroundColor = style == .primary ? .white : .label
         }
 
         self.configuration = config
