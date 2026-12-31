@@ -35,11 +35,12 @@ class ProfileIconView: UIImageView {
     }
     
     func configure(userProfile: UserProfile?, tapAction: UIGestureRecognizer) {
-        if let userProfile, let profileImage = userProfile.profileImage {
-            self.image = UIImage(data: profileImage)
-        } else {
+        if let userProfile {
+            if let profileImage = userProfile.profileImage {
+                self.image = UIImage(data: profileImage)
+            }
             addSubview(profileAvatarLetterView)
-            setupAvatarLetterView(lettersStr: "SM")
+            setupAvatarLetterView(lettersStr: "\(userProfile.firstName.prefix(1))\(userProfile.lastName?.prefix(1) ?? "")")
         }
         addGestureRecognizer(tapAction)
     }

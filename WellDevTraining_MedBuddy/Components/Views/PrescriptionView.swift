@@ -45,7 +45,7 @@ class PrescriptionView: UIView {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         headingWraper.addSubview(label)
-        label.text = "Prescription (Optional)"
+        label.text = "\(String(localized: "Prescription")) (\(String(localized: "Optional"))"
         label.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft16)
         NSLayoutConstraint.activate([
             label.leadingAnchor.constraint(
@@ -80,7 +80,7 @@ class PrescriptionView: UIView {
             )
         ])
         addPrescriptionButton.configure(
-            title: "Add Prescription",
+            title: String(localized: "Add Prescription"),
             systemImageName: "photo.badge.plus"
         )
         addPrescriptionButton.addTarget(

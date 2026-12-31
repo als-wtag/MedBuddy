@@ -46,7 +46,7 @@ class PlanRowView: UIView {
     }
     
     private func setupStatusBadge() {
-        statusBadge.configure(text: "Active", style: .success)
+        statusBadge.configure(text: String(localized: "Active"), style: .success)
         statusBadge.translatesAutoresizingMaskIntoConstraints = false
         statusBadge.isHidden = true
         addSubview(statusBadge)

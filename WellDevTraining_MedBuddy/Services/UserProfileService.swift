@@ -5,7 +5,7 @@ import SwiftData
 protocol UserProfileServiceProtocol {
     func registerUser(user: UserProfile) throws
     func getUserInfo() -> UserProfile?
-    func deleteUser(user: UserProfile) throws
+    func deleteUser() throws
 }
 
 @MainActor
@@ -23,7 +23,9 @@ class UserProfileService: UserProfileServiceProtocol {
         return try? context.fetch(FetchDescriptor<UserProfile>()).first ?? UserProfile(firstName: "Sarowar", lastName: "Minhaj")
     }
     
-    func deleteUser(user: UserProfile) throws {
-        context.delete(user)
+    func deleteUser() throws {
+        if let user = getUserInfo() {
+            context.delete(user)
+        }
     }
 }

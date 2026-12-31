@@ -82,7 +82,7 @@ class FinalizeSchedulingViewController: UIViewController {
     }
 
     private func setupView() {
-        title = "Schedule Medicine"
+        title = String(localized: "Schedule Medicine")
         navigationItem.largeTitleDisplayMode = .never
         view.addSubview(scrollViewWrapper)
         view.addSubview(saveButton)
@@ -96,7 +96,7 @@ class FinalizeSchedulingViewController: UIViewController {
 
         scrollViewWrapper.addSubview(contentStack)
         
-        saveButton.configure(style: .primary, title: viewMode == .new ? "Add Medicine" : "Save Changes", systemImageName: "checkmark")
+        saveButton.configure(style: .primary, title: viewMode == .new ? String(localized: "Add Medicine") : String(localized: "Save Changes"), systemImageName: "checkmark")
         saveButton.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
@@ -181,27 +181,27 @@ class FinalizeSchedulingViewController: UIViewController {
         ])
         contentStack.addArrangedSubview(medicineSummary)
         medicineDosageField.configure(
-            label: "Dosage",
-            placeholder: "e.g. 1 tablet, 5 ml"
+            label: String(localized: "Dosage"),
+            placeholder: "\(String(localized: "e.g.")) \(String(localized: "1 tablet")), \(String(localized: "5 ml"))"
         )
         contentStack.addArrangedSubview(medicineDosageField)
         contentStack.addArrangedSubview(
             makeSection(
-                title: "Schedule",
+                title: String(localized: "Schedule"),
                 views: [
-                    makePickerRow("Reminder Time", picker: reminderTimePicker),
+                    makePickerRow(String(localized: "Reminder Time"), picker: reminderTimePicker),
                     repeatDaysStack,
-                    makePickerRow("Start Date", picker: reminderStartDatePicker),
+                    makePickerRow(String(localized: "Start Date"), picker: reminderStartDatePicker),
                     makeEndDateRow(),
                 ]
             )
         )
         contentStack.addArrangedSubview(
             makeSection(
-                title: "Notifications",
+                title: String(localized: "Notifications"),
                 views: [
                     makeSwitchRow(
-                        "Enable Reminder",
+                        String(localized: "Enable Reminder"),
                         control: enableReminderSwitch
                     )
                 ]
@@ -265,11 +265,11 @@ class FinalizeSchedulingViewController: UIViewController {
             action: #selector(everydaySwitchChanged),
             for: .valueChanged
         )
-        let titleLabel = makeLabel("Repeat days")
+        let titleLabel = makeLabel(String(localized: "Repeat days"))
         let headerStack = UIStackView(
             arrangedSubviews: [
                 titleLabel,
-                makeSwitchRow("Everyday", control: everydaySwitch)
+                makeSwitchRow(String(localized: "Everyday"), control: everydaySwitch)
             ]
         )
         headerStack.axis = .horizontal
@@ -340,7 +340,7 @@ class FinalizeSchedulingViewController: UIViewController {
 
     private func makeEndDateRow() -> UIView {
         let toggleRow = makeSwitchRow(
-            "Set End Date",
+            String(localized: "Set End Date"),
             control: reminderEndDateSwitch
         )
         let stack = UIStackView(

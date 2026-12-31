@@ -1,13 +1,25 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "1 tablet" : {
+
+    },
+    "5 ml" : {
+
+    },
     "About this medicine" : {
+
+    },
+    "Active" : {
 
     },
     "Active Plan" : {
 
     },
     "Add Medicine" : {
+
+    },
+    "Add Prescription" : {
 
     },
     "Add to Plan" : {
@@ -17,6 +29,9 @@
 
     },
     "Alternatives" : {
+
+    },
+    "Brand name is required." : {
 
     },
     "Calendar" : {
@@ -34,10 +49,22 @@
     "Diabetes Medicines" : {
 
     },
+    "Dosage" : {
+
+    },
     "Dosage information" : {
 
     },
+    "e.g." : {
+
+    },
+    "Enable Reminder" : {
+
+    },
     "Enter Manually" : {
+
+    },
+    "Everyday" : {
 
     },
     "Hello" : {
@@ -77,13 +104,22 @@
         }
       }
     },
+    "Medicine Information" : {
+
+    },
     "Medicines" : {
+
+    },
+    "Missing Information" : {
 
     },
     "Modify Plan" : {
 
     },
     "New Plan" : {
+
+    },
+    "Next" : {
 
     },
     "No medications today" : {
@@ -95,6 +131,15 @@
           }
         }
       }
+    },
+    "Notifications" : {
+
+    },
+    "OK" : {
+
+    },
+    "Optional" : {
+
     },
     "Past" : {
       "localizations" : {
@@ -112,10 +157,28 @@
     "Plans" : {
 
     },
+    "Prescription" : {
+
+    },
     "Profile" : {
 
     },
+    "Reminder Time" : {
+
+    },
+    "Repeat days" : {
+
+    },
+    "Save Changes" : {
+
+    },
     "Save Plan" : {
+
+    },
+    "Schedule" : {
+
+    },
+    "Schedule Medicine" : {
 
     },
     "Search medicines" : {
@@ -137,6 +200,9 @@
     "Select from database" : {
 
     },
+    "Set End Date" : {
+
+    },
     "Side effect information" : {
 
     },
@@ -149,6 +215,9 @@
           }
         }
       }
+    },
+    "Start Date" : {
+
     },
     "Take Now" : {
       "localizations" : {

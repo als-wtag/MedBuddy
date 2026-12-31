@@ -35,7 +35,7 @@ class MedicineFormViewController: UIViewController {
 
         scrollView.addSubview(contentStack)
         
-        nextButton.configure(style: .primary, title: "Next", systemImageName: "arrow.right")
+        nextButton.configure(style: .primary, title: String(localized: "Next"), systemImageName: "arrow.right")
         nextButton.imagePlacement = .trailing
         nextButton.translatesAutoresizingMaskIntoConstraints = false
 
@@ -94,7 +94,7 @@ class MedicineFormViewController: UIViewController {
     }
 
     private func setupNavigation() {
-        title = "Schedule Medicine"
+        title = String(localized: "Schedule Medicine")
         navigationItem.largeTitleDisplayMode = .never
     }
 
@@ -108,7 +108,7 @@ class MedicineFormViewController: UIViewController {
     
     private func buildForm()  {
         let titleLabel = UILabel()
-        titleLabel.text = "Medicine Information"
+        titleLabel.text = String(localized: "Medicine Information")
         titleLabel.font = UIFont.PlusJakartaSansMedium(size: Constants.FontSize.ft18)
         let stack = UIStackView(arrangedSubviews: [titleLabel, brandNameField, genericNameField, dosageTypeField, strengthField, manufacturerField])
         stack.axis = .vertical
@@ -128,7 +128,7 @@ class MedicineFormViewController: UIViewController {
     @objc private func saveMedicine() {
         let brandName = trimmedValue(brandNameField.textField)
         guard !brandName.isEmpty else {
-            showError("Brand name is required.")
+            showError(String(localized: "Brand name is required."))
             return
         }
         let medicine = MedicineSummary(
@@ -152,11 +152,11 @@ class MedicineFormViewController: UIViewController {
 
     private func showError(_ message: String) {
         let alert = UIAlertController(
-            title: "Missing Information",
+            title: String(localized: "Missing Information"),
             message: message,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
         present(alert, animated: true)
     }
 }
