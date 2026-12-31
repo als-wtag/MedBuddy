@@ -14,7 +14,7 @@ struct DashboardGroup: Identifiable {
 struct DashboardData {
     let todaysMedicationCount: Int
     let todaysMedicationRemaining: Int
-    let userProfile: UserProfile
+    let userProfile: UserProfile?
     let notifications: [UserNotification]
     let upNext: DashboardOccurrence?
     let upcomingGroups: [DashboardGroup]

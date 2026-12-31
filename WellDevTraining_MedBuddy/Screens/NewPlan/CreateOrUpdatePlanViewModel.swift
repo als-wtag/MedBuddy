@@ -9,15 +9,17 @@ enum PlanCreationMode {
 class CreateOrUpdatePlanViewModel {
 
     var reminderItems: [ReminderItem]
+    private let medicationPlansService: MedicationPlansServiceProtocol
     private let creationMode: PlanCreationMode
     
-    init(creationMode: PlanCreationMode = .create) {
+    init(medicationPlansService: MedicationPlansServiceProtocol? = nil, creationMode: PlanCreationMode = .create) {
+        self.medicationPlansService = medicationPlansService ?? MedicationPlansService.shared
         self.creationMode = creationMode
         switch creationMode {
         case .create:
             reminderItems = []
         case .update(let medicationPlan):
-            reminderItems = medicationPlan.reminders
+            reminderItems = (medicationPlansService?.getMedicationPlanById(planId: medicationPlan.id)?.reminders) ?? []
         }
     }
     
@@ -27,7 +29,12 @@ class CreateOrUpdatePlanViewModel {
     
     func updateReminderItem(_ reminderItem: ReminderItem) {
         if let targetIndex = reminderItems.firstIndex(where: {$0.id == reminderItem.id}) {
-            reminderItems[targetIndex] = reminderItem
+            reminderItems[targetIndex].medicine = reminderItem.medicine
+            reminderItems[targetIndex].dosage = reminderItem.dosage
+            reminderItems[targetIndex].schedule = reminderItem.schedule
+            reminderItems[targetIndex].isReminderEnabled = reminderItem.isReminderEnabled
+            reminderItems[targetIndex].plan = reminderItem.plan
+            reminderItems[targetIndex].logs = reminderItem.logs
         }
     }
     

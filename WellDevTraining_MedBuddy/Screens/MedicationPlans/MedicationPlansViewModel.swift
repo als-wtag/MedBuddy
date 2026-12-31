@@ -4,16 +4,35 @@ import SwiftData
 @MainActor
 final class MedicationsPlansViewModel {
     var plans = [MedicationPlan]()
+    private let medicationPlansService: MedicationPlansServiceProtocol
+    
+    init(medicationPlansService: MedicationPlansServiceProtocol? = nil) {
+        self.medicationPlansService = medicationPlansService ?? MedicationPlansService.shared
+        loadMedicationPlans()
+    }
+    
+    func loadMedicationPlans() {
+        let plans = (try? medicationPlansService.fetchMedicationPlans()) ?? []
+        self.plans = plans
+    }
     
     func insertPlan(plan: MedicationPlan) {
-        plans.append(plan)
+        try? medicationPlansService.insertMedicationPlan(plan: plan)
+        loadMedicationPlans()
     }
     
     func updatePlan(at index: Int, with updatedPlan: MedicationPlan) {
-        plans[index] = updatedPlan
+        try? medicationPlansService.updateMedicationPlan(forId: plans[index].id, with: updatedPlan)
+        loadMedicationPlans()
     }
     
     func removePlan(at index: Int) {
-        plans.remove(at: index)
+        try? medicationPlansService.removeMedicationPlan(forId: plans[index].id)
+        loadMedicationPlans()
+    }
+    
+    func removePlan(forId id: UUID) {
+        try? medicationPlansService.removeMedicationPlan(forId: id)
+        loadMedicationPlans()
     }
 }

@@ -2,7 +2,7 @@ import Foundation
 
 final class MedicinesViewModel {
     var medicines: [Medicine] = []
-    private let service: MockMedicinesService
+    private let service: MedicinesServiceProtocol
     private(set) var pagination: Pagination?
     private(set) var isLoading = false
     private(set) var currentQuery = ""
@@ -17,8 +17,8 @@ final class MedicinesViewModel {
         fetchNextPage()
     }
     
-    init(service: MockMedicinesService = MockMedicinesService()) {
-        self.service = service
+    init(service: MedicinesServiceProtocol? = nil) {
+        self.service = service ?? MedicinesService.shared
     }
 
     func searchMedicines(brandName: String) {
