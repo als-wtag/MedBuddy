@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-enum MedicinesViewingMode {
+enum MedicinesViewingMode: Equatable {
     case browse
     case select
 }
@@ -12,6 +12,8 @@ class MedicinesViewController: UIViewController {
     private let medicinesSearchBar = UISearchBar()
     private let medicineTable = UITableView()
     private let loadingIndicator = UIActivityIndicatorView(style: .medium)
+    private let manualEntryActionPanel = UIView()
+    private let manualEntryButton = FilledButton()
     
     var onReminderItemSaved: ((ReminderItem) -> Void)?
     
@@ -31,6 +33,11 @@ class MedicinesViewController: UIViewController {
         setupLoadingIndicator()
         setupSearchBar()
         setupMedicineTable()
+        if editingMode == .select {
+            setupManualEntryActionPanel()
+            setupManualEntryButton()
+        }
+        
         fetchMedicines()
     }
     
@@ -72,13 +79,44 @@ class MedicinesViewController: UIViewController {
     private func addSubviews() {
         view.addSubview(medicinesSearchBar)
         view.addSubview(medicineTable)
+        
+        if editingMode == .select {
+            view.addSubview(manualEntryActionPanel)
+            manualEntryActionPanel.addSubview(manualEntryButton)
+        }
+    }
+    
+    private func setupLoadingIndicator() {
+        loadingIndicator.hidesWhenStopped = true
+        
+        let loadingItem = UIBarButtonItem(customView: loadingIndicator)
+        
+        switch editingMode {
+        case .browse:
+            navigationItem.rightBarButtonItem = loadingItem
+            
+        case .select:
+            let closeButton = UIBarButtonItem(
+                barButtonSystemItem: .close,
+                target: self,
+                action: #selector(didTapClose)
+            )
+            
+            navigationItem.rightBarButtonItems = [
+                closeButton,
+                loadingItem
+            ]
+        }
+    }
+    
+    @objc private func didTapClose() {
+        dismiss(animated: true)
     }
     
     private func setupSearchBar() {
         medicinesSearchBar.backgroundColor = .clear
         medicinesSearchBar.delegate = self
-        medicinesSearchBar.placeholder =
-            "\(String(localized: "Search medicines"))..."
+        medicinesSearchBar.placeholder = "\(String(localized: "Search medicines"))..."
         medicinesSearchBar.searchBarStyle = .minimal
         medicinesSearchBar.translatesAutoresizingMaskIntoConstraints = false
         
@@ -97,35 +135,11 @@ class MedicinesViewController: UIViewController {
         ])
     }
     
-    private func setupLoadingIndicator() {
-        loadingIndicator.hidesWhenStopped = true
-        let loadingItem = UIBarButtonItem(customView: loadingIndicator)
-        switch editingMode {
-        case .browse:
-            navigationItem.rightBarButtonItem = loadingItem
-            
-        case .select:
-            let closeButton = UIBarButtonItem(
-                barButtonSystemItem: .close,
-                target: self,
-                action: #selector(didTapClose)
-            )
-            navigationItem.rightBarButtonItems = [
-                closeButton,
-                loadingItem
-            ]
-        }
-    }
-    
-    @objc private func didTapClose() {
-        dismiss(animated: true)
-    }
-    
     private func setupMedicineTable() {
+        medicineTable.backgroundColor = .clear
         medicineTable.dataSource = self
         medicineTable.delegate = self
         medicineTable.rowHeight = Constants.Height.ht80
-        medicineTable.backgroundColor = .clear
         medicineTable.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
@@ -140,12 +154,19 @@ class MedicinesViewController: UIViewController {
             medicineTable.trailingAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.trailingAnchor,
                 constant: -Constants.Padding.pd12
-            ),
+            )
+        ])
+        
+        if editingMode == .select {
+            medicineTable.bottomAnchor.constraint(
+                equalTo: manualEntryActionPanel.topAnchor
+            ).isActive = true
+        } else {
             medicineTable.bottomAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.bottomAnchor,
                 constant: -Constants.Padding.pd10
-            )
-        ])
+            ).isActive = true
+        }
         
         medicineTable.register(
             MedicineTableViewCell.self,
@@ -156,10 +177,128 @@ class MedicinesViewController: UIViewController {
             self?.medicineTable.reloadData()
         }
     }
+
+    private func setupManualEntryActionPanel() {
+        manualEntryActionPanel.translatesAutoresizingMaskIntoConstraints = false
+        manualEntryActionPanel.backgroundColor = .secondarySystemBackground
+        
+        NSLayoutConstraint.activate([
+            manualEntryActionPanel.leadingAnchor.constraint(
+                equalTo: view.leadingAnchor
+            ),
+            manualEntryActionPanel.trailingAnchor.constraint(
+                equalTo: view.trailingAnchor
+            ),
+            manualEntryActionPanel.bottomAnchor.constraint(
+                equalTo: view.safeAreaLayoutGuide.bottomAnchor
+            ),
+            manualEntryActionPanel.heightAnchor.constraint(
+                equalToConstant: Constants.Height.ht100
+            )
+        ])
+        
+        let separatorLine = UIStackView()
+        separatorLine.translatesAutoresizingMaskIntoConstraints = false
+        separatorLine.axis = .horizontal
+        separatorLine.distribution = .fill
+        separatorLine.alignment = .center
+        separatorLine.spacing = Constants.Padding.pd12
+        
+        let leftLine = getDividerLine()
+        let rightLine = getDividerLine()
+        
+        let separatorLabel = UILabel()
+        separatorLabel.text = String(localized: "Can't find your medicine?")
+        separatorLabel.font = UIFont.PlusJakartaSansRegular(
+            size: Constants.FontSize.ft16
+        )
+        separatorLabel.textAlignment = .center
+        
+        separatorLine.addArrangedSubview(leftLine)
+        separatorLine.addArrangedSubview(separatorLabel)
+        separatorLine.addArrangedSubview(rightLine)
+        
+        manualEntryActionPanel.addSubview(separatorLine)
+        
+        
+        NSLayoutConstraint.activate([
+            separatorLine.leadingAnchor.constraint(
+                equalTo: manualEntryActionPanel.leadingAnchor,
+                constant: Constants.Padding.pd20
+            ),
+            separatorLine.trailingAnchor.constraint(
+                equalTo: manualEntryActionPanel.trailingAnchor,
+                constant: -Constants.Padding.pd20
+            ),
+            separatorLine.bottomAnchor.constraint(
+                equalTo: manualEntryButton.topAnchor,
+                constant: -Constants.Padding.pd12
+            ),
+            leftLine.widthAnchor.constraint(
+                equalTo: rightLine.widthAnchor
+            )
+        ])
+        
+    }
+    
+    private func setupManualEntryButton() {
+        manualEntryButton.configure(title: String(localized: "Enter Manually"), systemImageName: "pencil")
+        manualEntryButton.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            manualEntryButton.leadingAnchor.constraint(
+                equalTo: manualEntryActionPanel.leadingAnchor,
+                constant: Constants.Padding.pd20
+            ),
+            manualEntryButton.trailingAnchor.constraint(
+                equalTo: manualEntryActionPanel.trailingAnchor,
+                constant: -Constants.Padding.pd20
+            ),
+            manualEntryButton.bottomAnchor.constraint(
+                equalTo: manualEntryActionPanel.bottomAnchor,
+                constant: -Constants.Padding.pd12
+            )
+        ])
+        manualEntryButton.addTarget(
+            self,
+            action: #selector(didTapManualEntry),
+            for: .touchUpInside
+        )
+    }
+    
+    private func getDividerLine() -> UIView {
+        let divider = UIView()
+        divider.translatesAutoresizingMaskIntoConstraints = false
+        divider.backgroundColor = .separator
+        NSLayoutConstraint.activate([
+            divider.heightAnchor.constraint(
+                equalToConstant: Constants.Height.ht2
+            )
+        ])
+        return divider
+    }
+    
+    @objc private func didTapManualEntry() {
+        let medicineFormViewController = MedicineFormViewController()
+        medicineFormViewController.onTapNext = { [weak self] medicine in
+            guard let self else { return }
+            let controller = FinalizeSchedulingViewController(medicineInfo: medicine)
+            controller.onReminderSaved = { [weak self] reminderItem in
+                self?.onReminderItemSaved?(reminderItem)
+                self?.navigationController?.dismiss(animated: true)
+            }
+            self.navigationController?.pushViewController(
+                controller,
+                animated: true
+            )
+        }
+        navigationController?.pushViewController(
+            medicineFormViewController,
+            animated: true
+        )
+    }
     
     private func fetchMedicines() {
         loadingIndicator.startAnimating()
-        
         medicinesViewModel.fetchCompletion = { [weak self] in
             Task { @MainActor in
                 self?.medicineTable.reloadData()
@@ -168,7 +307,7 @@ class MedicinesViewController: UIViewController {
         }
         medicinesViewModel.fetchMedicines()
     }
-    
+
     private func didSelectMedicine(_ medicine: Medicine) {
         switch editingMode {
         case .browse:
@@ -190,9 +329,7 @@ class MedicinesViewController: UIViewController {
             
         case .select:
             let medicineSummary = MedicineSummary(from: medicine)
-            let controller = FinalizeSchedulingViewController(
-                medicineInfo: medicineSummary
-            )
+            let controller = FinalizeSchedulingViewController(medicineInfo: medicineSummary)
             controller.onReminderSaved = { [weak self] reminderItem in
                 self?.onReminderItemSaved?(reminderItem)
                 self?.navigationController?.dismiss(animated: true)
@@ -282,7 +419,7 @@ extension MedicinesViewController: UITableViewDelegate {
             return nil
         }
         
-        let detailsAction = UIContextualAction(style: .normal, title: "Details") { [weak self] _, _, completionHandler in
+        let detailsAction = UIContextualAction(style: .normal, title: String(localized: "Details")) { [weak self] _, _, completionHandler in
             guard let self, indexPath.row < self.medicinesViewModel.medicines.count else {
                 completionHandler(false)
                 return

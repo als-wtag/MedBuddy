@@ -15,6 +15,8 @@ class NewPlanViewController: UIViewController {
     private let planStatusSwitch = UISwitch()
     private let medicationPlanMedicinesSection: ScheduledMedicinesListView
     private let saveMedicationPlanButton = FilledButton()
+    private var addPrescriptionToPlanButton = DashedButton()
+    private let medicationPlanPrescriptionSection = PrescriptionView()
     private let newMedicationPlanScreenScrollView = UIScrollView()
     private let newPlanScreenContentsWrapper = UIView()
     
@@ -29,6 +31,7 @@ class NewPlanViewController: UIViewController {
         } else {
             medicationPlanMedicinesSection = ScheduledMedicinesListView()
         }
+
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -45,6 +48,7 @@ class NewPlanViewController: UIViewController {
         setupPlanStatusControl()
         setupMedicationPlanMedicinesSection()
         setupSaveMedicationPlanButton()
+        setupAddPrescriptionToPlanButton()
         populateFields()
     }
 
@@ -63,6 +67,7 @@ class NewPlanViewController: UIViewController {
         planStatusWrapper.addArrangedSubview(planStatusSwitch)
         newPlanScreenContentsWrapper.addSubview(planStatusWrapper)
         newPlanScreenContentsWrapper.addSubview(medicationPlanMedicinesSection)
+        newPlanScreenContentsWrapper.addSubview(medicationPlanPrescriptionSection)
     }
     
     private func setupPlanStatusControl() {
@@ -148,10 +153,6 @@ class NewPlanViewController: UIViewController {
             medicationPlanMedicinesSection.trailingAnchor.constraint(
                 equalTo: newPlanScreenContentsWrapper.trailingAnchor,
                 constant: -Constants.Padding.pd12
-            ),
-            medicationPlanMedicinesSection.bottomAnchor.constraint(
-                equalTo: newPlanScreenContentsWrapper.bottomAnchor,
-                constant: -Constants.Padding.pd12
             )
         ])
         medicationPlanMedicinesSection.onTapAddMedicine = {
@@ -177,7 +178,39 @@ class NewPlanViewController: UIViewController {
         medicationPlanMedicinesSection.reloadMedicines(nil)
     }
 
-
+    private func setupAddPrescriptionToPlanButton() {
+        medicationPlanPrescriptionSection.backgroundColor = .systemGray5
+        medicationPlanPrescriptionSection.translatesAutoresizingMaskIntoConstraints = false
+        medicationPlanPrescriptionSection.layer.cornerRadius = Constants.Radius.rd12
+        medicationPlanPrescriptionSection.layer.borderWidth = Constants.StrokeWidth.st1
+        medicationPlanPrescriptionSection.layer.borderColor = UIColor.systemGray3.cgColor
+        NSLayoutConstraint.activate([
+            medicationPlanPrescriptionSection.topAnchor.constraint(
+                equalTo: medicationPlanMedicinesSection.bottomAnchor,
+                constant: Constants.Padding.pd16
+            ),
+            medicationPlanPrescriptionSection.leadingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.leadingAnchor,
+                constant: Constants.Padding.pd12
+            ),
+            medicationPlanPrescriptionSection.trailingAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.trailingAnchor,
+                constant: -Constants.Padding.pd12
+            ),
+            medicationPlanPrescriptionSection.heightAnchor.constraint(
+                equalToConstant: Constants.Height.ht230
+            ),
+            medicationPlanPrescriptionSection.bottomAnchor.constraint(
+                equalTo: newPlanScreenContentsWrapper.bottomAnchor,
+                constant: -Constants.Padding.pd12
+            )
+        ])
+        
+        medicationPlanPrescriptionSection.onTapAddPrescription = { picker in
+            self.present(picker, animated: true)
+        }
+    }
+    
     private func setupSaveMedicationPlanButton() {
         saveMedicationPlanButton.translatesAutoresizingMaskIntoConstraints = false
         saveMedicationPlanButton.configure(title: String(localized: "Save Plan"), systemImageName: "checkmark")
@@ -195,7 +228,7 @@ class NewPlanViewController: UIViewController {
             title: medicationPlanNameField.textField.text ?? "",
             isActive: planStatusSwitch.isOn,
             reminders: medicationPlanMedicinesSection.newPlanViewModel.reminderItems,
-            prescriptionImage: nil
+            prescriptionImage: medicationPlanPrescriptionSection.selectedImage?.jpegData(compressionQuality: 0.8)
         )
         onPlanSave?(plan)
     }
@@ -207,6 +240,9 @@ class NewPlanViewController: UIViewController {
         medicationPlanNameField.textField.text = plan.title
         planStatusSwitch.isOn = plan.isActive
         medicationPlanMedicinesSection.newPlanViewModel.reminderItems = plan.reminders
+        if let data = plan.prescriptionImage {
+            medicationPlanPrescriptionSection.displayImage(UIImage(data: data))
+        }
         medicationPlanMedicinesSection.reloadMedicines(nil)
     }
 }
